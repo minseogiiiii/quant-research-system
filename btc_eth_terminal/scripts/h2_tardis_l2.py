@@ -11,13 +11,13 @@ import os
 import re
 import tempfile
 from datetime import date
-from decimal import Decimal, localcontext
+from decimal import Decimal
 from pathlib import Path
 
 import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
-from f4_depth_buckets import SCALE, decimal, units
+from f4_depth_buckets import decimal, units
 from h1_streaming_parquet import digest, feed_hash
 from post_quote_markout import IndexedBook
 
@@ -256,7 +256,7 @@ def convert(source, pin, out, *, symbol, day, fixture=False):
             )
             while batch := cursor.fetchmany(4096):
                 for vals in batch:
-                    row = dict(zip(SCHEMA.names, vals))
+                    row = dict(zip(SCHEMA.names, vals, strict=True))
                     feed_hash(h, row)
                     count += 1
                     need(row["row_number"] == last_row + 1, "WITNESS_ROW")

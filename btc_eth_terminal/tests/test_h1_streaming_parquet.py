@@ -6,7 +6,6 @@ from pathlib import Path
 
 from h1_streaming_parquet import convert
 from test_f4_order_flow_archive import source
-from v36_3_durable_archive_gate import audit
 
 
 def fixture(root):

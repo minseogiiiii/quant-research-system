@@ -52,6 +52,8 @@ def ranks(xs):
 
 
 def corr(xs, ys):
+    if len(xs) != len(ys):
+        raise ValueError("CORRELATION_LENGTH_MISMATCH")
     if len(xs) < MIN_N:
         return None
     a, b = fmean(xs), fmean(ys)
@@ -60,7 +62,9 @@ def corr(xs, ys):
     scale = math.sqrt(math.fsum(x * x for x in dx) * math.fsum(y * y for y in dy))
     if scale == 0:
         return None
-    return max(-1.0, min(1.0, math.fsum(x * y for x, y in zip(dx, dy)) / scale))
+    return max(
+        -1.0, min(1.0, math.fsum(x * y for x, y in zip(dx, dy, strict=True)) / scale)
+    )
 
 
 def metric(rows, field):
@@ -74,9 +78,9 @@ def metric(rows, field):
         ("zero", lambda z: z == 0),
         ("positive", lambda z: z > 0),
     ):
-        a = [float(v) for u, v in zip(x, y) if predicate(u)]
+        a = [float(v) for u, v in zip(x, y, strict=True) if predicate(u)]
         groups[name] = {"n": len(a), "mean_markout_bps": fmean(a) if a else None}
-    directional = [(a, b) for a, b in zip(x, y) if a != 0 and b != 0]
+    directional = [(a, b) for a, b in zip(x, y, strict=True) if a != 0 and b != 0]
     return {
         "n": len(rows),
         "pearson_ic": corr(xv, yv),
@@ -167,25 +171,26 @@ def summarize(report):
             }
     groups = {h: [] for h in horizons}
     seen = set()
-    for l in report["future_labels"]:
-        t, h = l["decision_ms"], l["horizon_ms"]
+    for label in report["future_labels"]:
+        t, h = label["decision_ms"], label["horizon_ms"]
         need(
             t in fdict
             and h in groups
             and (t, h) not in seen
-            and l["target_ms"] == t + h,
+            and label["target_ms"] == t + h,
             "LABEL_KEY",
         )
         seen.add((t, h))
-        if l["status"] != "OBSERVED_FUTURE_LABEL":
+        if label["status"] != "OBSERVED_FUTURE_LABEL":
             need(
-                l["status"] in ("NO_FUTURE_OBSERVATION", "FIRST_L2_OUTSIDE_TOLERANCE")
-                and l["label_available_ms"] is None
-                and l["midquote_return_bps"] is None,
+                label["status"]
+                in ("NO_FUTURE_OBSERVATION", "FIRST_L2_OUTSIDE_TOLERANCE")
+                and label["label_available_ms"] is None
+                and label["midquote_return_bps"] is None,
                 "MISSING_LABEL",
             )
             continue
-        a = l["label_available_ms"]
+        a = label["label_available_ms"]
         need(
             type(a) is int
             and t + h <= a <= t + h + p["tolerance_ms"]
@@ -193,7 +198,7 @@ def summarize(report):
             "LABEL_TIME",
         )
         groups[h].append(
-            {"t": t, "a": a, "y": dec(l["midquote_return_bps"]), **fdict[t]}
+            {"t": t, "a": a, "y": dec(label["midquote_return_bps"]), **fdict[t]}
         )
     need(seen == {(t, h) for t in fdict for h in horizons}, "LABEL_INVENTORY")
     results = []

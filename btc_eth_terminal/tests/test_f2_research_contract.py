@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor" / "fincept"))
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT.parent / "src"))
-from base import metrics, robustness
-from f2_research_contract import (
+from base import metrics, robustness  # noqa: E402 (vendor path initialized above)
+from f2_research_contract import (  # noqa: E402 (script path initialized above)
     Event,
     chronological_split,
     metric_witness,
@@ -21,7 +21,7 @@ from f2_research_contract import (
     regular_returns,
 )
 
-from world_quant_system.backtest.metrics import _sharpe_ratio
+from world_quant_system.backtest.metrics import _sharpe_ratio  # noqa: E402
 
 
 class ResearchContracts(unittest.TestCase):

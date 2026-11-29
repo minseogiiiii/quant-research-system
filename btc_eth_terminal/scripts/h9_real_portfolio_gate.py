@@ -10,7 +10,7 @@ from pathlib import Path
 from f5_independent_clock import read_independent
 from h1_f6_dataset_replay import replay_dataset
 from h1_streaming_parquet import convert
-from h3_momentum_horizons import POLICY, project
+from h3_momentum_horizons import project
 from h9_portfolio import collect, simulate
 from independent_soak_replay import strict_json
 from q13_private_fixture_gate import PREFIX, verify_zip
@@ -54,13 +54,16 @@ def gate(archive, output):
         dest = Path(d) / "dataset"
         convert(root, PIN, dest)
         receipt_pin = hashlib.sha256((dest / "dataset.json").read_bytes()).hexdigest()
-        factory = lambda: read_independent(root, m)
+
+        def factory():
+            return read_independent(root, m)
+
         sig, reports = collect(factory)
         other = []
         for product in reports:
             signals = []
 
-            def projector(packets, product):
+            def projector(packets, product, signals=signals):
                 return project(packets, product, signal_sink=signals.append)
 
             r = replay_dataset(

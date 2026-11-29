@@ -5,11 +5,9 @@ import hashlib
 import json
 import shutil
 import tempfile
-from decimal import Decimal
 from pathlib import Path
 
 from f5_independent_clock import read_independent
-from f6_liquidity_recovery import digest
 from h1_f6_dataset_replay import replay_dataset
 from h1_streaming_parquet import convert
 from h9_portfolio import collect, simulate
@@ -60,7 +58,10 @@ def gate(archive, output):
         cache = Path(d) / "cache"
         _, cp = build(dest, PIN, dp, cache)
         sig, _, _ = load(cache, cp, PIN, dp)
-        factory = lambda: read_independent(root, m)
+
+        def factory():
+            return read_independent(root, m)
+
         native, _ = collect(factory)
         require(sig == native, "H11_SIGNAL_PARITY")
         policies = [
@@ -84,7 +85,7 @@ def gate(archive, output):
                 dest,
                 PIN,
                 "BTC-USD",
-                projector=lambda packets, product: simulate(
+                projector=lambda packets, product, policy=policy: simulate(
                     packets, sig, risk_policy=policy
                 ),
                 receipt_pin=dp,

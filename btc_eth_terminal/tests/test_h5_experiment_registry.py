@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from h5_experiment_registry import append, create, series_hash, sha, snapshot
+from h5_experiment_registry import append, create, sha, snapshot
 
 
 def plan(n=2):

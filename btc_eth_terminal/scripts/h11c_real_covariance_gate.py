@@ -10,9 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 from statistics import correlation, covariance, stdev
 
-from f4_depth_buckets import units
 from f5_independent_clock import read_independent
-from f6_liquidity_recovery import digest
 from h1_f6_dataset_replay import replay_dataset
 from h1_streaming_parquet import convert
 from h3_momentum_horizons import POLICY as SIGNAL
@@ -21,7 +19,6 @@ from h10_feature_cache import build, load
 from h11_covariance import POLICY
 from h11_risk import POLICY as RISK
 from independent_soak_replay import strict_json
-from post_quote_markout import IndexedBook
 from q13_private_fixture_gate import PREFIX, verify_zip
 
 PIN = "8f2e0ec88a601a92ab4c7bcd0e04b20536fbe46bbd8b3c7f67ae3c1d075c28e5"
@@ -47,7 +44,7 @@ def witness(packets, window):
     points = missing = ready = 0
     latest = None
     last_ready = None
-    for seq, t, w in packets:
+    for _seq, t, w in packets:
         if decision is None:
             decision = ((t + grid - 1) // grid) * grid
         while decision <= t:
@@ -68,12 +65,15 @@ def witness(packets, window):
                 ]
                 if prev is not None:
                     returns.append(
-                        tuple(float((v - old) / old) for v, old in zip(mid, prev))
+                        tuple(
+                            float((v - old) / old)
+                            for v, old in zip(mid, prev, strict=True)
+                        )
                     )
                     returns = returns[-window:]
                 prev = mid
                 if len(returns) == window:
-                    a, b = map(list, zip(*returns))
+                    a, b = map(list, zip(*returns, strict=True))
                     sa, sb = stdev(a), stdev(b)
                     latest = (
                         covariance(a, b),
@@ -135,7 +135,10 @@ def gate(archive, output):
         cache = Path(d) / "cache"
         _, cp = build(dest, PIN, dp, cache)
         sig, _, _ = load(cache, cp, PIN, dp)
-        factory = lambda: read_independent(root, m)
+
+        def factory():
+            return read_independent(root, m)
+
         native, _ = collect(factory)
         require(sig == native, "H11C_SIGNAL_PARITY")
         results = {}
@@ -149,7 +152,7 @@ def gate(archive, output):
                 dest,
                 PIN,
                 "BTC-USD",
-                projector=lambda packets, product: simulate(
+                projector=lambda packets, product, p=p: simulate(
                     packets, sig, risk_policy=RISK, sizing_policy=p
                 ),
                 receipt_pin=dp,
@@ -190,7 +193,7 @@ def gate(archive, output):
                         or x is not None
                         and y is not None
                         and math.isclose(x, y, rel_tol=1e-9, abs_tol=1e-12)
-                        for x, y in zip(actual, latest)
+                        for x, y in zip(actual, latest, strict=True)
                     ),
                     "H11C_NUMERIC_PARITY",
                 )

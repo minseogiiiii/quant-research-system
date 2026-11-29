@@ -3,7 +3,7 @@ import unittest
 from decimal import Decimal
 
 from h3_momentum_horizons import POLICY
-from h9_portfolio import collect, simulate
+from h9_portfolio import simulate
 
 
 def fixture():

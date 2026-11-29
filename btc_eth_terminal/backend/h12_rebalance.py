@@ -49,7 +49,7 @@ def shrink(e, lam):
         )
         z = (1 - lam) * b
         need(a * c > z * z and a * c - z * z > a * c * Decimal("1e-8"), "DEGENERATE")
-        return {"variance": dict(zip(PRODUCTS, (a, c))), "covariance": z}
+        return {"variance": dict(zip(PRODUCTS, (a, c), strict=True)), "covariance": z}
 
 
 def weights(e, method):
@@ -61,12 +61,12 @@ def weights(e, method):
         x = c.sqrt() / (a.sqrt() + c.sqrt())
     else:
         x = Decimal(".5")
-    return dict(zip(PRODUCTS, (x, 1 - x)))
+    return dict(zip(PRODUCTS, (x, 1 - x), strict=True))
 
 
 def validate(p):
     need(type(p) is dict and set(p) == set(POLICY), "POLICY")
-    g, w, a, l, t = (
+    g, w, a, latency, t = (
         p[k]
         for k in (
             "grid_ms",
@@ -77,11 +77,11 @@ def validate(p):
         )
     )
     need(
-        all(type(v) is int for v in (g, w, a, l, t))
+        all(type(v) is int for v in (g, w, a, latency, t))
         and 100 <= g <= 60000
         and 2 <= w <= 120
         and 0 <= a <= 5000
-        and 1 <= l <= 5000
+        and 1 <= latency <= 5000
         and 0 <= t <= 10000,
         "CLOCK",
     )
