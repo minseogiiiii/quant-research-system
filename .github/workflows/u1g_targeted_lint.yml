@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REF_NAME" = integration/u1g-lint-candidate-20261129
-          test "$(git rev-parse HEAD^)" = 9ee649a0eacfeda0bc2593fcf1ef956bcf2e0735
+          test "$(git rev-parse HEAD^)" = 7b15b8c4768bbaa93a0735a9b4a0aab04991dbe1
           mkdir -p "$RUNNER_TEMP/u1g2"
           python btc_eth_terminal/scripts/verify_fincept_vendor.py
           python -m unittest discover -s btc_eth_terminal/tests -p 'test_u1g_vendor_integrity.py' -v
@@ -42,8 +42,8 @@ jobs:
           def git(*args):
               return subprocess.check_output(["git", *args], text=True).strip()
 
-          def lint():
-              r = subprocess.run(["ruff", "check", "--output-format=json", "."],
+          def lint(path="."):
+              r = subprocess.run(["ruff", "check", "--output-format=json", path],
                                  capture_output=True, text=True)
               if r.returncode not in (0, 1):
                   raise RuntimeError("RUFF_FAILED")
@@ -63,12 +63,26 @@ jobs:
                             and local(d).startswith("btc_eth_terminal/")
                             and local(d) not in protected})
           assert targets
+          rejected = []
           for p in targets:
+              source = pathlib.Path(p)
+              old_bytes = source.read_bytes()
+              initial = lint(p)
               r = subprocess.run(["ruff", "check", "--fix", "--no-unsafe-fixes",
                                   "--select", ",".join(sorted(allowed)), p],
                                  capture_output=True, text=True)
               if r.returncode not in (0, 1):
                   raise RuntimeError("RUFF_FIX_FAILED")
+              updated = lint(p)
+              old_counts = collections.Counter(d["code"] for d in initial
+                                               if d["code"] not in allowed)
+              new_counts = collections.Counter(d["code"] for d in updated
+                                               if d["code"] not in allowed)
+              if len(updated) >= len(initial) or any(
+                  n > old_counts[k] for k, n in new_counts.items()
+              ):
+                  source.write_bytes(old_bytes)
+                  rejected.append({"path":p,"new_other":dict(new_counts-old_counts)})
           changed = sorted(git("diff", "--name-only").splitlines())
           assert changed and set(changed) <= set(targets)
           assert {p: git("hash-object", p) for p in protected} == protected
@@ -76,12 +90,13 @@ jobs:
           assert len(after) < len(before)
           old_other = collections.Counter(d["code"] for d in before if d["code"] not in allowed)
           new_other = collections.Counter(d["code"] for d in after if d["code"] not in allowed)
+          print("NONSELECTED_LINT_DELTA", dict(new_other-old_other))
           assert all(n <= old_other[k] for k, n in new_other.items())
           out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "u1g2"
           patch = subprocess.check_output(["git", "diff", "--binary"])
           (out / "format.patch").write_bytes(patch)
           receipt = {"schema":"u1g2_safe_lint_v1", "before":len(before), "after":len(after),
-                     "changed":changed, "protected_count":len(protected),
+                     "changed":changed, "rejected":rejected, "protected_count":len(protected),
                      "remaining_codes":dict(collections.Counter(d["code"] for d in after)),
                      "patch_sha256":hashlib.sha256(patch).hexdigest(),
                      "release_approved":False}
