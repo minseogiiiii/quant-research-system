@@ -31,7 +31,7 @@ jobs:
           def git(*args):
               return subprocess.check_output(["git", *args], text=True).strip()
           baseline = "5f70b6ee2ee775acb1650850a1cc0382aa9b8f1a"
-          old = "0395ba5cf4bb11a1f8b435a56845c442c1d40ad3"
+          old = "b8c76dae4c0bdeb98bb74b3b63de5e5b5317c5a7"
           assert git("rev-parse", "HEAD^") == old
           for ancestor in ("d6e11ef3e49109f9212178719f73ad71156dc2cc",
                            "b664e06dd134faeba941d70d0d04711f73fb6d6e"):

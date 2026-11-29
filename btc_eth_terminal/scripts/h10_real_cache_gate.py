@@ -80,7 +80,11 @@ def gate(archive, output):
             direct_signal_seconds = time.perf_counter() - start
             start = time.perf_counter()
             def execute_projection(
-                packets, product, direct_signals=direct_signals, policy=policy, cash=cash
+                packets,
+                product,
+                direct_signals=direct_signals,
+                policy=policy,
+                cash=cash,
             ):
                 return simulate(packets, direct_signals, policy, initial_cash=cash)
 
