@@ -1,0 +1,159 @@
+name: U1-H exact candidate full qualification (read only)
+on:
+  push:
+    branches: ['integration/u1g-lint-candidate-20261129']
+    paths: ['.github/workflows/u1h_full_qualification.yml']
+permissions:
+  contents: read
+concurrency:
+  group: u1h-full-qualification
+  cancel-in-progress: false
+jobs:
+  lint-and-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.15.22
+      - name: Full first-party lint and exact protected source identities
+        run: |
+          set -euo pipefail
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py
+          ruff check .
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          baseline = "5f70b6ee2ee775acb1650850a1cc0382aa9b8f1a"
+          old = "0395ba5cf4bb11a1f8b435a56845c442c1d40ad3"
+          assert git("rev-parse", "HEAD^") == old
+          for ancestor in ("d6e11ef3e49109f9212178719f73ad71156dc2cc",
+                           "b664e06dd134faeba941d70d0d04711f73fb6d6e"):
+              subprocess.run(["git","merge-base","--is-ancestor",ancestor,"HEAD"],check=True)
+          frozen = ".github/release-evidence/q14_candidate_source_git_blobs.json"
+          pins = json.loads(pathlib.Path(frozen).read_text())["source_git_blobs"]
+          vendor = [p for p in git("ls-files").splitlines()
+                    if p.startswith("btc_eth_terminal/vendor/fincept/")]
+          protected = sorted(set(pins) | set(vendor) | {frozen})
+          assert len(pins)==278 and len(vendor)==8
+          for p in protected:
+              assert git("rev-parse",f"{baseline}:{p}") == git("hash-object",p), p
+          changes = {p:{"historical":sha,"actual":git("hash-object",p)}
+                     for p,sha in pins.items() if sha != git("hash-object",p)}
+          assert set(changes)=={"btc_eth_terminal/scripts/btc_eth_multiday_v20.mjs"}
+          out = {"schema":"u1h_candidate_lineage_v1","head":git("rev-parse","HEAD"),
+                 "baseline":baseline,"protected_files":len(protected),
+                 "historical_pin_exceptions":changes,"vendor_verified":7,
+                 "first_party_ruff_zero":True,"release_approved":False,
+                 "real_orders_enabled":False,"main_promoted":False,
+                 "real_archive_regression":False,"live_continuity_verified":False}
+          (pathlib.Path(os.environ["RUNNER_TEMP"])/"u1h-lineage.json").write_text(
+              json.dumps(out,indent=2)+"\n")
+          print(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: u1h-candidate-lineage
+          path: ${{ runner.temp }}/u1h-lineage.json
+          if-no-files-found: error
+  root-regression:
+    needs: lint-and-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          enable-cache: true
+          version: latest-known
+      - run: uv python install 3.12
+      - run: ./scripts/check.sh
+      - run: .venv/bin/python -m compileall -q btc_eth_terminal/backend btc_eth_terminal/scripts btc_eth_terminal/tests .github/scripts
+      - run: .venv/bin/python -m unittest discover -s .github/scripts -p 'test_q13_private_fixture_gate.py' -v
+      - run: .venv/bin/python -m unittest discover -s .github/scripts -p 'test_q12_ruff_compare.py' -v
+      - run: .venv/bin/python .github/scripts/q7_static_cost_regression.py
+  terminal-regression:
+    needs: lint-and-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: btc_eth_terminal/backend:btc_eth_terminal/scripts:btc_eth_terminal/tests:.github/scripts:src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install pyarrow==19.0.1 duckdb==1.2.2 numpy==2.2.6 pandas==2.2.3 pydantic==2.13.4 pydantic-settings==2.14.2
+      - name: Full Python terminal discovery, fail on skips
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s btc_eth_terminal/tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/terminal.log"
+          grep -Eq '^Ran [1-9][0-9]* tests? in ' "$RUNNER_TEMP/terminal.log"
+          grep -q '^OK$' "$RUNNER_TEMP/terminal.log"
+          if grep -Eq '^OK \(skipped=|\.\.\. skipped ' "$RUNNER_TEMP/terminal.log"; then exit 1; fi
+      - run: node --test btc_eth_terminal/tests/q24_ws_close_probe.test.mjs
+  workspace-regression:
+    needs: lint-and-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: btc_eth_terminal/frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Compile all current research and workspace contracts
+        run: |
+          set -euo pipefail
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/workspace-compiled src/workspace/model.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/compiled src/datahub/resilientStore.ts src/datahub/resilientClient.ts
+          npx --no-install tsc --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/candle-compiled src/workspace/candleContract.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/heatmap-compiled src/heatmap/contract.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/flow-compiled src/orderflow/contract.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/micro-compiled src/microstructure/pair.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/research-compiled src/research/diagnosticContract.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/qualification-compiled src/research/qualificationContract.ts
+          node --experimental-strip-types --test tests/workspace.test.mjs tests/resilientStore.test.mjs tests/candleContract.test.mjs tests/heatmap.test.mjs tests/orderflow.test.mjs tests/microstructure.test.mjs tests/researchDiagnostic.test.mjs tests/qualification.test.mjs tests/marketStateIntegrity.test.mjs tests/quoteArithmeticIntegrity.test.mjs tests/sourceQuoteIntegrity.test.mjs tests/v36_1_completed_candle_feed.test.mjs tests/v36_client_liveness.test.mjs 2>&1 | tee "$RUNNER_TEMP/frontend.log"
+          grep -Eq '^# tests [1-9][0-9]*$' "$RUNNER_TEMP/frontend.log"
+          grep -q '^# fail 0$' "$RUNNER_TEMP/frontend.log"
+          grep -q '^# skipped 0$' "$RUNNER_TEMP/frontend.log"
+          npx --no-install tsc --noEmit
+          for config in vite.config.ts vite.fincept.config.ts vite.workspace.config.ts vite.microstructure.config.ts vite.heatmap.config.ts vite.orderflow.config.ts; do
+            npx --no-install vite build --config "$config"
+          done
+  browser-fixtures:
+    needs: workspace-regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --prefix btc_eth_terminal/frontend
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python btc_eth_terminal/scripts/f3_workspace_browser.py

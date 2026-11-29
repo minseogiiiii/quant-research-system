@@ -224,7 +224,7 @@ def project(packets, policy=None, *, initial_cash="10000"):
         counts["batches"] += 1
         need(len(plans) < 200000, "PLAN_BOUND")
         plans.append((t, [(k, s, q, seq, m, c) for k, s, q, seq, m, c in intent]))
-        for k, side, q, stamp, m, c in intent:
+        for k, side, q, stamp, _m, _c in intent:
             pending[k] = (side, q, t + lat, t, stamp)
             counts["intents"] += 1
 

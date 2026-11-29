@@ -1,4 +1,4 @@
-"""Standalone qualification of unmodified Fincept algorithms, not a strategy backtest."""
+"""Qualify unmodified Fincept algorithms; not a strategy backtest."""
 
 import math
 import sys
