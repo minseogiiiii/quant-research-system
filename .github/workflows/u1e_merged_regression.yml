@@ -1,0 +1,87 @@
+name: U1-E merged-tree bounded regression
+on:
+  push:
+    branches: ['integration/u1e-regression-20261128']
+    paths: ['.github/workflows/u1e_merged_regression.yml']
+permissions:
+  contents: read
+concurrency:
+  group: u1e-merged-regression
+  cancel-in-progress: false
+jobs:
+  operations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: btc_eth_terminal/backend:btc_eth_terminal/scripts:btc_eth_terminal/tests:.github/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and both ancestors
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor d6e11ef3e49109f9212178719f73ad71156dc2cc HEAD
+          git merge-base --is-ancestor b664e06dd134faeba941d70d0d04711f73fb6d6e HEAD
+          git diff --exit-code 46ac80eb1ee13f70a9f516600849b1a5d04c4b95 HEAD -- btc_eth_terminal
+          test "$(git hash-object btc_eth_terminal/scripts/q292_dual_gateway.py)" = c20392f6883e26b92d4a1345afb95b0cae878719
+          node --check btc_eth_terminal/scripts/btc_eth_multiday_v20.mjs
+      - name: Bounded fixture and contract tests only
+        run: |
+          set -euo pipefail
+          for pattern in test_f3_candle_bundle.py test_q292_dual_gateway.py test_q292_isolated_observer.py test_q294_duplicate_snapshot.py test_v36_2_transport_gap.py test_q293_b4_diagnostics.py test_q293_c1_contract.py; do
+            python -m unittest discover -s btc_eth_terminal/tests -p "$pattern" -v 2>&1 | tee "$RUNNER_TEMP/u1e-operation-test.log"
+            grep -Eq '^Ran [1-9][0-9]* tests? in ' "$RUNNER_TEMP/u1e-operation-test.log"
+            if grep -Eq '^OK \(skipped=|\.\.\. skipped ' "$RUNNER_TEMP/u1e-operation-test.log"; then exit 1; fi
+          done
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: btc_eth_terminal/backend:btc_eth_terminal/scripts:btc_eth_terminal/tests:.github/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1 duckdb==1.2.2 numpy==2.2.6 pandas==2.2.3
+      - name: Existing research and archive fixture suites
+        run: |
+          set -euo pipefail
+          for pattern in 'test_h1_*.py' 'test_f6_*.py' 'test_h2_*.py' 'test_h3_*.py' 'test_h4_*.py' test_h13_native_store.py; do
+            python -m unittest discover -s btc_eth_terminal/tests -p "$pattern" -v 2>&1 | tee "$RUNNER_TEMP/u1e-research-test.log"
+            grep -Eq '^Ran [1-9][0-9]* tests? in ' "$RUNNER_TEMP/u1e-research-test.log"
+            if grep -Eq '^OK \(skipped=|\.\.\. skipped ' "$RUNNER_TEMP/u1e-research-test.log"; then exit 1; fi
+          done
+  workspace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: btc_eth_terminal/frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: |
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/workspace-compiled src/workspace/model.ts
+          node --test tests/workspace.test.mjs
+          npx --no-install tsc --noEmit
+          npx --no-install vite build --config vite.workspace.config.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/compiled src/datahub/resilientStore.ts src/datahub/resilientClient.ts
+          node --test tests/resilientStore.test.mjs
+          npx --no-install tsc --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/candle-compiled src/workspace/candleContract.ts
+          node --test tests/candleContract.test.mjs
