@@ -1,0 +1,156 @@
+name: U1-G bounded AST-preserving source cleanup
+on:
+  push:
+    branches: ['integration/u1g-lint-candidate-20261129']
+    paths: ['.github/workflows/u1g_ast_cleanup.yml']
+permissions:
+  contents: read
+concurrency:
+  group: u1g-ast-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      PYTHONPATH: btc_eth_terminal/backend:btc_eth_terminal/scripts:btc_eth_terminal/tests:.github/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install ruff==0.15.22 pyarrow==19.0.1 duckdb==1.2.2 numpy==2.2.6 pandas==2.2.3
+      - name: Format only unpinned first-party Python with exact AST and comment preservation
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = integration/u1g-lint-candidate-20261129
+          test "$(git rev-parse HEAD^)" = 5f70b6ee2ee775acb1650850a1cc0382aa9b8f1a
+          mkdir -p "$RUNNER_TEMP/u1g"
+          python - <<'PY'
+          import ast, collections, hashlib, io, json, os, pathlib, subprocess, tokenize
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          def blob(p):
+              return git("hash-object", p)
+
+          def lint():
+              r = subprocess.run(["ruff", "check", "--output-format=json", "."],
+                                 capture_output=True, text=True)
+              if r.returncode not in (0, 1):
+                  raise RuntimeError("RUFF_EXECUTION_FAILED")
+              return json.loads(r.stdout)
+
+          def syntax(data):
+              return ast.dump(ast.parse(data, type_comments=True), include_attributes=False)
+
+          def comments(data):
+              return [t.string for t in tokenize.tokenize(io.BytesIO(data).readline)
+                      if t.type == tokenize.COMMENT]
+
+          frozen = ".github/release-evidence/q14_candidate_source_git_blobs.json"
+          vendor = "btc_eth_terminal/vendor/fincept/UPSTREAM.json"
+          pins = json.loads(pathlib.Path(frozen).read_text())["source_git_blobs"]
+          manifest = json.loads(pathlib.Path(vendor).read_text())
+          assert len(pins) == 278 and len(manifest["files"]) == 7
+          assert manifest["commit"] == "914134de5fd227fe66969c4591ac9ca7e461cdf4"
+          for row in manifest["files"]:
+              assert blob(row["local"]) == row["git_blob"], row["local"]
+          protected = {p: blob(p) for p in set(pins) | {frozen, vendor}
+                       | {row["local"] for row in manifest["files"]}}
+          tracked = set(git("ls-files").splitlines())
+
+          def local_path(d):
+              return pathlib.Path(d["filename"]).resolve().relative_to(pathlib.Path.cwd()).as_posix()
+
+          def group(p):
+              if p.startswith("btc_eth_terminal/vendor/"):
+                  return "vendor"
+              if p in pins:
+                  return "frozen"
+              return "first_party"
+
+          def summary(rows):
+              return dict(collections.Counter(group(local_path(d)) for d in rows))
+
+          before = lint()
+          targets = sorted({local_path(d) for d in before
+                            if group(local_path(d)) == "first_party"
+                            and local_path(d).startswith("btc_eth_terminal/")
+                            and local_path(d).endswith(".py")})
+          changed, rejected = [], []
+          for name in targets:
+              assert name in tracked, name
+              p = pathlib.Path(name)
+              assert not p.is_symlink(), name
+              old = p.read_bytes()
+              r = subprocess.run(["ruff", "format", name], capture_output=True, text=True)
+              new = p.read_bytes()
+              if r.returncode or syntax(old) != syntax(new) or comments(old) != comments(new):
+                  p.write_bytes(old)
+                  rejected.append(name)
+              elif old != new:
+                  changed.append(name)
+          assert {p: blob(p) for p in protected} == protected
+          assert sorted(git("diff", "--name-only").splitlines()) == changed
+          assert all(group(p) == "first_party" for p in changed)
+          after = lint()
+          assert summary(after).get("first_party", 0) < summary(before).get("first_party", 0)
+          assert summary(after).get("vendor", 0) == summary(before).get("vendor", 0)
+          assert summary(after).get("frozen", 0) == summary(before).get("frozen", 0)
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "u1g"
+          patch = subprocess.check_output(["git", "diff", "--binary"])
+          (out / "format.patch").write_bytes(patch)
+          report = {"schema": "u1g_ast_cleanup_v1", "source": git("rev-parse", "HEAD"),
+                    "before": summary(before), "after": summary(after),
+                    "remaining_codes": dict(collections.Counter(d["code"] for d in after
+                                               if group(local_path(d)) == "first_party")),
+                    "changed": changed, "rejected": rejected,
+                    "protected_count": len(protected), "vendor_verified": 7,
+                    "patch_sha256": hashlib.sha256(patch).hexdigest(),
+                    "full_lint_pass": not after, "release_approved": False}
+          (out / "receipt.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          PY
+          git diff --check
+      - name: Re-run merged operational and research fixtures on formatted tree
+        run: |
+          set -euo pipefail
+          for pattern in test_f3_candle_bundle.py test_q292_dual_gateway.py test_q292_isolated_observer.py test_q294_duplicate_snapshot.py test_v36_2_transport_gap.py test_q293_b4_diagnostics.py test_q293_c1_contract.py 'test_h1_*.py' 'test_f6_*.py' 'test_h2_*.py' 'test_h3_*.py' 'test_h4_*.py' test_h13_native_store.py; do
+            python -m unittest discover -s btc_eth_terminal/tests -p "$pattern" -v 2>&1 | tee "$RUNNER_TEMP/u1g-test.log"
+            grep -Eq '^Ran [1-9][0-9]* tests? in ' "$RUNNER_TEMP/u1g-test.log"
+            if grep -Eq '^OK \(skipped=|\.\.\. skipped ' "$RUNNER_TEMP/u1g-test.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u1g-format-evidence
+          path: ${{ runner.temp }}/u1g/
+          if-no-files-found: error
+      - name: Commit only validated format changes to isolated candidate
+        env:
+          U1G_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = integration/u1g-lint-candidate-20261129
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --binary > "$RUNNER_TEMP/u1g-after-tests.patch"
+          cmp "$RUNNER_TEMP/u1g/format.patch" "$RUNNER_TEMP/u1g-after-tests.patch"
+          git diff --check
+          git add -u -- btc_eth_terminal
+          git diff --cached --quiet && exit 1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'U1-G: AST-equivalent first-party formatting; residual lint pending'
+          askpass="$(mktemp)"
+          trap 'rm -f "$askpass"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) printf "%s\n" x-access-token;; *) printf "%s\n" "$U1G_PUSH_TOKEN";; esac' > "$askpass"
+          chmod 700 "$askpass"
+          GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
