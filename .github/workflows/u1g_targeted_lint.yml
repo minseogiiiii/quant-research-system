@@ -1,0 +1,127 @@
+name: U1-G2 targeted safe lint and separate vendor gate
+on:
+  push:
+    branches: ['integration/u1g-lint-candidate-20261129']
+    paths: ['.github/workflows/u1g_targeted_lint.yml']
+permissions:
+  contents: read
+concurrency:
+  group: u1g-targeted-lint
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      PYTHONPATH: btc_eth_terminal/backend:btc_eth_terminal/scripts:btc_eth_terminal/tests:.github/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install ruff==0.15.22 pyarrow==19.0.1 duckdb==1.2.2 numpy==2.2.6 pandas==2.2.3
+      - name: Verify vendor boundary and fix only Ruff safe import and compatibility rules
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = integration/u1g-lint-candidate-20261129
+          test "$(git rev-parse HEAD^)" = 9ee649a0eacfeda0bc2593fcf1ef956bcf2e0735
+          mkdir -p "$RUNNER_TEMP/u1g2"
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py
+          python -m unittest discover -s btc_eth_terminal/tests -p 'test_u1g_vendor_integrity.py' -v
+          python - <<'PY'
+          import collections, hashlib, json, os, pathlib, subprocess
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          def lint():
+              r = subprocess.run(["ruff", "check", "--output-format=json", "."],
+                                 capture_output=True, text=True)
+              if r.returncode not in (0, 1):
+                  raise RuntimeError("RUFF_FAILED")
+              return json.loads(r.stdout)
+
+          def local(d):
+              return pathlib.Path(d["filename"]).resolve().relative_to(pathlib.Path.cwd()).as_posix()
+
+          frozen = ".github/release-evidence/q14_candidate_source_git_blobs.json"
+          pins = json.loads(pathlib.Path(frozen).read_text())["source_git_blobs"]
+          vendor = set(p for p in git("ls-files").splitlines()
+                       if p.startswith("btc_eth_terminal/vendor/fincept/"))
+          protected = {p: git("hash-object", p) for p in set(pins) | vendor | {frozen}}
+          before = lint()
+          allowed = {"I001", "UP035", "UP017", "SIM117"}
+          targets = sorted({local(d) for d in before if d["code"] in allowed
+                            and local(d).startswith("btc_eth_terminal/")
+                            and local(d) not in protected})
+          assert targets
+          for p in targets:
+              r = subprocess.run(["ruff", "check", "--fix", "--no-unsafe-fixes",
+                                  "--select", ",".join(sorted(allowed)), p],
+                                 capture_output=True, text=True)
+              if r.returncode not in (0, 1):
+                  raise RuntimeError("RUFF_FIX_FAILED")
+          changed = sorted(git("diff", "--name-only").splitlines())
+          assert changed and set(changed) <= set(targets)
+          assert {p: git("hash-object", p) for p in protected} == protected
+          after = lint()
+          assert len(after) < len(before)
+          old_other = collections.Counter(d["code"] for d in before if d["code"] not in allowed)
+          new_other = collections.Counter(d["code"] for d in after if d["code"] not in allowed)
+          assert all(n <= old_other[k] for k, n in new_other.items())
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "u1g2"
+          patch = subprocess.check_output(["git", "diff", "--binary"])
+          (out / "format.patch").write_bytes(patch)
+          receipt = {"schema":"u1g2_safe_lint_v1", "before":len(before), "after":len(after),
+                     "changed":changed, "protected_count":len(protected),
+                     "remaining_codes":dict(collections.Counter(d["code"] for d in after)),
+                     "patch_sha256":hashlib.sha256(patch).hexdigest(),
+                     "release_approved":False}
+          (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          (out / "remaining.json").write_text(json.dumps(after, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          for d in after:
+              print(f'{d["code"]} {local(d)}:{d["location"]["row"]}: {d["message"]}')
+          PY
+          git diff --check
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py
+      - name: Re-run all bounded F and H fixture suites and operational tests
+        run: |
+          set -euo pipefail
+          for pattern in 'test_f[0-9]*.py' 'test_h[0-9]*.py' test_fincept_qualification.py test_q292_dual_gateway.py test_q292_isolated_observer.py test_q294_duplicate_snapshot.py test_v36_2_transport_gap.py test_q293_b4_diagnostics.py test_q293_c1_contract.py; do
+            python -m unittest discover -s btc_eth_terminal/tests -p "$pattern" -v 2>&1 | tee "$RUNNER_TEMP/u1g2-test.log"
+            grep -Eq '^Ran [1-9][0-9]* tests? in ' "$RUNNER_TEMP/u1g2-test.log"
+            if grep -Eq '^OK \(skipped=|\.\.\. skipped ' "$RUNNER_TEMP/u1g2-test.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u1g2-lint-evidence
+          path: ${{ runner.temp }}/u1g2/
+          if-no-files-found: error
+      - name: Commit only validated source fixes to candidate
+        env:
+          U1G_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = integration/u1g-lint-candidate-20261129
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --binary > "$RUNNER_TEMP/u1g2-after-tests.patch"
+          cmp "$RUNNER_TEMP/u1g2/format.patch" "$RUNNER_TEMP/u1g2-after-tests.patch"
+          git diff --check
+          git add -u -- btc_eth_terminal
+          git diff --cached --quiet && exit 1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'U1-G2: verified safe import and compatibility fixes'
+          askpass="$(mktemp)"
+          trap 'rm -f "$askpass"' EXIT
+          printf '%s\n' '#!/bin/sh' 'case "$1" in *Username*) printf "%s\n" x-access-token;; *) printf "%s\n" "$U1G_PUSH_TOKEN";; esac' > "$askpass"
+          chmod 700 "$askpass"
+          GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
