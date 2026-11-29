@@ -5,7 +5,8 @@ paired marks reset the window; never forward fill or bridge source gaps.
 """
 
 from collections import deque
-from decimal import Decimal, localcontext, ROUND_FLOOR
+from decimal import ROUND_FLOOR, Decimal, localcontext
+
 from f4_depth_buckets import SCALE
 from f6_liquidity_recovery import digest
 

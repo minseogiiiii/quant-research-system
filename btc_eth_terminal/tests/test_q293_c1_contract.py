@@ -1,6 +1,7 @@
 import unittest
+
 from q293_c1_dual_18000s import DURATION, MIN_FREE, RSS_LIMIT
-from q293_long_policy import admission, budgets, GIB
+from q293_long_policy import GIB, admission, budgets
 
 
 class C1Contract(unittest.TestCase):

@@ -20,6 +20,7 @@ from f2_research_contract import (
     qualified_pbo,
     regular_returns,
 )
+
 from world_quant_system.backtest.metrics import _sharpe_ratio
 
 

@@ -107,6 +107,5 @@ class FlowContracts(unittest.TestCase):
         with patch(
             "f4_order_flow.verify_capture",
             return_value={"source_eligible_for_state_replay": True, "connections": 2},
-        ):
-            with self.assertRaisesRegex(ValueError, "SINGLE_ADMITTED_EPOCH"):
-                build(".", "a" * 64)
+        ), self.assertRaisesRegex(ValueError, "SINGLE_ADMITTED_EPOCH"):
+            build(".", "a" * 64)

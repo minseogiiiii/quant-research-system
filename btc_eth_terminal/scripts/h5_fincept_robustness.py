@@ -5,22 +5,24 @@ witnesses. No actual strategy fitting, no holdout access, no deployment.
 """
 
 from __future__ import annotations
+
 import argparse
 import itertools
 import json
 import math
 from pathlib import Path
 from statistics import NormalDist, mean, stdev
+
 import numpy as np
-from f2_research_contract import regular_returns, psr_reference
-from f6_fincept_metrics_adapter import load, VENDOR, PIN
-from h5_experiment_registry import snapshot, series_hash, sha, need
+from f2_research_contract import psr_reference, regular_returns
+from f6_fincept_metrics_adapter import PIN, VENDOR, load
+from h5_experiment_registry import need, series_hash, sha, snapshot
 from independent_soak_replay import strict_json
 
 
 def modules():
     metrics = load()
-    from base import robustness, monte_carlo
+    from base import monte_carlo, robustness
 
     for m in (metrics, robustness, monte_carlo):
         need(Path(m.__file__).resolve().is_relative_to(VENDOR), "VENDOR_MODULE")

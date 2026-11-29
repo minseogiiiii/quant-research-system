@@ -1,6 +1,7 @@
 """Descriptive information coefficients; no model selection or OOS claim."""
 
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
@@ -9,8 +10,9 @@ import re
 from decimal import Decimal, localcontext
 from pathlib import Path
 from statistics import fmean
-from f4_ofi_markout import build
+
 from f4_ofi_independent import audit
+from f4_ofi_markout import build
 from f4_order_flow import read_packets
 from independent_soak_replay import strict_json
 
