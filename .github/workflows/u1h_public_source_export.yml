@@ -1,0 +1,30 @@
+name: U1-H exact public source export (no private data)
+on:
+  push:
+    branches: ['integration/u1g-lint-candidate-20261129']
+    paths: ['.github/workflows/u1h_public_source_export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Export already-public tracked source only at the exact tested commit
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/u1h-source"
+          git archive --format=zip --output="$RUNNER_TEMP/u1h-source/source.zip" ba4fe09ab63b6bff10f28031bbf6374050a3114e
+          git rev-parse ba4fe09ab63b6bff10f28031bbf6374050a3114e^{tree} > "$RUNNER_TEMP/u1h-source/tree.txt"
+          cd "$RUNNER_TEMP/u1h-source"
+          sha256sum source.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: u1h-exact-public-source
+          path: ${{ runner.temp }}/u1h-source/
+          if-no-files-found: error
+          retention-days: 1
