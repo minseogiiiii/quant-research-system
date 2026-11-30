@@ -1,0 +1,28 @@
+name: U1-H offline public dependency transport
+on:
+  push:
+    branches: ['integration/u1g-lint-candidate-20261129']
+    paths: ['.github/workflows/u1h_offline_dependencies.yml']
+permissions:
+  contents: read
+jobs:
+  wheels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Download only pinned public PyPI binary dependencies for isolated local regression
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/u1h-wheelhouse"
+          python -m pip download --only-binary=:all: --no-deps --index-url https://pypi.org/simple --dest "$RUNNER_TEMP/u1h-wheelhouse" pyarrow==19.0.1 duckdb==1.2.2
+          cd "$RUNNER_TEMP/u1h-wheelhouse"
+          sha256sum *.whl > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: u1h-public-wheelhouse
+          path: ${{ runner.temp }}/u1h-wheelhouse/
+          if-no-files-found: error
+          retention-days: 1
