@@ -1,0 +1,61 @@
+name: U1-H4 private transport diagnostics (read only)
+on:
+  push:
+    branches: ['remediation/u1h4-private-transport-20261130']
+    paths: ['.github/workflows/u1h4_private_transport.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source boundaries and offline contracts
+        id: offline
+        run: |
+          set -euo pipefail
+          git diff --exit-code 0dd28ff425095919fb0fa11639b37330e3647b74 HEAD -- btc_eth_terminal src scripts pyproject.toml
+          python -m unittest discover -s .github/scripts -p 'test_q16_private_archive_transport.py' -v
+          python -m unittest discover -s .github/scripts -p 'test_u1h4_private_transport.py' -v
+          python -m unittest discover -s .github/scripts -p 'test_q13_private_fixture_gate.py' -v
+      - name: Q7 pinned archive transport
+        if: steps.offline.outcome == 'success'
+        env:
+          Q13_PRIVATE_RELEASE_URL: ${{ secrets.Q13_PRIVATE_RELEASE_URL }}
+          Q13_GITHUB_ARCHIVE_TOKEN: ${{ secrets.Q13_GITHUB_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf -- "$tmp"' EXIT
+          python .github/scripts/q16_secure_private_archive_download.py --output "$tmp/frozen.zip"
+      - name: Original v34.1 pinned archive transport
+        if: always() && steps.offline.outcome == 'success'
+        env:
+          Q13_GITHUB_ARCHIVE_TOKEN: ${{ secrets.Q13_GITHUB_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf -- "$tmp"' EXIT
+          git show d4c787872a96b6d2a4b0fbd71611543df5755ffa:.github/scripts/p0_fetch_v34.py > "$tmp/p0_fetch_v34.py"
+          PYTHONPATH="$tmp:.github/scripts" python - "$tmp/v34.zip" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          from p0_fetch_v34 import fetch
+          try:
+              fetch(Path(sys.argv[1]))
+          except (ValueError, OSError, KeyError, TypeError) as exc:
+              reason = str(exc)
+              if not re.fullmatch(r"(?:Q16_PRIVATE_(?:GITHUB_REPOSITORY|GITHUB_TAG|GITHUB_ASSET|HTTPS_STORAGE)_(?:HTTP_[0-9]{3}_CURL_[0-9]+|TIMEOUT|STATUS_UNAVAILABLE)|P0_V34_[A-Z0-9_]+)", reason):
+                  reason = "P0_V34_PRIVATE_ORIGINAL_UNAVAILABLE_OR_REJECTED"
+              raise SystemExit(reason) from None
+          PY
