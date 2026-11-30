@@ -93,25 +93,54 @@ def select_asset(release: dict, expected_tag: str) -> int:
     return asset_id
 
 
+def _config_quote(value: str) -> str:
+    # Never permit config-line injection; keep secrets and signed URLs off argv.
+    if any(ord(char) < 32 or ord(char) == 127 for char in value):
+        raise ValueError("Q16_PRIVATE_CONFIG_CONTROL_CHARACTER")
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def _request_stage(url: str) -> str:
+    parsed = urlsplit(url)
+    if parsed.hostname == "api.github.com":
+        if GITHUB_TAG_PATH.fullmatch(parsed.path):
+            return "GITHUB_TAG"
+        if GITHUB_ASSET_PATH.fullmatch(parsed.path):
+            return "GITHUB_ASSET"
+        if re.fullmatch(GITHUB_OWNER_REPO, parsed.path):
+            return "GITHUB_REPOSITORY"
+    return "HTTPS_STORAGE"
+
+
 def curl_to_file(
     url: str, target: Path, headers: list[str], max_bytes: int
 ) -> None:
+    stage = _request_stage(url)
+    config = "url = " + _config_quote(url) + "\n"
+    config += "".join("header = " + _config_quote(h) + "\n" for h in headers)
     command = [
-        "curl", "--fail", "--silent", "--show-error", "--location",
+        "curl", "--disable", "--fail", "--silent", "--show-error", "--location",
         "--proto", "=https", "--proto-redir", "=https",
         "--max-redirs", "4", "--connect-timeout", "15", "--max-time", "300",
         "--max-filesize", str(max_bytes), "--retry", "1",
-        "--output", str(target),
+        "--output", str(target), "--write-out", "%{http_code}", "--config", "-",
     ]
-    for header in headers:
-        command.extend(("--header", header))
-    command.append(url)
-    result = subprocess.run(
-        command, check=False, capture_output=True, text=True, timeout=315
-    )
-    if result.returncode:
-        # Never print stdout, stderr, command, signed URL, or bearer token.
-        raise ValueError(f"Q16_PRIVATE_CURL_EXIT_{result.returncode}")
+    try:
+        result = subprocess.run(
+            command, input=config, check=False, capture_output=True,
+            text=True, timeout=315,
+        )
+    except subprocess.TimeoutExpired:
+        raise ValueError(f"Q16_PRIVATE_{stage}_TIMEOUT") from None
+    # The only accepted output is curl's three-digit HTTP status. Never emit
+    # response bodies, stderr, request metadata, credentials, or redirect URLs.
+    code = result.stdout.strip()
+    if not re.fullmatch(r"[0-9]{3}", code):
+        raise ValueError(f"Q16_PRIVATE_{stage}_STATUS_UNAVAILABLE")
+    if result.returncode or code != "200":
+        raise ValueError(
+            f"Q16_PRIVATE_{stage}_HTTP_{code}_CURL_{result.returncode}"
+        )
 
 
 def download(destination: Path) -> None:
