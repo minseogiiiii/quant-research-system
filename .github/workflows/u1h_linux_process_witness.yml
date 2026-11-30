@@ -1,0 +1,33 @@
+name: U1-H3 exact Linux process isolation witness
+on:
+  push:
+    branches: ['integration/u1g-lint-candidate-20261129']
+    paths: ['.github/workflows/u1h_linux_process_witness.yml']
+permissions:
+  contents: read
+jobs:
+  linux-process:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: btc_eth_terminal/backend:btc_eth_terminal/scripts:btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require original exact terminal tree and Linux procfs capability
+        run: |
+          set -euo pipefail
+          git diff --exit-code ba4fe09ab63b6bff10f28031bbf6374050a3114e HEAD -- btc_eth_terminal
+          test -r "/proc/$$/task/$$/children"
+          python -m unittest discover -s btc_eth_terminal/tests -p 'test_q292_isolated_observer.py' -v 2>&1 | tee "$RUNNER_TEMP/linux-witness.log"
+          grep -q '^Ran 3 tests' "$RUNNER_TEMP/linux-witness.log"
+          grep -q '^OK$' "$RUNNER_TEMP/linux-witness.log"
+          echo 'EXACT_LINUX_SYNTHETIC_ORPHAN_CLEANUP_PASS'
