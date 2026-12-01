@@ -102,3 +102,5 @@ jobs:
 # Keep diagnostic failure labels and first-party lint contract.
 
 # Resolve I001 using explicit module imports; no gate changes.
+
+# Exact E501 repair; original storage operations and thresholds unchanged.

@@ -54,7 +54,8 @@ function syncDirectory(dir){const role=dir===chunksDir?'chunk_dir':'manifest_dir
          "fd=q299d5Call('chunk_open',()=>fs.openSync(part,'wx'));"),
     ]
     for index, (before, after) in enumerate(replacements):
-        source = phase_probe.replace_once(source, before, after, f"d5_collector_{index}")
+        source = phase_probe.replace_once(
+            source, before, after, f"d5_collector_{index}")
     return source
 
 
