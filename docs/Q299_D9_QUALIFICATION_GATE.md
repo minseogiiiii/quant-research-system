@@ -1,0 +1,10 @@
+# D9 qualification: restore the original research terminal release path
+
+D8B exact tested source fa716404d548c78a372b7fe6ee5882a36e1b1173. Two successful original wire and integration runs:
+- 46743999497 source 6c8de35e2e448624aed482b9477a65f8671a4250: 23 Node + 6 Python, artifact 15540380133 SHA-256 ba9eefd2813ae1a8d50c38e7797d32c91a5ce72593c1904ece61cfc920e9ea46.
+- 46744185925 latest source: 29 Node + 6 Python, artifact 15540440235 SHA-256 c40922e3f294e22e190409c8a11ec3efedef03b0714da866bc382a31a8134a8e.
+Both ZIPs independently downloaded, hash and CRC verified, tests.txt only. Latest 35/35 includes six barrier tests, actual observer/HTTP/SSE stress and original duplicate, sequence and heartbeat wire-fault tests. 64 total test executions, not 64 distinct tests. No production code changed.
+
+D9 uses three independent runners, exact original prior artifact pins, original B5 synthetic 90-second test with two process faults and eight SSE clients, followed only on B5 pass by unchanged Q299-D recurrent six-cycle dual-source load. Same workload, archive clock, target windows, memory and observer/ledger gates. Candidate only substituted in disposable CI checkout, external network isolated. Do not change acceptance thresholds, select successes, or claim operational qualification from a synthetic test. All three B5 and 36/36 source-cycles required. Distinct B5 and Q299 receipts retained including any failure. Candidate retains synthetic-only admission and is not live-ready; complete session manifest/real source integration and independent qualification remain separate. Private archive 401 and missing frozen original v34.1 remain unified regression blockers. No main merge, five-hour market run, order execution, or alpha claims.
+
+Original goal: accurate, reproducible BTC/ETH market research terminal. After D9, review production eligibility and reconcile canonical branch with U1, then exact regression and Research Registry integration; no unnecessary new engines before closing current stability gates.
