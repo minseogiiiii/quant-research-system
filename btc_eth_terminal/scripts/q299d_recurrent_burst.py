@@ -23,7 +23,6 @@ from q293_long_policy import DISK_RESERVE, GIB, process_sample
 from q293_source_ledger import SourceLedger
 from q293_source_ledger import audit as audit_source_ledger
 from q298_capacity_stress import Window
-from q299d2_phase_attribution import audit_phase
 from q299_dual_observer_stress import (
     TAP_FRAME_CAP,
     TARGET_BYTES_1S,
@@ -33,6 +32,7 @@ from q299_dual_observer_stress import (
     WitnessObserver,
     read_receipt,
 )
+from q299d2_phase_attribution import audit_phase
 
 CYCLES = 6
 DURATION = 240
@@ -104,7 +104,8 @@ def audit_cycles(archive, manifest, attempts):
                 m["records"] += 1
                 if len(line) >= 5_199_000:
                     m["large_sequences"].append(seq)
-                    m["phase_records"][seq] = (int(env["local_monotonic_ns"]), len(line))
+                    m["phase_records"][seq] = (
+                        int(env["local_monotonic_ns"]), len(line))
                 for w in m["windows"]:
                     w.add(int(env["local_monotonic_ns"]), len(line))
     need(seen == wanted, "Q299D_WITNESS_HASH")
@@ -130,7 +131,8 @@ def audit_cycles(archive, manifest, attempts):
 
 def run(root, output):
     root.mkdir(mode=0o700)
-    report = {"schema": "q299d2_phase_diagnostic_v1", "instrumented": True, "status": "FAIL",
+    report = {"schema": "q299d2_phase_diagnostic_v1", "instrumented": True,
+              "status": "FAIL",
               "synthetic": True, "market_socket_opened": False,
               "real_orders_enabled": False, "zero_gap_certified": False,
               "five_hour_approved": False, "cycles_required": CYCLES,
@@ -335,7 +337,7 @@ def run(root, output):
                  for c in a["cycles"]), "Q299D_CYCLE_AUDIT")
     except Exception as exc:
         failure = failure or (str(exc) if isinstance(exc, ValueError)
-                              and str(exc).startswith("Q299D_")
+                              and str(exc).startswith(("Q299D_", "Q299D2_"))
                               else type(exc).__name__)
     report["failure"] = failure
     report["status"] = "PASS" if failure is None else "FAIL"

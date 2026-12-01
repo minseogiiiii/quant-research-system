@@ -1,6 +1,6 @@
 """Bounded same-process phase attribution joined to sealed archive timestamps."""
-from q299_dual_observer_stress import TARGET_BYTES_100MS
 from q298_capacity_stress import Window
+from q299_dual_observer_stress import TARGET_BYTES_100MS
 
 PHASES = ("offer", "receive", "parsed", "validated", "envelope",
           "write_start", "write_end", "append_return", "callback_return")

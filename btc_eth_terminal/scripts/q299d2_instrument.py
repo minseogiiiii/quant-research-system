@@ -23,12 +23,14 @@ def collector(source):
          "\n  diskAdmission(bytes.length);"),
         ("const started=process.hrtime.bigint();\n  if(fs.writeSync(fd,bytes)",
          "const started=process.hrtime.bigint();"
-         "\n  if(syntheticFixture)globalThis.__q299d2Trace?.(seq,'write_start',started.toString());"
+         "\n  if(syntheticFixture)globalThis.__q299d2Trace?."
+         "(seq,'write_start',started.toString());"
          "\n  if(fs.writeSync(fd,bytes)"),
         ("const elapsed=Number(process.hrtime.bigint()-started);",
          "const ended=process.hrtime.bigint();"
          "\n  const elapsed=Number(ended-started);"
-         "\n  if(syntheticFixture)globalThis.__q299d2Trace?.(seq,'write_end',ended.toString());"),
+         "\n  if(syntheticFixture)globalThis.__q299d2Trace?."
+         "(seq,'write_end',ended.toString());"),
     ]
     for before, after in replacements:
         source = replace_once(source, before, after)
@@ -62,7 +64,10 @@ def fixture(source):
     }finally{delete globalThis.__q299d2Trace;}
     phaseTrace.push(trace);
    }""",
-    ).replace("frame_bytes:sizes,prebuilt:true,", "frame_bytes:sizes,prebuilt:true,phase_trace:phaseTrace,")
+    ).replace(
+        "frame_bytes:sizes,prebuilt:true,",
+        "frame_bytes:sizes,prebuilt:true,phase_trace:phaseTrace,",
+    )
 
 
 def main():
