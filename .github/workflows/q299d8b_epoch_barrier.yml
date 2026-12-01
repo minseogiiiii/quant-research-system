@@ -42,7 +42,7 @@ jobs:
           sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -c '
             set -e
             ip link set lo up
-            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" --test btc_eth_terminal/tests/q299d6_archive_writer.test.mjs btc_eth_terminal/tests/q299d7_v20_archive_writer.test.mjs
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" --test btc_eth_terminal/tests/q299d6_archive_writer.test.mjs btc_eth_terminal/tests/q299d7_v20_archive_writer.test.mjs btc_eth_terminal/tests/q299d8b_epoch_archive_writer.test.mjs
             sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$3" -m pytest -c /dev/null -v btc_eth_terminal/tests/test_q299d8_collector_contract.py btc_eth_terminal/tests/test_q292_integrated_stress.py btc_eth_terminal/tests/test_p0_dual_wire_faults.py
           ' bash "$(id -un)" "$NODE" "$PY" | tee "$RUNNER_TEMP/d8-output/tests.txt"
       - uses: actions/upload-artifact@v4
@@ -54,3 +54,5 @@ jobs:
           retention-days: 14
 
 # Format new contract assertions; no acceptance changes.
+
+# Add six deterministic epoch barrier negative and positive controls.
