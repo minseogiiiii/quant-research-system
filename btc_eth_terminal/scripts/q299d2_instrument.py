@@ -2,9 +2,10 @@
 from pathlib import Path
 
 
-def replace_once(source, before, after):
-    if source.count(before) != 1:
-        raise ValueError("Q299D2_ANCHOR_MISMATCH")
+def replace_once(source, before, after, label="fixture"):
+    count = source.count(before)
+    if count != 1:
+        raise ValueError(f"Q299D2_ANCHOR_MISMATCH_{label}_{count}")
     return source.replace(before, after, 1)
 
 
@@ -21,7 +22,7 @@ def collector(source):
         ("diskAdmission(bytes.length);",
          "if(syntheticFixture)globalThis.__q299d2Trace?.(seq,'envelope');"
          "\n  diskAdmission(bytes.length);"),
-        ("const started=process.hrtime.bigint();\n  if(fs.writeSync(fd,bytes)",
+        ("const started=process.hrtime.bigint();\n if(fs.writeSync(fd,bytes)",
          "const started=process.hrtime.bigint();"
          "\n  if(syntheticFixture)globalThis.__q299d2Trace?."
          "(seq,'write_start',started.toString());"
@@ -32,13 +33,13 @@ def collector(source):
          "\n  if(syntheticFixture)globalThis.__q299d2Trace?."
          "(seq,'write_end',ended.toString());"),
     ]
-    for before, after in replacements:
-        source = replace_once(source, before, after)
+    for index, (before, after) in enumerate(replacements):
+        source = replace_once(source, before, after, f"collector_{index}")
     return source
 
 
 def fixture(source):
-    return replace_once(
+    patched = replace_once(
         source,
         """   for(const events of [variant[0],variant[1],variant[0]]){
     const text=wireText(events,this.seq++);
@@ -64,7 +65,9 @@ def fixture(source):
     }finally{delete globalThis.__q299d2Trace;}
     phaseTrace.push(trace);
    }""",
-    ).replace(
+    )
+    return replace_once(
+        patched,
         "frame_bytes:sizes,prebuilt:true,",
         "frame_bytes:sizes,prebuilt:true,phase_trace:phaseTrace,",
     )
@@ -74,8 +77,12 @@ def main():
     root = Path("btc_eth_terminal")
     c = root / "scripts/btc_eth_multiday_v20.mjs"
     f = root / "tests/q292_dual_source_mock.mjs"
-    c.write_text(collector(c.read_text()))
-    f.write_text(fixture(f.read_text()))
+    # Validate both inputs before mutating either temporary file.
+    collector_text = collector(c.read_text())
+    fixture_text = fixture(f.read_text())
+    c.write_text(collector_text)
+    f.write_text(fixture_text)
+    print("Q299D2_EXACT_ANCHORS_PASS")
 
 
 if __name__ == "__main__":

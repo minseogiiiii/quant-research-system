@@ -1,6 +1,11 @@
 """Negative controls for phase attribution (no network)."""
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
+from q299d2_instrument import collector, replace_once
+from q299d2_instrument import fixture as instrument_fixture
 from q299d2_phase_attribution import PHASES, audit_phase
 
 
@@ -46,6 +51,34 @@ class PhaseContract(unittest.TestCase):
         offered["phase_trace"][0]["write_end"] = "0"
         with self.assertRaisesRegex(ValueError, "TRACE_ORDER"):
             audit_phase(offered, records)
+
+    def test_exact_tracked_sources_instrument_and_parse(self):
+        root = Path(__file__).resolve().parents[1]
+        sources = (
+            (collector, root / "scripts/btc_eth_multiday_v20.mjs"),
+            (instrument_fixture, root / "tests/q299d_recurrent_mock.mjs"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            for patch, source in sources:
+                with self.subTest(source=source.name):
+                    # Always verify the original tracked bytes, including when
+                    # the runtime checkout contains an instrumented collector.
+                    original = subprocess.check_output(
+                        ["git", "show",
+                         f"HEAD:btc_eth_terminal/{source.relative_to(root)}"],
+                        cwd=root, text=True,
+                    )
+                    instrumented = patch(original)
+                    self.assertNotEqual(original, instrumented)
+                    target = Path(directory) / source.name
+                    target.write_text(instrumented)
+                    subprocess.run(["node", "--check", str(target)], check=True)
+
+    def test_missing_and_duplicate_anchors_rejected(self):
+        for value in ("missing", "twice twice"):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "ANCHOR_MISMATCH"):
+                    replace_once(value, "twice", "new")
 
 
 if __name__ == "__main__":

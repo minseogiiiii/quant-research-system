@@ -56,7 +56,9 @@ jobs:
               assert result["status"]=="PASS" and result["five_hour_approved"] is False
           print("Q299D_EXACT_PRIOR_GATES_PASS")
           PY
-      - name: Isolate network and replace only synthetic fixture in ephemeral checkout
+      - name: Verify exact patch anchors and synthetic syntax before stress
+        run: python -m pytest -c /dev/null -q btc_eth_terminal/tests/test_q299d2_phase_attribution.py
+      - name: Isolate network and instrument only ephemeral synthetic checkout
         env:
           MODE: ${{ matrix.mode }}
         run: |
@@ -90,3 +92,5 @@ jobs:
 # Retest: independent message-count bursts; preserve every original measured threshold.
 
 # Formatting-only gate repair; phase and measured thresholds remain unchanged.
+
+# Repair exact whitespace anchor; preflight tracked-source patch and Node syntax.
