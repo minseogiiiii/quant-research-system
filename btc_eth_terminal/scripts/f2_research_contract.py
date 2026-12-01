@@ -27,7 +27,7 @@ def regular_returns(values, timestamps, interval_ms):
     need(
         all(
             b - a == interval_ms
-            for a, b in zip(timestamps, timestamps[1:], strict=False)
+            for a, b in zip(timestamps[:-1], timestamps[1:], strict=True)
         ),
         "F2_GRID_GAP_OR_DUPLICATE",
     )

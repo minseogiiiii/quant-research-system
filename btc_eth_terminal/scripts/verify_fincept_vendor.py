@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,7 +17,7 @@ def git_blob(data: bytes) -> str:
     ).hexdigest()
 
 
-def verify(root: Path) -> dict[str, str]:
+def verify(root: Path, *, require_tracked: bool = False) -> dict[str, str]:
     vendor = root / VENDOR
     manifest_path = vendor / "UPSTREAM.json"
     for path in (root / "btc_eth_terminal", vendor.parent, vendor, manifest_path):
@@ -43,7 +44,7 @@ def verify(root: Path) -> dict[str, str]:
         expected.add(path)
         digests[str(rel)] = hashlib.sha256(data).hexdigest()
     actual = set()
-    for path in vendor.rglob("*"):
+    for path in vendor.parent.rglob("*"):
         if path.is_symlink():
             raise ValueError("VENDOR_SYMLINK")
         if path.is_file():
@@ -54,10 +55,18 @@ def verify(root: Path) -> dict[str, str]:
             raise ValueError("VENDOR_SPECIAL_FILE")
     if actual != expected:
         raise ValueError("VENDOR_FILE_SET_MISMATCH")
+    if require_tracked:
+        tracked = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "btc_eth_terminal/vendor"], cwd=root
+        ).decode().split("\0")
+        if set(filter(None, tracked)) != {
+            p.relative_to(root).as_posix() for p in expected
+        }:
+            raise ValueError("VENDOR_TRACKED_INVENTORY_MISMATCH")
     return digests
 
 
 if __name__ == "__main__":
-    for name, digest in verify(ROOT).items():
+    for name, digest in verify(ROOT, require_tracked=True).items():
         print(digest, name)
     print("PASS_FINCEPT_VENDOR_EXACT_BLOBS")

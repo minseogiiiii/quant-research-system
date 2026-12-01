@@ -305,7 +305,7 @@ def evaluate(journal, plan_pin, head, payload, *, fixture=False):
     need(
         all(
             np.all(np.std(r[a:b], axis=0) > 1e-8)
-            for a, b in zip(edges, edges[1:], strict=False)
+            for a, b in zip(edges[:-1], edges[1:], strict=True)
         ),
         "PBO_BLOCK_VARIANCE",
     )

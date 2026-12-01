@@ -1,0 +1,10 @@
+# D11 verified results and exact D10 uninstrumented qualification
+
+D11 run 46745855623, source a6400b327bc33b3effe9afb4f51c010a5bae2c6a. All three runners PASS, 36/36 source cycles; independently downloaded all three artifacts and verified SHA-256 and ZIP CRC, sole receipt.json, source identity, six cycles per source.
+- 15541840169 3d4a068ee4318cbb12dbfe1c997a85844240568ef8709d413e37a0fa62dbd303
+- 15540091739 4f59f503b4cd9b84e9e7218dc3c5ae3e70524c8266dd878c7b54eb7907e141cb
+- 15541210475 6689b3ed1a27dc751209a2f1f96b98a22cb38eab078470c3222e263ded0ac5dd
+
+Minimum 100ms bytes across all source-cycles 10,399,962 vs required 9,709,696. Memory settled drift 0, 0, 12,517,376 bytes against 268,435,456. 108 large frame traces: callback wall mean 64.959 ms, median 62.228, maximum 99.250; CPU mean 60.939. Offer to parsed mean 31.262 ms, validated to envelope 29.430, envelope to submitted 4.233; validation mean .020. Adjacent receive gap max 99.293 ms; mean 65.503. Parse plus envelope represent about 93.4% of measured callback wall mean. No failed 100ms cycle captured; no unique root cause proof. Same-process synchronous fixture, not independent wire transport. All results diagnostic only. D9 earlier failed, not erased.
+
+D12 separate experiment e2ed29c332641f96a7917d3d4943a36122efb60a removes one transfer copy, not yet approved or known to fix load. D13 instead tests exact previously passed D10 full archive candidate bd3e727539999d7998822255e124da2b5e0f8f66 without instrumentation or D12 changes, three independent runners. Run original synthetic B5 then original Q299-D workload and unchanged memory, bytes, sequence, observer and replay thresholds. All three results required, retain failures. If baseline passes, assess margin and risk before selecting D12, no gratuitous changes. If baseline fails, compare D11 phase evidence and pursue targeted reduction with full regression. No live approval, no production replacement, no five-hour run, no orders.

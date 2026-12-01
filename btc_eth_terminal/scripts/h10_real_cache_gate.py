@@ -72,16 +72,18 @@ def gate(archive, output):
             signals = []
             for prod in PRODUCTS:
 
-                def projector(packets, product, policy=policy, signals=signals):
+                def projector(packets, product, *, policy=policy, signals=signals):
                     return project(packets, product, policy, signal_sink=signals.append)
 
                 replay_dataset(dest, PIN, prod, projector=projector, receipt_pin=dp)
             direct_signals = sorted(signals)
             direct_signal_seconds = time.perf_counter() - start
             start = time.perf_counter()
-            def execute_projection(
+
+            def execution_projector(
                 packets,
                 product,
+                *,
                 direct_signals=direct_signals,
                 policy=policy,
                 cash=cash,
@@ -92,7 +94,7 @@ def gate(archive, output):
                 dest,
                 PIN,
                 "BTC-USD",
-                projector=execute_projection,
+                projector=execution_projector,
                 receipt_pin=dp,
             )
             direct_execution_seconds = time.perf_counter() - start

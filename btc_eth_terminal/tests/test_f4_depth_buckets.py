@@ -82,10 +82,16 @@ class Buckets(unittest.TestCase):
                 units(raw)
 
     def test_epoch_gate_before_replay(self):
-        with patch(
-            "f4_depth_buckets.verify_capture",
-            return_value={"source_eligible_for_state_replay": True, "connections": 2},
-        ), self.assertRaisesRegex(ValueError, "SINGLE_EPOCH"):
+        with (
+            patch(
+                "f4_depth_buckets.verify_capture",
+                return_value={
+                    "source_eligible_for_state_replay": True,
+                    "connections": 2,
+                },
+            ),
+            self.assertRaisesRegex(ValueError, "SINGLE_EPOCH"),
+        ):
             build(".", "a" * 64)
 
     def test_pre_window_snapshot_without_fabricated_bucket(self):

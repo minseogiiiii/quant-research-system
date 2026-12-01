@@ -106,12 +106,12 @@ def create(path, plan):
             "body BLOB NOT NULL, digest TEXT NOT NULL)"
         )
         db.execute(
-            "CREATE TRIGGER no_update BEFORE UPDATE ON journal "
-            "BEGIN SELECT RAISE(ABORT,'append only'); END"
+            "CREATE TRIGGER no_update BEFORE UPDATE ON journal BEGIN "
+            "SELECT RAISE(ABORT,'append only'); END"
         )
         db.execute(
-            "CREATE TRIGGER no_delete BEFORE DELETE ON journal "
-            "BEGIN SELECT RAISE(ABORT,'append only'); END"
+            "CREATE TRIGGER no_delete BEFORE DELETE ON journal BEGIN "
+            "SELECT RAISE(ABORT,'append only'); END"
         )
         body = {"event": "PLAN", "plan": plan}
         head = sha({"idx": 0, "prev": ZERO, "body": body})

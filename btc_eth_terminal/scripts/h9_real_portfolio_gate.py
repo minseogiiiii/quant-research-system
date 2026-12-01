@@ -63,7 +63,7 @@ def gate(archive, output):
         for product in reports:
             signals = []
 
-            def projector(packets, product, signals=signals):
+            def projector(packets, product, *, signals=signals):
                 return project(packets, product, signal_sink=signals.append)
 
             r = replay_dataset(

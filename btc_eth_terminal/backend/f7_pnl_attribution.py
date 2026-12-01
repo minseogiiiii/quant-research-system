@@ -172,7 +172,7 @@ def summarize(packets, product, policy=None):
         need(
             all(
                 b["time"] - a["time"] == interval
-                for a, b in zip(grid, grid[1:], strict=False)
+                for a, b in zip(grid[:-1], grid[1:], strict=True)
             ),
             "GRID_GAP",
         )
@@ -188,7 +188,7 @@ def summarize(packets, product, policy=None):
         returns = []
         times = []
         if complete and len(grid) >= 3:
-            for a, b in zip(grid, grid[1:], strict=False):
+            for a, b in zip(grid[:-1], grid[1:], strict=True):
                 returns.append(float(d(b["equity"]) / d(a["equity"]) - 1))
                 times.append(b["time"])
         return report, {

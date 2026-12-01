@@ -1,0 +1,12 @@
+# U1-I reconciled candidate: D10 synthetic qualification evidence
+
+D13 exact D10 source bd3e727539999d7998822255e124da2b5e0f8f66, run 46746653089, workflow commit ac2ec82a7956e7ceaa2c620f7feb46a3c7a22c26. B5 3/3 and original uninstrumented Q299 36/36 source cycles. Independently verified ZIP SHA/CRC and receipt identities:
+- runner 1 15541286286 651a239b7f0fee5309949e43d4fba4915d41150bfbe29132591789b7e2b73469
+- runner 2 15541476288 2686087c4e20d4fca3d6cebdca4272522c9f02eb6dd190429b5c21d181e5b9d2
+- runner 3 15540831796 d299ac1de2dd87f70da38a578a74b3ad564b40f30647ed98a1172da2391713b8
+
+Minimum 100ms 10399964 bytes vs 9709696; max settled RSS increase 79667200 vs 268435456. All 6 process losses promoted 0.25s, recovered 3.556-3.577s, eight clients resynced and stale cursors rejected. D12 45/45 tests and 4/4 archives, artifact 15540661225 SHA 3f7d20e69ad92121811f92c936e9e1af81a6ea6e90f1fdc63d2efbdb267bb8da; no original load qualification, do not include D12. D11 was diagnostic only. D9 failure retained in history.
+
+Reconciliation: exact common base d6e11ef3e49109f9212178719f73ad71156dc2cc; U1 f9bce1f5e73ea2cd0ef9a2887521ae799e01e6ba; P0 d4c787872a96b6d2a4b0fbd71611543df5755ffa; D13 ac2ec82a7956e7ceaa2c620f7feb46a3c7a22c26. Ledger records all 1058 base/U1/P0 paths, 23 P0-only non-workflow files, 17 reviewed divergent P0 versions and merged vendor verifier. 13 P0-only historical workflows remain in original branch, not silently retargeted. U1 workflows unchanged. Carry only D10 synthetic candidate and relevant historical tests/docs, no instrumented collector or owned-buffer optimization. No main merge. Original tracked production collector and original replay/observer tests preserved as selected from reconciled sources. D10 remains synthetic-only, not a live-capable replacement.
+
+Gate: run bounded offline lint/vendor and targeted integration with original production collector first; then ephemeral D10 substitution for existing independent archive and wire tests. The 36/36 prior receipt certifies D10 source only, not this reconciled tree. Full regression remains blocked by private token 401 and missing frozen v34 original. No five-hour run, no market sockets, no orders. After bounded tests and source reconciliation, complete production eligibility separately with original live provenance and operational contracts; no synthetic flag removal as shortcut. U2 registry package still missing.

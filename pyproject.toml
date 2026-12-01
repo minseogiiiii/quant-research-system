@@ -53,8 +53,16 @@ addopts = [
 [tool.ruff]
 target-version = "py312"
 line-length = 88
-# Exact third-party source is checked by verify_fincept_vendor.py before Ruff.
-extend-exclude = ["build", "dist", "btc_eth_terminal/vendor/fincept"]
+extend-exclude = [
+    "build", "dist",
+    # Exact unmodified upstream blobs; independently verified before Ruff.
+    "btc_eth_terminal/vendor/fincept/base/contract.py",
+    "btc_eth_terminal/vendor/fincept/base/metrics.py",
+    "btc_eth_terminal/vendor/fincept/base/monte_carlo.py",
+    "btc_eth_terminal/vendor/fincept/base/progress.py",
+    "btc_eth_terminal/vendor/fincept/base/robustness.py",
+    "btc_eth_terminal/vendor/fincept/portfolio/additional_optimizers.py",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]

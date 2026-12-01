@@ -96,13 +96,12 @@ def inspect(root, pin, role, fixture):
             ).fetchone()[0]
             need(n == r["tables"][table]["rows"], "TABLE_COUNT")
         n, lo, hi, seq0, seq1, source_bad, epoch_bad, connection_bad = db.execute(
-            "SELECT count(*),min(receiver_ms),max(receiver_ms),"
-            "min(sequence),max(sequence),\n"
-            "              count(*) FILTER (WHERE source_manifest_sha256 "
-            "IS DISTINCT FROM ?),\n"
-            "              count(*) FILTER (WHERE epoch IS DISTINCT FROM ?),\n"
-            "              count(*) FILTER (WHERE connection_id IS DISTINCT FROM 0)\n"
-            "              FROM read_parquet(?)",
+            """SELECT count(*),min(receiver_ms),max(receiver_ms),
+              min(sequence),max(sequence),
+              count(*) FILTER (WHERE source_manifest_sha256 IS DISTINCT FROM ?),
+              count(*) FILTER (WHERE epoch IS DISTINCT FROM ?),
+              count(*) FILTER (WHERE connection_id IS DISTINCT FROM 0)
+              FROM read_parquet(?)""",
             [r["source_manifest_sha256"], r["epoch"], str(root / "packets.parquet")],
         ).fetchone()
         need(
@@ -157,7 +156,7 @@ def catalog(entries, embargo_ms, *, fixture=False):
         seen.add(row["source_manifest_sha256"])
         rows.append(row)
     rows.sort(key=lambda r: r["first_receiver_ms"])
-    for a, b in zip(rows, rows[1:], strict=False):
+    for a, b in zip(rows[:-1], rows[1:], strict=True):
         need(a["last_receiver_ms"] < b["first_receiver_ms"], "OVERLAP")
         need(ROLES[a["role"]] <= ROLES[b["role"]], "ROLE_ORDER")
         if a["role"] != b["role"]:
