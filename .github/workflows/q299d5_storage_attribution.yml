@@ -98,3 +98,5 @@ jobs:
 # Repair exact whitespace anchor; preflight tracked-source patch and Node syntax.
 
 # Address SIM117 in negative-control test; no stress threshold change.
+
+# Keep diagnostic failure labels and first-party lint contract.

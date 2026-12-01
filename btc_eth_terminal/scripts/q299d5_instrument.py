@@ -1,8 +1,8 @@
 """Storage syscall timing in a disposable synthetic checkout, never production."""
 from pathlib import Path
 
-from q299d2_instrument import collector as phase_collector
 from q299d2_instrument import replace_once
+from q299d2_instrument import collector as phase_collector
 from q299d4_instrument import fixture as cpu_fixture
 
 

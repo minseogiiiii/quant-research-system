@@ -337,7 +337,8 @@ def run(root, output):
                  for c in a["cycles"]), "Q299D_CYCLE_AUDIT")
     except Exception as exc:
         failure = failure or (str(exc) if isinstance(exc, ValueError)
-                              and str(exc).startswith(("Q299D_", "Q299D2_", "Q299D4_", "Q299D5_"))
+                              and str(exc).startswith(
+                                  ("Q299D_", "Q299D2_", "Q299D4_", "Q299D5_"))
                               else type(exc).__name__)
     report["failure"] = failure
     report["status"] = "PASS" if failure is None else "FAIL"
