@@ -32,7 +32,7 @@ from q299_dual_observer_stress import (
     WitnessObserver,
     read_receipt,
 )
-from q299d4_cpu_attribution import audit_cpu
+from q299d5_storage_attribution import audit_storage
 
 CYCLES = 6
 DURATION = 240
@@ -124,14 +124,14 @@ def audit_cycles(archive, manifest, attempts):
         }
         result.append({"cycle": i+1, "windows": [w100, w1],
                        "records": m["records"], "checks": checks,
-                       "phase": audit_cpu(attempts[i][0], m["phase_records"]),
+                       "phase": audit_storage(attempts[i][0], m["phase_records"]),
                        "passed": all(checks.values())})
     return result
 
 
 def run(root, output):
     root.mkdir(mode=0o700)
-    report = {"schema": "q299d4_cpu_diagnostic_v1", "instrumented": True,
+    report = {"schema": "q299d5_storage_diagnostic_v1", "instrumented": True,
               "status": "FAIL",
               "synthetic": True, "market_socket_opened": False,
               "real_orders_enabled": False, "zero_gap_certified": False,
@@ -337,7 +337,7 @@ def run(root, output):
                  for c in a["cycles"]), "Q299D_CYCLE_AUDIT")
     except Exception as exc:
         failure = failure or (str(exc) if isinstance(exc, ValueError)
-                              and str(exc).startswith(("Q299D_", "Q299D2_", "Q299D4_"))
+                              and str(exc).startswith(("Q299D_", "Q299D2_", "Q299D4_", "Q299D5_"))
                               else type(exc).__name__)
     report["failure"] = failure
     report["status"] = "PASS" if failure is None else "FAIL"
