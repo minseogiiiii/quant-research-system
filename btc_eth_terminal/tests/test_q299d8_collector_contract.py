@@ -45,7 +45,8 @@ class CollectorContract(unittest.TestCase):
                 self.assertIsNotNone(archive)
                 raw = (archive / "manifest.json").read_bytes()
                 manifest = json.loads(raw)
-                self.assertEqual(manifest["producer_release"], "q299d8_synthetic_collector")
+                self.assertEqual(manifest["producer_release"],
+                                 "q299d8_synthetic_collector")
                 self.assertTrue(manifest["finished"])
                 self.assertFalse(manifest["ready_for_research"])
                 self.assertEqual(manifest["faults"], [])
@@ -53,8 +54,9 @@ class CollectorContract(unittest.TestCase):
                 self.assertEqual(result["sealed_messages"], manifest["messages"])
                 self.assertEqual(result["unsealed_entries_excluded"], 0)
                 self.assertEqual(len(result["epochs"]), 1)
-                self.assertTrue(result["epochs"][0]["both_books_initialized_and_updated"])
+                self.assertTrue(
+                    result["epochs"][0]["both_books_initialized_and_updated"])
                 self.assertEqual(manifest_receipt(archive / "manifest.json")["status"],
                                  "MANIFEST_READ")
-                self.assertEqual(observer_receipt(work / "observer_events.jsonl")["status"],
-                                 "VERIFIED")
+                receipt = observer_receipt(work / "observer_events.jsonl")
+                self.assertEqual(receipt["status"], "VERIFIED")

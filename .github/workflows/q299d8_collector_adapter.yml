@@ -52,3 +52,5 @@ jobs:
           path: ${{ runner.temp }}/d8-output/tests.txt
           if-no-files-found: error
           retention-days: 14
+
+# Format new contract assertions; no acceptance changes.
