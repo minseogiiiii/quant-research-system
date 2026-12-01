@@ -1,0 +1,42 @@
+name: Q299-D6 bounded writer prototype (synthetic only)
+on:
+  push:
+    branches: ['remediation/q299d6-bounded-writer-20261201']
+    paths: ['.github/workflows/q299d6_bounded_writer.yml']
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        replicate: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin production source and original workload
+        run: git diff --exit-code d4c787872a96b6d2a4b0fbd71611543df5755ffa HEAD -- btc_eth_terminal/backend btc_eth_terminal/scripts/btc_eth_multiday_v20.mjs btc_eth_terminal/scripts/q292_dual_gateway.py btc_eth_terminal/scripts/q292_isolated_observer.py btc_eth_terminal/scripts/q292_resilient_gateway.py btc_eth_terminal/scripts/q292_stream_gateway.py btc_eth_terminal/tests/q299d_recurrent_mock.mjs
+      - name: Check syntax
+        run: |
+          node --check btc_eth_terminal/scripts/q299d6_archive_writer.mjs
+          node --check btc_eth_terminal/tests/q299d6_archive_writer.test.mjs
+      - name: Execute deterministic filesystem and fault tests with network isolated
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/q299d6"
+          NODE="$(command -v node)"
+          sudo unshare --net bash -c 'set -e; ip link set lo up; sudo -u "$1" "$2" --test btc_eth_terminal/tests/q299d6_archive_writer.test.mjs' bash "$(id -un)" "$NODE" | tee "$RUNNER_TEMP/q299d6/tests.tap"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q299d6-replicate-${{ matrix.replicate }}
+          path: ${{ runner.temp }}/q299d6/tests.tap
+          if-no-files-found: error
+          retention-days: 14
