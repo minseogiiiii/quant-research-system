@@ -94,3 +94,5 @@ jobs:
 # Formatting-only gate repair; phase and measured thresholds remain unchanged.
 
 # Repair exact whitespace anchor; preflight tracked-source patch and Node syntax.
+
+# Address SIM117 in negative-control test; no stress threshold change.

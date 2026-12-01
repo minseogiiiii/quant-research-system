@@ -76,9 +76,11 @@ class PhaseContract(unittest.TestCase):
 
     def test_missing_and_duplicate_anchors_rejected(self):
         for value in ("missing", "twice twice"):
-            with self.subTest(value=value):
-                with self.assertRaisesRegex(ValueError, "ANCHOR_MISMATCH"):
-                    replace_once(value, "twice", "new")
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(ValueError, "ANCHOR_MISMATCH"),
+            ):
+                replace_once(value, "twice", "new")
 
 
 if __name__ == "__main__":
