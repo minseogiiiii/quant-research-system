@@ -100,3 +100,5 @@ jobs:
 # Address SIM117 in negative-control test; no stress threshold change.
 
 # Keep diagnostic failure labels and first-party lint contract.
+
+# Resolve I001 using explicit module imports; no gate changes.
