@@ -91,3 +91,5 @@ jobs:
 # Q299: repair nested-if lint and exercise the 100ms message-count target.
 
 # Retest: independent message-count bursts; preserve every original measured threshold.
+
+# Normalize diagnostic source formatting, retain identical phase measurements.

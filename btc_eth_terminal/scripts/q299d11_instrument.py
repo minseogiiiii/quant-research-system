@@ -17,7 +17,8 @@ def collector(source):
         ("append(raw,seq,received,mono,next);",
          "globalThis.__d11?.(seq,'validated');"
          "\n append(raw,seq,received,mono,next);"),
-        ("const index=ordinal;", "globalThis.__d11?.(seq,'envelope');\n const index=ordinal;"),
+        ("const index=ordinal;",
+         "globalThis.__d11?.(seq,'envelope');\n const index=ordinal;"),
         ("ordinal++;acceptedRaw+=rawBytes.length;acceptedBytes+=bytes.length;",
          "ordinal++;acceptedRaw+=rawBytes.length;acceptedBytes+=bytes.length;"
          "\n globalThis.__d11?.(seq,'submitted');"),
@@ -66,7 +67,8 @@ def harness(source):
     source = replace(source, 'm["large_sequences"].append(seq)',
                      'm["large_sequences"].append(seq)\n'
                      '                    m["d11_records"][seq] = (\n'
-                     '                        int(env["local_monotonic_ns"]), len(line))',
+                     '                        int(env["local_monotonic_ns"]),'
+                     ' len(line))',
                      "archive")
     source = replace(source, '"passed": all(checks.values())}',
                      '"d11": attribute(attempts[i][0], m["d11_records"]),\n'
