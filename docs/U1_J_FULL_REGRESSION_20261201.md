@@ -1,0 +1,7 @@
+# U1-J exact-source regression gate
+
+U1-I qualified source f922a1fc54f0ad34906a8aa6fc70048876661f14, run 46805547118, 89/89 tests plus 30 subtests, four synthetic archives and 16 negative controls. Artifact 15568237203 server digest 0dcd49a4b98633cc00c228bf98b65917bc1e378312ec027c766eb41dc704e814. D10 remains synthetic-only; no release authorization.
+
+U1-J adds only workflow and this document, pinned to U1-I source. Four independent gates: root project checks (locked dependency install then network isolation), exact Q7 private fixture regression with unchanged test inventory and no skips, workspace builds/browser fixture, original v34.1 private archive exact-size and SHA-256 verification. Existing secret authorization is confined to archive-fetch steps. Historical Q7 is not a substitute for v34.1. Private fixtures are not uploaded, and aggregate receipts contain test identifiers and counts only. No failure waiver. The final aggregate must fail if any gate is not successful, including missing credentials or original archive. No main merge, live five-hour run, or orders. U2 source package still missing; do not recreate its historical evidence.
+
+The prior 401 and missing v34.1 asset are known blockers; this run checks current state rather than claiming them fixed. Root and workspace gates proceed independently, avoiding unnecessary idle time. Passing bounded public jobs is not full release qualification.

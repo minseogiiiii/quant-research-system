@@ -1,0 +1,301 @@
+name: U1-J exact reconciled full regression and independent fixture gates
+on:
+  push:
+    branches: ['integration/u1j-full-regression-20261201']
+    paths: ['.github/workflows/u1j_full_regression.yml']
+permissions:
+  contents: read
+concurrency:
+  group: u1j-full-regression
+  cancel-in-progress: false
+jobs:
+  private-full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact admitted source and install locked test dependencies
+        run: |
+          set -euo pipefail
+          git diff --exit-code f922a1fc54f0ad34906a8aa6fc70048876661f14 HEAD -- . ':(exclude).github/workflows/u1j_full_regression.yml' ':(exclude)docs/U1_J_FULL_REGRESSION_20261201.md'
+          python -m pip install ruff==0.15.22 pyarrow==19.0.1 duckdb==1.2.2 numpy==2.2.6 pandas==2.2.3 pydantic==2.13.4 pydantic-settings==2.14.2 pytest==9.1.1 scipy==1.15.3 scikit-learn==1.6.1
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py
+          ruff check .
+          npm ci --ignore-scripts --prefix btc_eth_terminal/frontend
+      - name: Retrieve previously authorized exact historical release
+        env:
+          Q13_PRIVATE_RELEASE_URL: ${{ secrets.Q13_PRIVATE_RELEASE_URL }}
+          Q13_GITHUB_ARCHIVE_TOKEN: ${{ secrets.Q13_GITHUB_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/u1h2-private"
+          python .github/scripts/q16_secure_private_archive_download.py --output "$RUNNER_TEMP/u1h2-private/frozen.zip"
+      - name: Stage only missing frozen non-source fixtures, never overwrite tracked files
+        run: |
+          set -euo pipefail
+          umask 077
+          python - <<'PY'
+          import hashlib, json, os, pathlib, shutil, stat, subprocess, sys
+          sys.path.insert(0, ".github/scripts")
+          from q13_private_fixture_gate import FIXTURES, PREFIX, verify_zip, sha256
+          root = pathlib.Path.cwd() / "btc_eth_terminal"
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"]) / "u1h2-private"
+          tracked = set(subprocess.check_output(["git","ls-files"], text=True).splitlines())
+          added = []
+          allowed = ("backend/data/", "evidence/", "verification/", "examples/",
+                     "frontend/dist/", "frontend/dist_v")
+          with verify_zip(tmp / "frozen.zip") as z:
+              for entry in z.infolist():
+                  rel = entry.filename[len(PREFIX):]
+                  if entry.is_dir():
+                      continue
+                  p = pathlib.PurePosixPath(rel)
+                  if "\\" in rel or any(c in ("", ".", "..") for c in p.parts):
+                      raise SystemExit("UNSAFE_FIXTURE_PATH")
+                  # Historical JS/CSS bundles are immutable artifacts, not current source.
+                  permitted = rel.startswith(allowed) or (
+                      len(p.parts)==1 and p.suffix in (".json", ".csv", ".jsonl", ".md", ".txt")
+                  ) or (len(p.parts)==2 and p.parts[0]=="frontend" and p.suffix==".json")
+                  if not permitted:
+                      continue
+                  target = root.joinpath(*p.parts)
+                  if "btc_eth_terminal/" + rel in tracked or target.exists():
+                      continue
+                  if any(q.is_symlink() for q in (target, *target.parents)):
+                      raise SystemExit("FIXTURE_SYMLINK")
+                  mode = stat.S_IFMT(entry.external_attr >> 16)
+                  if mode not in (0, stat.S_IFREG):
+                      raise SystemExit("FIXTURE_NOT_REGULAR")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(entry) as src, target.open("xb") as dst:
+                      shutil.copyfileobj(src, dst)
+                  added.append(rel)
+          env = {}
+          for name,(rel,size,pin) in FIXTURES.items():
+              p = root / rel
+              if not p.is_file() or p.stat().st_size != size or sha256(p) != pin:
+                  raise SystemExit("PRIVATE_FIXTURE_PIN_MISMATCH_" + name)
+              env[name] = str(p)
+          (tmp/"fixture-env.json").write_text(json.dumps(env))
+          (tmp/"overlay-inventory.json").write_text(json.dumps(added))
+          print("EXACT_PRIVATE_FIXTURE_OVERLAY", len(added), "NODE_PINS", len(env))
+          PY
+          git diff --exit-code
+      - name: Compile current frontend contracts before network isolation
+        working-directory: btc_eth_terminal/frontend
+        run: |
+          set -euo pipefail
+          set -euo pipefail
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/workspace-compiled src/workspace/model.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/compiled src/datahub/resilientStore.ts src/datahub/resilientClient.ts
+          npx --no-install tsc --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/candle-compiled src/workspace/candleContract.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/heatmap-compiled src/heatmap/contract.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/flow-compiled src/orderflow/contract.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/micro-compiled src/microstructure/pair.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/research-compiled src/research/diagnosticContract.ts
+          npx --no-install tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --outDir tests/qualification-compiled src/research/qualificationContract.ts
+          npx --no-install tsc --noEmit
+      - name: Run full pytest and Node inventory in network namespace with loopback only
+        run: |
+          set -euo pipefail
+          umask 077
+          private="$RUNNER_TEMP/u1h2-private"
+          export U1H_PYTHON="$(command -v python)"
+          export U1H_NODE="$(command -v node)"
+          export U1H_ROOT="$GITHUB_WORKSPACE"
+          export U1H_PRIVATE="$private"
+          export U1H_PATH="$PATH"
+          export U1H_USER="$(id -un)"
+          export U1J_SOURCE_SHA="$(git rev-parse HEAD)"
+          cat > "$private/run.py" <<'PY'
+          import json, os, pathlib, re, socket, subprocess, sys, xml.etree.ElementTree as ET
+          root=pathlib.Path(os.environ["U1H_ROOT"])
+          tmp=pathlib.Path(os.environ["U1H_PRIVATE"])
+          terminal=root/"btc_eth_terminal"
+          try:
+              socket.getaddrinfo("advanced-trade-ws.coinbase.com",443)
+          except OSError:
+              pass
+          else:
+              raise SystemExit("NETWORK_ISOLATION_DNS_UNEXPECTEDLY_AVAILABLE")
+          env=dict(os.environ)
+          env["PYTHONPATH"]=os.pathsep.join(map(str,(terminal,terminal/"backend",terminal/"scripts",terminal/"tests",root/".github/scripts",root/"src")))
+          env.update(json.loads((tmp/"fixture-env.json").read_text()))
+          report={}
+          with (tmp/"pytest.log").open("w") as log:
+              p=subprocess.run([sys.executable,"-m","pytest","-c","/dev/null","-q","--junitxml",str(tmp/"pytest.xml"),str(terminal/"tests")],
+                               cwd=terminal,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=1200)
+          if (tmp/"pytest.xml").is_file():
+              x=ET.parse(tmp/"pytest.xml").getroot()
+              suites=list(x.iter("testsuite"))
+              counts={k:sum(int(s.get(k,0)) for s in suites) for k in ("tests","failures","errors","skipped")}
+              counts["exit_code"]=p.returncode
+              counts["nonpass_ids"]=[{"class":c.get("classname"),"test":c.get("name"),
+                                      "status":next(t.tag for t in c if t.tag in ("failure","error","skipped"))}
+                                     for c in x.iter("testcase") if any(t.tag in ("failure","error","skipped") for t in c)]
+              report["terminal"]=counts
+          else:
+              report["terminal"]={"exit_code":p.returncode,"report_missing":True}
+          front=terminal/"frontend"
+          with (tmp/"node.log").open("w") as log:
+              n=subprocess.run([os.environ["U1H_NODE"],"--experimental-strip-types","--test",*map(str,sorted((front/"tests").glob("*.test.mjs")))],cwd=front,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=180)
+          tap=(tmp/"node.log").read_text(errors="replace")
+          counts={key:int(m.group(1)) if (m:=re.search(r"(?m)^# "+key+r" (\d+)$",tap)) else -1 for key in ("tests","pass","fail","skipped")}
+          counts["exit_code"]=n.returncode
+          report["frontend"]=counts
+          with (tmp/"node-probe.log").open("w") as log:
+              q=subprocess.run([os.environ["U1H_NODE"],"--test",str(terminal/"tests/q24_ws_close_probe.test.mjs")],cwd=terminal,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
+          report["node_probe_exit_code"]=q.returncode
+          report["source_sha"]=os.environ.get("U1J_SOURCE_SHA")
+          report["network"]="LOOPBACK_ONLY"
+          report["release_approved"]=False
+          # Print aggregate diagnostics and test identifiers, never raw fixture values.
+          print(json.dumps(report,sort_keys=True))
+          (tmp/"receipt.json").write_text(json.dumps(report,indent=2)+"\n")
+          a=report["terminal"]
+          assert p.returncode==0 and a.get("tests",0)>1000 and not any(a.get(k,1) for k in ("failures","errors","skipped"))
+          assert n.returncode==0 and counts["tests"]>=54 and counts["tests"]==counts["pass"] and counts["fail"]==counts["skipped"]==0
+          assert q.returncode==0
+          PY
+          printf 'hosts: files dns\n' > "$private/nsswitch.conf"
+          printf 'nameserver 127.0.0.1\noptions timeout:1 attempts:1\n' > "$private/resolv.conf"
+          # Isolate network and DNS even for child executables; no public capture.
+          sudo --preserve-env=U1H_PYTHON,U1H_NODE,U1H_ROOT,U1H_PRIVATE,U1H_PATH,U1H_USER,U1J_SOURCE_SHA unshare --net --mount --propagation private bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            mount --bind "$U1H_PRIVATE/nsswitch.conf" /etc/nsswitch.conf
+            mount --bind "$U1H_PRIVATE/resolv.conf" "$(readlink -f /etc/resolv.conf)"
+            runuser -u "$U1H_USER" -- env -i PATH="$U1H_PATH" HOME="$HOME" U1H_ROOT="$U1H_ROOT" U1H_PRIVATE="$U1H_PRIVATE" U1H_NODE="$U1H_NODE" U1J_SOURCE_SHA="$U1J_SOURCE_SHA" "$U1H_PYTHON" "$U1H_PRIVATE/run.py"
+          '
+          git diff --exit-code
+      - name: Upload aggregate receipt only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u1j-private-aggregate-receipt
+          path: ${{ runner.temp }}/u1h2-private/receipt.json
+          if-no-files-found: warn
+      - name: Delete all private archive, fixture overlay and logs
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/u1h2-private" "$GITHUB_WORKSPACE/btc_eth_terminal"
+  workspace-build-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --prefix btc_eth_terminal/frontend
+      - name: Compile and build all current workspace configurations
+        working-directory: btc_eth_terminal/frontend
+        run: |
+          set -euo pipefail
+          npx --no-install tsc --noEmit
+          for config in vite.config.ts vite.fincept.config.ts vite.workspace.config.ts vite.microstructure.config.ts vite.heatmap.config.ts vite.orderflow.config.ts; do
+            npx --no-install vite build --config "$config"
+          done
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python btc_eth_terminal/scripts/f3_workspace_browser.py
+
+  root-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          enable-cache: true
+          version: latest-known
+      - run: uv python install 3.12
+      - name: Install locked project before network isolation
+        run: uv sync --locked --no-editable --reinstall-package world-quant-system --default-index https://pypi.org/simple
+      - name: Root project checks with external network disabled
+        run: |
+          set -euo pipefail
+          sudo --preserve-env=PATH unshare --net bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH -u "$1" env UV_OFFLINE=1 ./scripts/check.sh
+          ' bash "$(id -un)" | tee "$RUNNER_TEMP/root-regression.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u1j-root-regression
+          path: ${{ runner.temp }}/root-regression.txt
+          if-no-files-found: warn
+      - run: .venv/bin/python -m compileall -q btc_eth_terminal/backend btc_eth_terminal/scripts btc_eth_terminal/tests .github/scripts
+      - run: .venv/bin/python -m unittest discover -s .github/scripts -p 'test_q13_private_fixture_gate.py' -v
+      - run: .venv/bin/python -m unittest discover -s .github/scripts -p 'test_q12_ruff_compare.py' -v
+      - run: .venv/bin/python .github/scripts/q7_static_cost_regression.py
+  v34-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact v34 original read-only retrieval
+        env:
+          Q13_GITHUB_ARCHIVE_TOKEN: ${{ secrets.Q13_GITHUB_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf -- "$tmp"' EXIT
+          python .github/scripts/p0_fetch_v34.py "$tmp/v34.zip"
+  qualification:
+    if: always()
+    needs: [private-full, workspace-build-browser, root-regression, v34-original]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Aggregate without waivers
+        env:
+          PRIVATE_RESULT: ${{ needs.private-full.result }}
+          WORKSPACE_RESULT: ${{ needs.workspace-build-browser.result }}
+          ROOT_RESULT: ${{ needs.root-regression.result }}
+          V34_RESULT: ${{ needs.v34-original.result }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib
+          keys=("PRIVATE_RESULT","WORKSPACE_RESULT","ROOT_RESULT","V34_RESULT")
+          results={k:os.environ[k] for k in keys}
+          passed=all(v=="success" for v in results.values())
+          receipt={"source_sha":os.environ["GITHUB_SHA"],"gates":results,
+                   "full_regression_passed":passed,"release_approved":False,
+                   "five_hour_approved":False,"real_orders_enabled":False}
+          path=pathlib.Path(os.environ["RUNNER_TEMP"])/"u1j-result.json"
+          path.write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps(receipt))
+          assert passed, "U1J_REQUIRED_GATE_FAILED_OR_BLOCKED"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u1j-final-gate
+          path: ${{ runner.temp }}/u1j-result.json
+          if-no-files-found: error
