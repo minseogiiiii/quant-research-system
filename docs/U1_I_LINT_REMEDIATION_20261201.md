@@ -1,0 +1,3 @@
+# U1-I lint remediation
+
+Original run 46752183298 at 95f548786d09acd676ecc6a2f9295c6c6f269bea passed exact vendor integrity but stopped before runtime regression on 15 Ruff findings (E501 10, SIM117 5), all in the inherited H4 private transport test. No runtime failure inferred. Reformat only that test; keep the same 8 test methods, status matrix, mock arguments and assertions. No change to transport implementation or D10. Include offline private transport tests in the next gate and retain lint/vendor logs even on early failure. Original reconciliation ledger describes the pre-format commit and remains immutable; this is the explicit one-file follow-up exception plus CI/evidence changes. No credentials requested or revealed, no live runs or main merge.

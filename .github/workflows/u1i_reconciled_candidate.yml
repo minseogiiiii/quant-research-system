@@ -23,8 +23,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install ruff==0.15.22 pytest numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyarrow==19.0.1 duckdb==1.2.2 scikit-learn==1.6.1
-      - run: python btc_eth_terminal/scripts/verify_fincept_vendor.py
-      - run: ruff check .
+      - name: Prepare bounded audit log
+        run: mkdir -m 700 "$RUNNER_TEMP/d8-output"
+      - run: |
+          set -o pipefail
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py | tee "$RUNNER_TEMP/d8-output/vendor.txt"
+      - run: |
+          set -o pipefail
+          ruff check . 2>&1 | tee "$RUNNER_TEMP/d8-output/ruff.txt"
       - name: Pin original collector, observers and D10 candidate
         run: |
           git diff --exit-code d4c787872a96b6d2a4b0fbd71611543df5755ffa HEAD -- btc_eth_terminal/scripts/btc_eth_multiday_v20.mjs btc_eth_terminal/scripts/q292_dual_gateway.py btc_eth_terminal/scripts/q292_isolated_observer.py btc_eth_terminal/scripts/q292_resilient_gateway.py btc_eth_terminal/scripts/q292_stream_gateway.py btc_eth_terminal/scripts/q293_epoch_audit.py btc_eth_terminal/scripts/q299d_recurrent_burst.py btc_eth_terminal/tests/test_p0_dual_wire_faults.py btc_eth_terminal/tests/test_q292_integrated_stress.py
@@ -38,12 +44,12 @@ jobs:
       - name: Offline targeted regression then ephemeral D10 integration
         run: |
           set -euo pipefail
-          mkdir -m 700 "$RUNNER_TEMP/d8-output"
           NODE="$(command -v node)"
           PY="$(command -v python)"
           sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -c '
             set -e
             ip link set lo up
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$3" -m pytest -c /dev/null -v .github/scripts/test_u1h4_private_transport.py
             sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$3" -m pytest -c /dev/null -v btc_eth_terminal/tests/test_u1g_vendor_integrity.py btc_eth_terminal/tests/test_u1g_alignment.py btc_eth_terminal/tests/test_fincept_qualification.py btc_eth_terminal/tests/test_f5_predictive_diagnostics.py btc_eth_terminal/tests/test_p0_gateway_edges.py btc_eth_terminal/tests/test_u1_standby_epoch_fence.py btc_eth_terminal/tests/test_q296_c2_policy.py btc_eth_terminal/tests/test_q298_capacity_stress.py btc_eth_terminal/tests/test_q299d_memory_contract.py
             sudo -u "$1" cp btc_eth_terminal/scripts/q299d10_collector_candidate.mjs btc_eth_terminal/scripts/btc_eth_multiday_v20.mjs
             sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" --test btc_eth_terminal/tests/q299d6_archive_writer.test.mjs btc_eth_terminal/tests/q299d7_v20_archive_writer.test.mjs btc_eth_terminal/tests/q299d8b_epoch_archive_writer.test.mjs
@@ -53,7 +59,7 @@ jobs:
         if: always()
         with:
           name: u1i-reconciled-candidate-log
-          path: ${{ runner.temp }}/d8-output/tests.txt
+          path: ${{ runner.temp }}/d8-output/
           if-no-files-found: error
           retention-days: 14
 
