@@ -105,7 +105,9 @@ def attribute(trace, report):
                 }
                 need(all(c >= 0 for c in fill_costs.values()), "NEGATIVE_COST")
                 need(
-                    close(sum(fill_costs.values()), direction * (amount - size * price)),
+                    close(
+                        sum(fill_costs.values()), direction * (amount - size * price)
+                    ),
                     "FILL_COST_IDENTITY",
                 )
                 if kind == "BUY":

@@ -44,3 +44,5 @@ jobs:
           path: ${{ runner.temp }}/u2-evidence/
           if-no-files-found: error
           retention-days: 14
+
+# Preserve original accounting and format the bounded fill identity assertion.
