@@ -1,0 +1,46 @@
+name: U2 H5 metadata preview and unchanged journal tests (offline)
+on:
+  push:
+    branches: ['development/u2-h5-readonly-20261201']
+    paths: ['.github/workflows/u2_h5_readonly.yml']
+permissions:
+  contents: read
+jobs:
+  registry-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts:${{ github.workspace }}/btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.15.22 pytest numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyarrow==19.0.1 duckdb==1.2.2 scikit-learn==1.6.1
+      - run: mkdir -m 700 "$RUNNER_TEMP/u2-evidence"
+      - run: |
+          set -o pipefail
+          ruff check . 2>&1 | tee "$RUNNER_TEMP/u2-evidence/ruff.txt"
+      - name: Pin original registry, gateway, and all existing tests
+        run: |
+          git diff --exit-code 2b96172a90ca00402fd7eb8a57ef2dbbc03803c7 HEAD -- . ':(exclude)btc_eth_terminal/backend/u2_h5_registry_view.py' ':(exclude)btc_eth_terminal/backend/u2_registry_preview_gateway.py' ':(exclude)btc_eth_terminal/tests/test_u2_h5_registry_view.py' ':(exclude).github/workflows/u2_h5_readonly.yml' ':(exclude)docs/U2_H5_READONLY_PREVIEW_20261201.md'
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py
+      - name: Run actual SQLite and HTTP tests in loopback-only namespace
+        run: |
+          set -euo pipefail
+          PY="$(command -v python)"
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m pytest -c /dev/null -v btc_eth_terminal/tests/test_h5_experiment_registry.py btc_eth_terminal/tests/test_u2_h5_registry_view.py
+          ' bash "$(id -un)" "$PY" 2>&1 | tee "$RUNNER_TEMP/u2-evidence/tests.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u2-h5-preview-receipt
+          path: ${{ runner.temp }}/u2-evidence/
+          if-no-files-found: error
+          retention-days: 14
