@@ -1,0 +1,64 @@
+name: U1-J root exact offline cache recovery
+on:
+  push:
+    branches: ['remediation/u1j-root-cache-20261201']
+    paths: ['.github/workflows/u1j_root_cache_recovery.yml']
+permissions:
+  contents: read
+jobs:
+  root-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          enable-cache: true
+          version: latest-known
+      - name: Pin every original candidate source and original check script
+        run: |
+          git diff --exit-code f796e52c1a9cfb8b9b6c25ee7baa61c52f920736 HEAD -- . ':(exclude).github/workflows/u1j_root_cache_recovery.yml' ':(exclude)docs/U1_J_ROOT_CACHE_REMEDIATION_20261201.md'
+      - run: uv python install 3.12
+      - name: Prepopulate the exact cache used by the isolated child
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/u1j-root-evidence"
+          test -n "$UV_CACHE_DIR"
+          test -n "$UV_PYTHON_INSTALL_DIR"
+          uv sync --locked --no-editable --reinstall-package world-quant-system --default-index https://pypi.org/simple
+          uv cache dir
+          printf '%s\n' "PREWARMED_UV_CACHE" > "$RUNNER_TEMP/u1j-root-evidence/preflight.txt"
+      - name: Original root check in loopback-only namespace with identical uv cache
+        run: |
+          set -euo pipefail
+          sudo --preserve-env=PATH,UV_CACHE_DIR,UV_PYTHON_INSTALL_DIR unshare --net bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            runuser -u "$1" -- env -i HOME="$2" PATH="$PATH" UV_CACHE_DIR="$UV_CACHE_DIR" UV_PYTHON_INSTALL_DIR="$UV_PYTHON_INSTALL_DIR" UV_OFFLINE=1 bash -euc '\''
+              test "$(uv cache dir)" = "$UV_CACHE_DIR"
+              echo U1J_EXACT_UV_CACHE_PRESERVED
+              ./scripts/check.sh
+            '\''
+          ' bash "$(id -un)" "$HOME" 2>&1 | tee "$RUNNER_TEMP/u1j-root-evidence/root-regression.txt"
+      - name: Remaining original root checks, no network
+        run: |
+          set -euo pipefail
+          sudo --preserve-env=PATH unshare --net bash -euc '
+            ip link set lo up
+            runuser -u "$1" -- env -i HOME="$2" PATH="$PATH" bash -euc '\''
+              .venv/bin/python -m compileall -q btc_eth_terminal/backend btc_eth_terminal/scripts btc_eth_terminal/tests .github/scripts
+              .venv/bin/python -m unittest discover -s .github/scripts -p test_q13_private_fixture_gate.py -v
+              .venv/bin/python -m unittest discover -s .github/scripts -p test_q12_ruff_compare.py -v
+              .venv/bin/python .github/scripts/q7_static_cost_regression.py
+            '\''
+          ' bash "$(id -un)" "$HOME" 2>&1 | tee "$RUNNER_TEMP/u1j-root-evidence/remaining.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u1j-root-cache-recovery
+          path: ${{ runner.temp }}/u1j-root-evidence/
+          if-no-files-found: error
+          retention-days: 14
