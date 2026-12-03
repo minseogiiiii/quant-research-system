@@ -48,3 +48,5 @@ jobs:
 # Preserve original accounting and format the bounded fill identity assertion.
 
 # Retry after unused test-local assignment removal; no assertion changes.
+
+# Format the study entry point without changing any contract.

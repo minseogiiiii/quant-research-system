@@ -144,7 +144,9 @@ def analyze(report, journal, plan_pin, head, report_pin):
     }
 
 
-def run_study(entries, trials, embargo_ms, seed, journal, expected_plan, *, fixture=False):
+def run_study(
+    entries, trials, embargo_ms, seed, journal, expected_plan, *, fixture=False
+):
     """Re-use H6 execution only after its entire proposed plan matches a prior pin."""
     plan, _ = prepare(entries, embargo_ms, trials, seed, fixture=fixture)
     need(sha(plan) == expected_plan, "PREEXECUTION_PLAN_PIN")
