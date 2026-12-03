@@ -52,7 +52,9 @@ class Portfolio:
         risk_policy=None,
         sizing_policy=None,
         joint_budget_fraction=None,
+        trace_sink=None,
     ):
+        self.trace_sink = trace_sink
         self.h = horizon
         self.filtered = filtered
         self.initial = initial
@@ -78,6 +80,10 @@ class Portfolio:
             if joint_budget_fraction is not None
             else None
         )
+
+    def record(self, kind, **row):
+        if self.trace_sink is not None:
+            self.trace_sink((self.h, self.filtered), dict(kind=kind, **row))
 
     def signal(self, t, product, seq, flag, lat, sizing=None):
         if self.filtered and not flag:
@@ -118,22 +124,32 @@ class Portfolio:
     def mark(self, t, books, clocks, age):
         self.grid += 1
         exposure = Decimal(0)
+        mids = {} if self.trace_sink is not None else None
         for product, (_, qty) in self.pos.items():
             stamp, _ = clocks[product]
             if stamp is None or not stamp < t or t - stamp > age:
                 self.missing += 1
                 self.last_equity = None
+                if self.trace_sink is not None:
+                    self.record("GRID", time=t, equity=None)
                 return
             b = books[product]
-            exposure += (
-                Decimal(b.best("bid")[0] + b.best("offer")[0]) * qty / (2 * SCALE)
-            )
+            mid2 = Decimal(b.best("bid")[0] + b.best("offer")[0])
+            exposure += mid2 * qty / (2 * SCALE)
+            if mids is not None:
+                mids[product] = fmt(mid2 / (2 * SCALE))
         eq = self.cash + exposure
         need(eq > 0, "EQUITY")
         self.peak = max(self.peak, eq)
         self.dd = max(self.dd, 1 - eq / self.peak)
         self.peak_exposure = max(self.peak_exposure, exposure)
         self.last_equity = eq
+        if mids is not None:
+            self.record(
+                "GRID", time=t, equity=fmt(eq), cash=fmt(self.cash),
+                quantities={p: fmt(q) for p, (_, q) in self.pos.items()},
+                mids=mids,
+            )
 
     def fill(
         self,
@@ -218,6 +234,11 @@ class Portfolio:
                     del self.pending[product]
                     self.count["exits"] += 1
                 self.events.append((side, product, fmt(amount), fmt(q)))
+                if self.trace_sink is not None:
+                    self.record(
+                        "FILL", time=t, sequence=seq, product=product, side=side,
+                        target_ms=intent[1], intent_sequence=intent[2], quote=dict(r),
+                    )
                 if self.risk is not None:
                     self.risk.observe(t, self.cash, self.pos, books, clocks, age)
                 need(self.cash >= 0 and len(self.pos) <= 2, "CAPITAL")
@@ -302,6 +323,7 @@ def simulate(
     risk_policy=None,
     sizing_policy=None,
     joint_budget_fraction=None,
+    trace_sink=None,
 ):
     p = POLICY if policy is None else policy
     initial = Decimal(initial_cash)
@@ -341,7 +363,10 @@ def simulate(
         else None
     )
     portfolios = [
-        Portfolio(h, f, initial, risk_policy, sizing_policy, joint_budget_fraction)
+        Portfolio(
+            h, f, initial, risk_policy, sizing_policy, joint_budget_fraction,
+            trace_sink=trace_sink,
+        )
         for h in p["horizons_ms"]
         for f in (False, True)
     ]
