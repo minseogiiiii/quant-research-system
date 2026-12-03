@@ -1,0 +1,50 @@
+name: F8-B segmented registered family and original H6-H8 regression
+on:
+  push:
+    branches: ['development/f8b-segmented-family-20261203']
+    paths: ['.github/workflows/f8b_segmented_family.yml']
+permissions:
+  contents: read
+jobs:
+  registry-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts:${{ github.workspace }}/btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.15.22 pytest numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyarrow==19.0.1 duckdb==1.2.2 scikit-learn==1.6.1
+      - run: mkdir -m 700 "$RUNNER_TEMP/u2-evidence"
+      - run: |
+          set -o pipefail
+          ruff check . 2>&1 | tee "$RUNNER_TEMP/u2-evidence/ruff.txt"
+      - name: Pin original registry, gateway, and all existing tests
+        run: |
+          git diff --exit-code 4cd0c7c6768aa6cb294accdda7dec1bae2a90458 HEAD -- . ':(exclude)btc_eth_terminal/scripts/f8b_segmented_family.py' ':(exclude)btc_eth_terminal/tests/test_f8b_segmented_family.py' ':(exclude).github/workflows/f8b_segmented_family.yml' ':(exclude)docs/F8B_SEGMENTED_FAMILY_20261203.md'
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py
+      - name: Run actual SQLite and HTTP tests in loopback-only namespace
+        run: |
+          set -euo pipefail
+          PY="$(command -v python)"
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m pytest -c /dev/null -v btc_eth_terminal/tests/test_h5_experiment_registry.py btc_eth_terminal/tests/test_u2_h5_registry_view.py btc_eth_terminal/tests/test_u2b_model_evidence.py btc_eth_terminal/tests/test_f2_research_contract.py btc_eth_terminal/tests/test_u2c_result_evidence.py btc_eth_terminal/tests/test_f7_pnl_attribution.py btc_eth_terminal/tests/test_h5_fincept_robustness.py btc_eth_terminal/tests/test_u2d_f7_execution_evidence.py btc_eth_terminal/tests/test_h9_portfolio.py btc_eth_terminal/tests/test_u2e_boundary_contract.py btc_eth_terminal/tests/test_u2f_pinned_archive_execution.py btc_eth_terminal/tests/test_v35_archive_ingress.py::IngressContract btc_eth_terminal/tests/test_f4_depth_buckets_archive.py btc_eth_terminal/tests/test_u2g_h9_portfolio_evidence.py btc_eth_terminal/tests/test_h11_covariance.py btc_eth_terminal/tests/test_h11_risk.py btc_eth_terminal/tests/test_h12_joint_risk.py btc_eth_terminal/tests/test_h12_portfolio_allocation.py btc_eth_terminal/tests/test_h12_rebalance.py btc_eth_terminal/tests/test_f8a_h9_runtime_analytics.py btc_eth_terminal/tests/test_f8b_segmented_family.py btc_eth_terminal/tests/test_h6_registered_strategy_runner.py btc_eth_terminal/tests/test_h7_session_walk_forward.py btc_eth_terminal/tests/test_h8_qualification.py
+          ' bash "$(id -un)" "$PY" 2>&1 | tee "$RUNNER_TEMP/u2-evidence/tests.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f8b-segmented-family-receipt
+          path: ${{ runner.temp }}/u2-evidence/
+          if-no-files-found: error
+          retention-days: 14
+
+# Preserve original accounting and format the bounded fill identity assertion.
+
+# Retry after unused test-local assignment removal; no assertion changes.
