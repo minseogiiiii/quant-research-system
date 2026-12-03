@@ -8,7 +8,7 @@ permissions:
 jobs:
   registry-preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts:${{ github.workspace }}/btc_eth_terminal/tests
     steps:
@@ -26,7 +26,7 @@ jobs:
           ruff check . 2>&1 | tee "$RUNNER_TEMP/u2-evidence/ruff.txt"
       - name: Pin original registry, gateway, and all existing tests
         run: |
-          git diff --exit-code 4cd0c7c6768aa6cb294accdda7dec1bae2a90458 HEAD -- . ':(exclude)btc_eth_terminal/scripts/f8b_segmented_family.py' ':(exclude)btc_eth_terminal/tests/test_f8b_segmented_family.py' ':(exclude).github/workflows/f8b_segmented_family.yml' ':(exclude)docs/F8B_SEGMENTED_FAMILY_20261203.md'
+          git diff --exit-code 4cd0c7c6768aa6cb294accdda7dec1bae2a90458 HEAD -- . ':(exclude)btc_eth_terminal/scripts/f8b_segmented_family.py' ':(exclude)btc_eth_terminal/scripts/h6_registered_strategy_runner.py' ':(exclude)btc_eth_terminal/tests/test_f8b_segmented_family.py' ':(exclude).github/workflows/f8b_segmented_family.yml' ':(exclude)docs/F8B_SEGMENTED_FAMILY_20261203.md'
           python btc_eth_terminal/scripts/verify_fincept_vendor.py
       - name: Run actual SQLite and HTTP tests in loopback-only namespace
         run: |
@@ -50,3 +50,5 @@ jobs:
 # Retry after unused test-local assignment removal; no assertion changes.
 
 # Format the study entry point without changing any contract.
+
+# Requalify full-length fixture and retain original short fixture as failure control.

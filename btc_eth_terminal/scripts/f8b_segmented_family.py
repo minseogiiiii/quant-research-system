@@ -152,7 +152,10 @@ def run_study(
     need(sha(plan) == expected_plan, "PREEXECUTION_PLAN_PIN")
     journal = Path(journal)
     need(journal.is_absolute() and not journal.exists(), "NEW_JOURNAL")
-    report = run(entries, embargo_ms, trials, seed, journal, fixture=fixture)
+    report = run(
+        entries, embargo_ms, trials, seed, journal, fixture=fixture,
+        expected_plan_sha256=expected_plan,
+    )
     need(report["plan_sha256"] == expected_plan, "EXECUTION_PLAN_CHANGED")
     report_pin = sha(report)
     summary = analyze(

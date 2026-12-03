@@ -22,7 +22,9 @@ class SegmentedFamilyTests(unittest.TestCase):
         for i in range(3):
             raw = cls.root / f"raw{i}"
             dataset = cls.root / f"dataset{i}"
-            pin, *_ = generate(raw, 200000, levels=8, start_ms=BASE + i * 86400000)
+            pin, *_ = generate(
+                raw, 2_000_000, levels=8, start_ms=BASE + i * 86400000
+            )
             convert(raw, pin, dataset, fixture=True)
             cls.entries.append({
                 "dataset_path": str(dataset),
@@ -46,7 +48,9 @@ class SegmentedFamilyTests(unittest.TestCase):
         out = self.result["diagnostic"]
         self.assertEqual(out["session_count"], 3)
         self.assertEqual(out["trial_count"], 2)
-        self.assertTrue(out["all_complete"])
+        self.assertTrue(
+            out["all_complete"], self.result["development_report"]["results"]
+        )
         self.assertGreater(out["between_session_gap_ms"], 0)
         self.assertEqual(
             out["sum_session_receiver_span_ms"] + out["between_session_gap_ms"],
@@ -97,3 +101,40 @@ class SegmentedFamilyTests(unittest.TestCase):
                 entries, self.trials, 5000, 42, self.root / "holdout.db",
                 self.pin, fixture=True,
             )
+
+    def test_original_short_fixture_remains_failed_not_imputed(self):
+        raw = self.root / "short_raw"
+        dataset = self.root / "short_dataset"
+        pin, *_ = generate(raw, 200000, levels=8, start_ms=BASE)
+        convert(raw, pin, dataset, fixture=True)
+        entry = {
+            "dataset_path": str(dataset),
+            "dataset_receipt_sha256": hashlib.sha256(
+                (dataset / "dataset.json").read_bytes()
+            ).hexdigest(),
+            "role": "DEVELOPMENT",
+        }
+        plan, _ = prepare([entry], 0, self.trials, 42, fixture=True)
+        result = run_study(
+            [entry], self.trials, 0, 42, self.root / "short.db", sha(plan),
+            fixture=True,
+        )
+        out = result["diagnostic"]
+        self.assertFalse(out["all_complete"])
+        self.assertEqual(out["paired_status"], "INCOMPLETE_TRIAL_FAMILY")
+        for row in out["trials"]:
+            self.assertEqual(row["status"], "FAILED")
+            self.assertEqual(row["failure_reason"], "INCOMPLETE_SESSION")
+            self.assertIsNone(row["paired_session_deltas"])
+            self.assertIsNone(row["equal_session_mean_net_return"])
+
+    def test_inner_h6_plan_guard_before_creation(self):
+        from h6_registered_strategy_runner import run
+
+        path = self.root / "inner_rejected.db"
+        with self.assertRaisesRegex(ValueError, "H6_EXPECTED_PLAN_PIN"):
+            run(
+                self.entries, 5000, self.trials, 42, path,
+                fixture=True, expected_plan_sha256="0" * 64,
+            )
+        self.assertFalse(path.exists())

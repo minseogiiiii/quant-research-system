@@ -131,8 +131,13 @@ def run_session(entry, row, params, *, fixture=False):
     }
 
 
-def run(entries, embargo_ms, trials, seed, journal, *, fixture=False):
+def run(
+    entries, embargo_ms, trials, seed, journal, *,
+    fixture=False, expected_plan_sha256=None,
+):
     plan, cat = prepare(entries, embargo_ms, trials, seed, fixture=fixture)
+    if expected_plan_sha256 is not None:
+        need(sha(plan) == expected_plan_sha256, "H6_EXPECTED_PLAN_PIN")
     pin, head = create(journal, plan)
     by_pin = {e["dataset_receipt_sha256"]: e for e in entries}
     results = []
