@@ -28,6 +28,8 @@ MANIFEST_KEYS = {
     "model_available_ms", "oos_start_ms", "oos_end_ms", "embargo_ms",
 }
 SPLIT_KEYS = {"schema", "oos_start_ms", "oos_end_ms", "embargo_ms"}
+RIGHT_CLOSED = "BAR_END_RIGHT_CLOSED"
+PRE_PACKET_LEFT_CLOSED = "BAR_END_LEFT_CLOSED_PRE_PACKET"
 
 
 def require(ok, reason):
@@ -118,8 +120,17 @@ class ModelEvidenceView:
                 split = strict_json(content)
         require(
             type(split) is dict
-            and set(split) == SPLIT_KEYS
-            and split["schema"] == "u2b_split_policy_v1"
+            and (
+                (
+                    set(split) == SPLIT_KEYS
+                    and split["schema"] == "u2b_split_policy_v1"
+                )
+                or (
+                    set(split) == SPLIT_KEYS | {"return_clock"}
+                    and split["schema"] == "u2b_split_policy_v2"
+                    and split["return_clock"] == PRE_PACKET_LEFT_CLOSED
+                )
+            )
             and all(
                 type(split[k]) is int and split[k] == model[k]
                 for k in ("oos_start_ms", "oos_end_ms", "embargo_ms")
@@ -135,6 +146,7 @@ class ModelEvidenceView:
             "trial": matches[0],
             "artifacts": pins,
             "declared_clock": {key: model[key] for key in clock},
+            "return_clock": split.get("return_clock", RIGHT_CLOSED),
             "artifact_bytes_verified": True,
             "preregistered_trial_binding_verified": True,
             "declared_temporal_order_verified": True,

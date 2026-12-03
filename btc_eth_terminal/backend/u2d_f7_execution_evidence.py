@@ -11,6 +11,7 @@ from decimal import ROUND_HALF_EVEN, Decimal, localcontext
 from f6_liquidity_recovery import project
 from f7_pnl_attribution import COSTS, close, summarize
 from h5_experiment_registry import canonical
+from u2b_model_evidence import PRE_PACKET_LEFT_CLOSED
 from u2c_result_evidence import MAX_ROWS, SCALE
 
 MAX_PACKETS = 200_000
@@ -18,6 +19,7 @@ MAX_PACKET_BYTES = 8_000_000
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
 MAX_TRACE = 50_000
 ZERO = Decimal(0)
+LEGACY_CLOCK = "BAR_END_RIGHT_CLOSED_NO_BOUNDARY_FILLS"
 
 
 def need(ok, why):
@@ -42,8 +44,9 @@ class BoundedTrace(list):
         super().append(row)
 
 
-def attribute(trace, report):
+def attribute(trace, report, *, return_clock=LEGACY_CLOCK):
     """Independent scalar ledger with mark-to-mid and exact per-fill costs."""
+    need(return_clock in (LEGACY_CLOCK, PRE_PACKET_LEFT_CLOSED), "CLOCK_POLICY")
     with localcontext() as ctx:
         ctx.prec = 80
         initial = dec(report["baseline_cash"])
@@ -75,7 +78,12 @@ def attribute(trace, report):
             if kind in ("BUY", "SELL"):
                 t = row["time"]
                 need(
-                    prior_grid is not None and prior_grid < t < prior_grid + interval,
+                    prior_grid is not None
+                    and t < prior_grid + interval
+                    and (
+                        prior_grid < t
+                        or (return_clock == PRE_PACKET_LEFT_CLOSED and prior_grid == t)
+                    ),
                     "FILL_ON_GRID_OR_OUTSIDE_BAR",
                 )
                 need(last_fill is None or t >= last_fill, "FILL_ORDER")
@@ -202,7 +210,7 @@ def attribute(trace, report):
         }
 
 
-def execute(factory, product, policy=None):
+def execute(factory, product, policy=None, *, return_clock=LEGACY_CLOCK):
     """Run original strategy then original F7 witness on identical packet bytes."""
     hashes = []
 
@@ -223,7 +231,7 @@ def execute(factory, product, policy=None):
 
     trace = BoundedTrace()
     report = project(packets(), product, policy, trace=trace)
-    bars = attribute(trace, report)
+    bars = attribute(trace, report, return_clock=return_clock)
     original, f7 = summarize(packets(), product, policy)
     need(len(hashes) == 2 and hashes[0] == hashes[1], "SOURCE_REPEAT_MISMATCH")
     need(original == report, "STRATEGY_REPORT_PARITY")
@@ -251,7 +259,7 @@ def execute(factory, product, policy=None):
         "trace_sha256": hashlib.sha256(canonical(trace)).hexdigest(),
         "bars": bars,
         "return_unit_scale": SCALE,
-        "return_clock": "BAR_END_RIGHT_CLOSED_NO_BOUNDARY_FILLS",
+        "return_clock": return_clock,
         "f7_accounting_parity": True,
         "actual_market_data_provenance_verified": False,
         "actual_fills_verified": False,

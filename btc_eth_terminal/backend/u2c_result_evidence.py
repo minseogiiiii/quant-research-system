@@ -9,7 +9,13 @@ from f2_research_contract import metric_witness, regular_returns
 from f7_pnl_attribution import COSTS
 from h5_experiment_registry import canonical, series_hash
 from independent_soak_replay import strict_json
-from u2b_model_evidence import ModelEvidenceView, digest, read_bytes
+from u2b_model_evidence import (
+    PRE_PACKET_LEFT_CLOSED,
+    RIGHT_CLOSED,
+    ModelEvidenceView,
+    digest,
+    read_bytes,
+)
 
 SCALE = 10**12
 MAX_ROWS = 10_000
@@ -40,9 +46,20 @@ class ResultEvidenceView:
         result = strict_json(raw)
         require(
             type(result) is dict
-            and set(result) == KEYS
             and raw == canonical(result)
-            and result["schema"] == "u2c_registered_result_v1"
+            and (
+                (
+                    set(result) == KEYS
+                    and result["schema"] == "u2c_registered_result_v1"
+                    and model["return_clock"] == RIGHT_CLOSED
+                )
+                or (
+                    set(result) == KEYS | {"return_clock"}
+                    and result["schema"] == "u2c_registered_result_v2"
+                    and result["return_clock"] == PRE_PACKET_LEFT_CLOSED
+                    and model["return_clock"] == PRE_PACKET_LEFT_CLOSED
+                )
+            )
             and result["source_kind"] == model["source_kind"]
             and result["model_manifest_sha256"] == model["model_manifest_sha256"]
             and result["trial_id"] == trial["trial_id"]
@@ -119,7 +136,7 @@ class ResultEvidenceView:
             "trial_id": trial["trial_id"],
             "result_sha256": trial["result_sha256"],
             "return_series_sha256": trial["return_series_sha256"],
-            "return_clock": "BAR_END_RIGHT_CLOSED",
+            "return_clock": model["return_clock"],
             "interval_ms": interval,
             "observations": n,
             "oos_start_ms": start,
