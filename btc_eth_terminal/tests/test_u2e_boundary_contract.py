@@ -30,7 +30,7 @@ class BoundaryContractTests(unittest.TestCase):
     def test_actual_exact_boundary_replay(self):
         rows, policy = self.boundary_fixture()
         trace = []
-        report = project(rows, "BTC-USD", policy, trace=trace)
+        project(rows, "BTC-USD", policy, trace=trace)
         fills = [r["time"] for r in trace if r["kind"] in ("BUY", "SELL")]
         self.assertEqual(len(fills), 2)
         self.assertTrue(any(t % 100 == 0 for t in fills))

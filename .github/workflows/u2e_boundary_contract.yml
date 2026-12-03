@@ -46,3 +46,5 @@ jobs:
           retention-days: 14
 
 # Preserve original accounting and format the bounded fill identity assertion.
+
+# Retry after unused test-local assignment removal; no assertion changes.
