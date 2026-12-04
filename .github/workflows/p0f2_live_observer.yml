@@ -97,3 +97,5 @@ jobs:
         run: rm -rf -- "$RUNNER_TEMP/p0f-private"
 
 # Wrap long source-pin expression before execution.
+
+# Import ordering correction only; unchanged acceptance thresholds.

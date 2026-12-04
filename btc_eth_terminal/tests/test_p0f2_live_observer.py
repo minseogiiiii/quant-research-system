@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from p0f_public_180s import assess, capture
 from p0f2_live_observer import TapRejected, TapWitness, compare
+from p0f_public_180s import assess, capture
 
 
 class ObserverParityTests(unittest.TestCase):
