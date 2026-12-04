@@ -95,3 +95,5 @@ jobs:
           if-no-files-found: error
       - if: always()
         run: rm -rf -- "$RUNNER_TEMP/p0f-private"
+
+# Wrap long source-pin expression before execution.

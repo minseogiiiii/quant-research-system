@@ -93,7 +93,9 @@ class TapWitness:
             engine = CheckedEngine(
                 mode="ARCHIVE_SIMULATION" if self.fixture else "LIVE_SOURCE",
                 collector_runtime_verified=not self.fixture,
-                collector_script_sha256=hashlib.sha256(COLLECTOR.read_bytes()).hexdigest(),
+                collector_script_sha256=hashlib.sha256(
+                    COLLECTOR.read_bytes()
+                ).hexdigest(),
             )
             h = hashlib.sha256()
             buffer = bytearray()
