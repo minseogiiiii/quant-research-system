@@ -114,6 +114,16 @@ def audit(directory: Path) -> dict:
         or manifest.get("sequence_scope") != "PER_WEBSOCKET_CONNECTION"
     ):
         raise SoakAuditError("Source, instrument, or safety provenance contradiction")
+    # P0-E captures are permanently diagnostic, even if status is relabeled.
+    if (
+        "production_candidate_never_admit" in manifest
+        or manifest.get("adapter_variant") == "P0E_QUARANTINE_EPOCH_WRITER"
+    ) and (
+        manifest.get("production_candidate_never_admit") is not True
+        or manifest.get("ready_for_research") is not False
+        or manifest.get("status") != "CAPTURE_INCOMPLETE_OR_INVALID"
+    ):
+        raise SoakAuditError("P0E permanent quarantine contradiction")
     # v13 cap expansion is explicitly declared and bounded. Existing v10-v12
     # archived manifests retain their original 300MB maximum by policy.
     producer = manifest.get("producer_release")

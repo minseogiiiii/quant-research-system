@@ -100,6 +100,11 @@ def verify_capture(root: Path, expected_manifest_sha256: str) -> dict:
         manifest = json.loads(manifest_path.read_bytes())
     except (UnicodeError, ValueError):
         _reject("MALFORMED_MANIFEST")
+    if isinstance(manifest, dict) and (
+        "production_candidate_never_admit" in manifest
+        or manifest.get("adapter_variant") == "P0E_QUARANTINE_EPOCH_WRITER"
+    ):
+        _reject("P0E_PERMANENT_QUARANTINE")
     products = manifest.get("products") if isinstance(manifest, dict) else None
     if not isinstance(products, list) or not all(isinstance(p, str) for p in products):
         _reject("MALFORMED_PRODUCT_INVENTORY")
