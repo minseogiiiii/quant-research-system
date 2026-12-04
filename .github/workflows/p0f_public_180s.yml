@@ -1,0 +1,87 @@
+name: P0-F exact public 180s quarantined preflight
+on:
+  push:
+    branches: ['development/p0f-public-180s-preflight-20261204']
+    paths: ['.github/workflows/p0f_public_180s.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install ruff==0.15.22 pytest==9.1.1
+      - run: |
+          set -euo pipefail
+          git diff --exit-code 2291b1c38bf6e55b116f1d767d9ce132c78fab03 HEAD -- . ':(exclude).github/workflows/p0f_public_180s.yml' ':(exclude)btc_eth_terminal/scripts/p0f_public_180s.py' ':(exclude)btc_eth_terminal/tests/test_p0f_public_180s.py' ':(exclude)docs/P0F_PUBLIC_180S_20261204.md'
+          ruff check .
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py
+      - name: Exact preceding canonical qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import io,json,os,zipfile
+          from q29_artifact_transport import fetch_bytes
+          raw=fetch_bytes(os.environ["GITHUB_REPOSITORY"],os.environ["GH_TOKEN"],artifact_id=15810669200,name="p0e5-offline-qualification",run_id=47270392999,sha="2291b1c38bf6e55b116f1d767d9ce132c78fab03",zip_sha="94314239d68c29371eedbfebdc672bc8769e0ff351f99141897b70d1fdc2b6ae")
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.namelist()==["p0e5.json"] and z.testzip() is None
+              r=json.loads(z.read("p0e5.json"))
+          assert r["source_sha"]=="2291b1c38bf6e55b116f1d767d9ce132c78fab03" and r["offline_qualification_passed"] is True
+          assert set(r["offline_gates"].values())=={"success"}
+          assert all(r[k] is False for k in ("full_regression_passed","real_180s_approved","five_hour_approved","release_approved","orders_enabled"))
+          print("P0F_EXACT_OFFLINE_PREREQUISITE_PASS")
+          PY
+      - name: Offline completed-duration fixture and negative controls
+        run: |
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m pytest -c /dev/null -v btc_eth_terminal/tests/test_p0f_public_180s.py
+          ' bash "$(id -un)" "$(command -v python)"
+  public-preflight:
+    needs: offline
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Public read-only capture (one attempt, no credentials)
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/p0f-output"
+          git diff --exit-code 2291b1c38bf6e55b116f1d767d9ce132c78fab03 HEAD -- . ':(exclude).github/workflows/p0f_public_180s.yml' ':(exclude)btc_eth_terminal/scripts/p0f_public_180s.py' ':(exclude)btc_eth_terminal/tests/test_p0f_public_180s.py' ':(exclude)docs/P0F_PUBLIC_180S_20261204.md'
+          python btc_eth_terminal/scripts/p0f_public_180s.py --execute-public-180s --workdir "$RUNNER_TEMP/p0f-private" --output "$RUNNER_TEMP/p0f-output/receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0f-public-180s-aggregate
+          path: ${{ runner.temp }}/p0f-output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf -- "$RUNNER_TEMP/p0f-private"
