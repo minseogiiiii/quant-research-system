@@ -1,11 +1,12 @@
 """Exercise existing Node collector against the offline fixture only."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from p0f4_process_guard import proc_session
-from p0f_public_180s import PreflightRejected, assess, capture
+from p0f_public_180s import PreflightRejected, assess, capture, coverage
 
 
 class StartupRejected(RuntimeError):
@@ -27,8 +28,21 @@ class CaptureWitnessTests(unittest.TestCase):
             root, pin, resources = capture(
                 Path(folder).resolve() / "work", fixture=True, f4_fixture_guard=True,
             )
-            result = assess(root, pin, fixture=True, duration=15)
+            result = assess(
+                root, pin, fixture=True, duration=15,
+                fixture_clock=resources["fixture_clock"],
+            )
+            m = json.loads((root / "manifest.json").read_bytes())
+            m["chunks"][0]["archived_line_bytes"] += 1
+            with self.assertRaisesRegex(PreflightRejected, "F4_SEAL_BYTES"):
+                coverage(root, m, 15, fixture_clock=resources["fixture_clock"])
         witness = resources["fixture_process_witness"]
+        counts = result["coverage"]["fixture_time_and_bytes"]
+        self.assertGreater(counts["sealed_wire_bytes"], 0)
+        self.assertGreater(
+            counts["sealed_archive_line_bytes"], counts["sealed_wire_bytes"],
+        )
+        self.assertLessEqual(counts["offset_uncertainty_ns"], 10**9)
         self.assertEqual(witness["sample_count"], resources["sample_count"])
         self.assertEqual(witness["peak_tree_rss_bytes"],
                          resources["peak_sampled_tree_rss_bytes"])

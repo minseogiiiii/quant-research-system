@@ -51,3 +51,35 @@ validation is claimed. Remaining: join witness clocks and audited byte
 counts for the full duration, implement segmented gateway evidence, then
 perform offline qualification. Rollback: revert this isolated change;
 the earlier guard-only job remains documented above.
+
+## Clock and sealed-byte fixture evidence
+
+The Linux integration run 47305117628 on
+`295dda8f99dc779cc228320d365595e7de028f71` passed all jobs including
+the GitHub F3 receipt pin and network-isolated tests; no new artifact.
+The guarded fixture now injects a test-only Node preload that marks the
+process clock at startup and exit. Python brackets the clock offset rather
+than assuming an identical origin, requires at most one second of startup
+uncertainty, and rejects inconsistent anchors or a receiver span outside the
+observed process bounds. Both endpoints are ranges, not inferred exact times.
+The already-pinned archive scan adds UTF-8 wire bytes and actual JSONL bytes
+and verifies each chunk's manifest byte count. Synthetic fixtures are still
+permanently quarantined. These checks do not attest an exchange timestamp,
+instant of fsync, or actual 30-minute run.
+
+Before extending the live path, reconcile existing stricter limits: F2 TAP
+and archive checks stop at 500,000,000 B and F4's inherited quarantine audit
+has a 1 GiB aggregate limit. The operating plan's outer disk ceiling does not
+override either reader. F3's 46,834,068 B in 185.066685109 s extrapolates to
+about 456 MB at constant rate for 1,800 s, not a peak estimate. Specify and
+stress a common end-to-end envelope before any live launch; never raise one
+cap in isolation. For the seven SSE windows, reuse Q18 slot-drain and source
+session boundary checks, plus the F3 versioned comparison; do not interpret
+intentional out-of-window gaps as feed gaps or report continuous SSE.
+Rollback is limited to this development commit and its fixture integration.
+
+The historical Q18 run 45001633746 did succeed on its separate observer
+workflow; the GitHub connector now lists no retained artifact for that run.
+This is evidence for reusing the topology, not a transferable byte/digest
+receipt for the current F4 branch. The clock/byte checkpoint passed 32 local
+targeted tests and repository Ruff, including mismatched seal-byte rejection.

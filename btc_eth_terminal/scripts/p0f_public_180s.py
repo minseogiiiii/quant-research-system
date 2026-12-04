@@ -13,6 +13,7 @@ from pathlib import Path
 
 from independent_soak_replay import parse_utc, strict_json
 from p0e4_quarantine_audit import verify
+from p0f4_clock_bridge import FixtureClock, verify_span
 from p0f4_process_guard import ProcessGuard
 from q293_long_policy import DISK_RESERVE, GIB, budgets, process_sample
 
@@ -32,7 +33,7 @@ def need(ok, reason):
         raise PreflightRejected("P0F_" + reason)
 
 
-def coverage(root, m, duration):
+def coverage(root, m, duration, *, fixture_clock=None):
     snapshots = set()
     ready_ns = last_ns = None
     hb = []
@@ -40,11 +41,19 @@ def coverage(root, m, duration):
     updates = dict.fromkeys(PRODUCTS, 0)
     trades = dict.fromkeys(PRODUCTS, 0)
     ready_utc = None
+    raw_limit, archive_limit = budgets(duration)
+    wire_bytes = archive_bytes = 0
     for ch in m["chunks"]:
+        chunk_bytes = 0
         with (root / ch["file"]).open("rb") as stream:
             while line := stream.readline(18_000_001):
                 need(len(line) <= 18_000_000, "LINE_LIMIT")
                 env = strict_json(line)
+                if fixture_clock is not None:
+                    wire_bytes += len(env["raw_text"].encode("utf-8"))
+                    chunk_bytes += len(line)
+                    need(wire_bytes <= raw_limit and archive_bytes + chunk_bytes
+                         <= archive_limit, "F4_CAPTURE_BYTES")
                 wire = strict_json(env["raw_text"])
                 mono = int(env["local_monotonic_ns"])
                 need(last_ns is None or mono > last_ns, "CLOCK")
@@ -83,6 +92,9 @@ def coverage(root, m, duration):
                         if ev["type"] == "update":
                             for tr in ev["trades"]:
                                 trades[tr["product_id"]] += 1
+        if fixture_clock is not None:
+            need(chunk_bytes == ch["archived_line_bytes"], "F4_SEAL_BYTES")
+            archive_bytes += chunk_bytes
     need(
         ready_ns is not None and last_ns is not None
         and ready_utc == m["capture_window_start_ready_utc"],
@@ -100,7 +112,7 @@ def coverage(root, m, duration):
         "HEARTBEAT_STALE",
     )
     need(all(x > 0 for x in updates.values()), "BOTH_BOOKS_UPDATED")
-    return {
+    result = {
         "receiver_ready_span_ns": span,
         "heartbeats_after_ready": len(during),
         "max_heartbeat_gap_ns": max(gaps, default=0),
@@ -109,9 +121,18 @@ def coverage(root, m, duration):
         "book_updates_after_ready": updates,
         "trade_records_after_ready": trades,
     }
+    if fixture_clock is not None:
+        need(0 < wire_bytes <= archive_bytes, "F4_CAPTURE_BYTES")
+        result["fixture_time_and_bytes"] = {
+            **verify_span(fixture_clock, ready_ns, last_ns),
+            "sealed_wire_bytes": wire_bytes,
+            "sealed_archive_line_bytes": archive_bytes,
+        }
+    return result
 
 
-def assess(root, pin, *, fixture=False, duration=DURATION):
+def assess(root, pin, *, fixture=False, duration=DURATION, fixture_clock=None):
+    need(fixture_clock is None or fixture is True, "F4_FIXTURE_ONLY")
     need(
         (fixture and duration == 15) or (not fixture and duration == DURATION),
         "DURATION_POLICY",
@@ -136,7 +157,7 @@ def assess(root, pin, *, fixture=False, duration=DURATION):
         <= duration + 25,
         "WALL_WINDOW",
     )
-    cov = coverage(root, m, duration)
+    cov = coverage(root, m, duration, fixture_clock=fixture_clock)
     need(
         fixture or all(x > 0 for x in cov["trade_records_after_ready"].values()),
         "BOTH_TRADE_STREAMS",
@@ -184,8 +205,12 @@ def capture(work, *, fixture=False, observer=None, f4_fixture_guard=False):
         command.extend(["--import", str(MOCK)])
     else:
         env["P0E_REAL_PREFLIGHT"] = "1"
+    if f4_fixture_guard:
+        command.extend(["--import", str(ROOT / "tests/p0f4_fixture_clock.mjs")])
     command.append(str(COLLECTOR))
     start_ns = time.monotonic_ns()
+    clock = FixtureClock(work, start_ns) if f4_fixture_guard else None
+    clock_receipt = None
     start = last = time.monotonic()
     guard = None
     peak = samples = 0
@@ -212,6 +237,7 @@ def capture(work, *, fixture=False, observer=None, f4_fixture_guard=False):
                     rss = process_sample(os.getpid())["rss_bytes"]
                     need(shutil.disk_usage(work).free >= DISK_RESERVE, "DISK_RESERVE")
                 else:
+                    clock.poll()
                     guard.tick()
                     rss = guard.samples[-1][1]
                 peak = max(peak, rss)
@@ -221,9 +247,12 @@ def capture(work, *, fixture=False, observer=None, f4_fixture_guard=False):
                 time.sleep(.25)
             need(child.returncode == 2, "COLLECTOR_EXIT")
             if guard is not None:
+                exit_observed_ns = time.monotonic_ns()
+                clock.poll()
+                clock_receipt = clock.seal(exit_observed_ns)
                 need(
                     guard.samples
-                    and time.monotonic_ns() - guard.samples[-1][0] <= 10**9,
+                    and exit_observed_ns - guard.samples[-1][0] <= 10**9,
                     "F4_FINAL_SAMPLE_GAP",
                 )
             if observer is not None:
@@ -249,7 +278,10 @@ def capture(work, *, fixture=False, observer=None, f4_fixture_guard=False):
         "sample_count": samples, "peak_sampled_tree_rss_bytes": peak,
         "max_monitor_gap_seconds": max_gap,
         "process_elapsed_seconds": time.monotonic() - start,
-        **({"fixture_process_witness": guard.summary()} if guard is not None else {}),
+        **(
+            {"fixture_process_witness": guard.summary(), "fixture_clock": clock_receipt}
+            if guard is not None else {}
+        ),
     }
 
 
