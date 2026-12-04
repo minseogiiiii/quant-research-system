@@ -228,6 +228,7 @@ def capture(
     else:
         env["P0E_REAL_PREFLIGHT"] = "1"
     if f4_fixture_guard:
+        env["P0F4_QUALIFICATION_MODE"] = "fixture-v1"
         command.extend(["--import", str(ROOT / "tests/p0f4_fixture_clock.mjs")])
     command.append(str(COLLECTOR))
     start_ns = time.monotonic_ns()

@@ -5,8 +5,12 @@ on:
     paths:
       - '.github/workflows/p0f4_offline_policy.yml'
       - 'btc_eth_terminal/scripts/p0f4_*.py'
+      - 'btc_eth_terminal/scripts/p0e_quarantine_collector.mjs'
+      - 'btc_eth_terminal/scripts/p0e_quarantine_archive_writer.mjs'
+      - 'btc_eth_terminal/scripts/p0f_public_180s.py'
       - 'btc_eth_terminal/tests/test_p0f4_*.py'
       - 'btc_eth_terminal/tests/p0f4_*.mjs'
+      - 'btc_eth_terminal/tests/q292_dual_source_mock.mjs'
 permissions:
   contents: read
   actions: read
@@ -71,7 +75,7 @@ jobs:
               test_p0f4_segment_ledger test_p0f4_segments_loopback \
               test_p0f4_capacity test_v36_2_sse_backpressure \
               test_p0f4_guarded_fixture test_p0f4_fixture_schedule \
-              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight
+              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture
           ' bash "$(id -un)" "$(command -v python)"
       - uses: actions/upload-artifact@v4
         with:

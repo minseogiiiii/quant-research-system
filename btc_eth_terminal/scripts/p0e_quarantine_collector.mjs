@@ -24,6 +24,14 @@ const chunkTargetBytes=nonnegativeSafeInteger('SOAK_CHUNK_LIMIT_BYTES',8_000_000
 // Opt-in fault injection, never enabled for research or live recording.
 const faultAfterMessages=nonnegativeSafeInteger('SOAK_TEST_DISCONNECT_AFTER_MESSAGES',0,1_000_000);
 const syntheticFixture=process.env.SOAK_TEST_FIXTURE==='1';
+const f4Qualification=process.env.P0F4_QUALIFICATION_MODE;
+const f4Fixture=f4Qualification==='fixture-v1';
+const f4FrameBytes=9_000_000,f4Messages=200_000,f4StreamBytes=500_000_000;
+// Test the stricter producer behavior without opening any new public entry.
+if(f4Qualification!==undefined&&(!f4Fixture||!syntheticFixture||
+    ![15,35].includes(seconds)||rawBudgetBytes>f4StreamBytes||archiveBudgetBytes>f4StreamBytes))
+ throw Error('P0F4_QUALIFICATION_FIXTURE_ONLY');
+const frameBytes=f4Fixture?f4FrameBytes:18_000_000;
 // This port is a separately selected quarantine candidate, NOT the H13 default.
 if(process.env.P0E_QUARANTINE_CANDIDATE!=='1'||
    !['0','1'].includes(process.env.SOAK_TEST_FIXTURE??'')||faultAfterMessages!==0)
@@ -119,7 +127,8 @@ function terminalStorage(reason){
 function append(raw,seq,received,monotonic,state){
  const rawBytes=Buffer.from(raw),bytes=Buffer.from(JSON.stringify({connection_id:c.id,
  received_utc:received,local_monotonic_ns:monotonic,raw_text:raw,sha256:hash(rawBytes)})+'\n');
- if(rawBytes.length>9_000_000||bytes.length>18_000_000||
+ if(rawBytes.length>9_000_000||bytes.length>frameBytes||
+    (f4Fixture&&ordinal>=f4Messages)||
     acceptedRaw+rawBytes.length>rawBudgetBytes||acceptedBytes+bytes.length>archiveBudgetBytes)
   throw Error('SIZE_CAP');
  const index=ordinal;
@@ -129,7 +138,7 @@ function append(raw,seq,received,monotonic,state){
  ordinal++;acceptedRaw+=rawBytes.length;acceptedBytes+=bytes.length;
 }
 writer=new CollectorArchiveWriter({root,synthetic:syntheticFixture,quarantine:true,chunkBytes:chunkTargetBytes,
- maxFrameBytes:18_000_000,rawBudgetBytes,archiveBytes:archiveBudgetBytes,reserveBytes:diskReserveBytes,
+ maxFrameBytes:frameBytes,rawBudgetBytes,archiveBytes:archiveBudgetBytes,reserveBytes:diskReserveBytes,
  duration:seconds,sampledFromUtc},
  {onAppend:(bytes,ack)=>{
   const state=states.get(ack.sequence);
@@ -183,6 +192,7 @@ async function fail(reason,raw){
  if(c){c.integrity_fault=true;c.state='QUARANTINED';}
  const old=ws;ws=null;try{old?.close();}catch{}
  if(/SIZE_CAP|D8_|P0E_FORENSIC_/.test(String(reason)))return finish('NONRECOVERABLE_STORAGE_LIMIT');
+ if(f4Fixture)return finish('P0F4_FIRST_SOURCE_FAULT');
  if(epoch>=3)return finish('RECONNECT_BUDGET');
  rotating=true;
  try{

@@ -55,7 +55,8 @@ class Fixture {
      }]
     })));
    };
-   tick();this.timer=setInterval(tick,250);
+   // The callback can close the socket synchronously during the first tick.
+   tick();if(!this.closed)this.timer=setInterval(tick,250);
   },25);
  }
  close(){

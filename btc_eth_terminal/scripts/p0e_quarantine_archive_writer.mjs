@@ -318,7 +318,8 @@ function writer(o){
      }else{
       need(['DURATION_REACHED','SIGTERM_QUARANTINE','SIGINT_QUARANTINE',
        'NONRECOVERABLE_STORAGE_LIMIT','RECONNECT_BUDGET','STARTUP_READY_TIMEOUT_QUARANTINE',
-       'NO_WEBSOCKET','DISK_FAILURE'].includes(summary.finish_reason),'D8_FINISH_REASON');
+       'NO_WEBSOCKET','DISK_FAILURE'].includes(summary.finish_reason)||
+       (o.synthetic===true&&summary.finish_reason==='P0F4_FIRST_SOURCE_FAULT'),'D8_FINISH_REASON');
       manifest.finish_reason=summary.finish_reason;manifest.finished_at_utc=new Date().toISOString();
       manifest.total_reconnects=epoch;manifest.finished=true;
       manifest.complete_sequence_per_connection=manifest.connections.every(x=>x.integrity_fault===false);

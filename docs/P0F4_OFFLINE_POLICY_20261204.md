@@ -295,3 +295,24 @@ the fixed public source, abort and reap on first source loss or overrun,
 enforce the candidate envelope online, verify actual target-host resources
 and confirm execution scope. Revert this development commit to roll back the
 preflight without modifying any prior receipts or raw evidence.
+
+## Strict producer behavior, fixture only
+
+Preflight run 47358089990, job 145127920702, on
+`a428bfc1a3cef18c149147feadadb9d3f5cae353` passed the exact ZIP pair and
+62 network-isolated tests. The subsequent fixture-only profile exercises
+the existing P0-E receiver and writer without a new launcher. It bounds
+encoded frames to 9,000,000 B before queueing, bounds admitted records to
+200,000, refuses configured raw/encoded budgets above 500,000,000 B, and
+seals on first source failure with no second connection. The experimental
+finish reason is accepted by the writer only for synthetic evidence.
+The real P0-E 180-second duration guard and old reconnect paths remain
+unchanged. Tests keep a first-gap failure quarantined, reject a snapshot
+that cannot fit before writing it, and reject scope drift before creating
+an archive. The first synchronous mock close exposed an orphaned fixture
+interval; it now schedules ticks only if the mock socket remains open.
+
+Next verify the joint Linux run with the new mode, then add production
+clock/early EOF evidence and resolve the single-use public entry's
+scope and host admission separately. Roll back this fixture profile by
+reverting its commit, not by changing prior evidence or disabling gates.
