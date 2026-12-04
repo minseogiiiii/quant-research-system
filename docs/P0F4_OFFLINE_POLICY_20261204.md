@@ -658,3 +658,28 @@ Next attach the actual GitHub runner adapter to this scope and verify it
 in dry-run mode, then evaluate whether the user-approved one-time public
 validation can be armed on the exact candidate. Revert the development
 commit to remove this dispatch contract.
+
+## Verified dispatch contract and trusted GitHub runner transport
+
+Dispatch run 47397386995/job 145266434495 passed 120 isolated tests on
+`674e73ff25333e6bbde820006f5be2e3a2f11e62`. Exact entry dry proof
+`c66fffca668e49c5ba14da4faa4e49c7888625867b8c6e4d719a591f589c5ede`
+reported no launch. Fixture ZIP 15873297881 independently matched
+`d3cc385e49b4b2c9719eed940f6213e3c9d6d1f1a5b606cc9f38d8f508fbf428`;
+joint synthetic duration 40.024788385s, 7 slots, 21 matches per product.
+
+The GitHub runner adapter verifies event branch/repository/name,
+the actual single-parent checkout, and the only added descriptor
+read from the tracked event commit (not the working draft). It verifies
+the bounded offline dry-proof ZIP and exact run/source, and implements
+the fixed [create-reference API](https://docs.github.com/en/rest/git/refs#create-a-reference)
+request for the scope lock only. It validates the fresh commit reference
+response, never follows redirects and never retries ambiguous requests.
+Tests mock network responses only. The offline workflow now uploads the
+separate dry-proof JSON only after the test suite passes. Future dispatch
+must also validate the producing workflow, first-attempt success and
+official artifact digest before trusting that receipt. No real branch lock,
+launch descriptor, or market run was created. After CI, attach a separate
+dev-only workflow with no default arming and validate its plan before
+considering the one approved public test. Revert this commit to remove
+the adapter and its receipt step.

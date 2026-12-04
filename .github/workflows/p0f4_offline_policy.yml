@@ -51,6 +51,7 @@ jobs:
           import os
           from pathlib import Path
 
+          from p0f4_actions_adapter import PROOF_NAME, make_review_receipt
           from p0f4_30m_preflight import (
               F3_ARTIFACT, F3_COMMIT, F3_RUN, F3_ZIP, F4_ARTIFACT, F4_COMMIT,
               F4_RUN, F4_ZIP,
@@ -77,6 +78,15 @@ jobs:
                                 GATEWAY_RUN, GATEWAY_SOURCE, GATEWAY_ZIP_SHA),
               head=os.environ["GITHUB_SHA"],
           )
+          receipt = make_review_receipt(
+              head=os.environ["GITHUB_SHA"], proof=proof,
+              run_id=int(os.environ["GITHUB_RUN_ID"]),
+              run_attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
+          )
+          proof_dir = Path(os.environ["RUNNER_TEMP"]) / "p0f4-reviewed-entry"
+          proof_dir.mkdir(mode=0o700)
+          with (proof_dir / PROOF_NAME).open("x", encoding="utf-8") as out:
+              json.dump(receipt, out, sort_keys=True, separators=(",", ":"))
           print(json.dumps({
               "status": "ENTRY_DRY_RUN_ONLY", "head_sha": os.environ["GITHUB_SHA"],
               "proof_sha256": proof, "attempts_started": 0, "launch_authorized": False,
@@ -98,11 +108,17 @@ jobs:
               test_p0f4_segment_ledger test_p0f4_segments_loopback \
               test_p0f4_capacity test_v36_2_sse_backpressure \
               test_p0f4_guarded_fixture test_p0f4_fixture_schedule \
-              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver test_p0f4_supervisor test_p0f4_supervised_audit test_p0e4_quarantine_audit test_p0f4_supervised_gateway test_p0f4_supervised_entry test_p0f4_dispatch_contract
+              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver test_p0f4_supervisor test_p0f4_supervised_audit test_p0e4_quarantine_audit test_p0f4_supervised_gateway test_p0f4_supervised_entry test_p0f4_dispatch_contract test_p0f4_actions_adapter
           ' bash "$(id -un)" "$(command -v python)"
       - uses: actions/upload-artifact@v4
         with:
           name: p0f4-offline-fixture-aggregate
           path: ${{ runner.temp }}/p0f4-public/p0f4-offline-receipt.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p0f4-entry-dry-proof
+          path: ${{ runner.temp }}/p0f4-reviewed-entry/p0f4-entry-dry-proof.json
           if-no-files-found: error
           retention-days: 30
