@@ -61,7 +61,8 @@ def verify(root, pin, *, fixture):
         and m["status"] == "CAPTURE_INCOMPLETE_OR_INVALID"
         and all(m[k] is False for k in (
             "ready_for_research", "orders_enabled", "strategy_execution_enabled",
-            "executable_alpha_verified", "point_in_time_historical_availability_verified",
+            "executable_alpha_verified",
+            "point_in_time_historical_availability_verified",
         )),
         "QUARANTINE",
     )
@@ -213,7 +214,9 @@ def verify(root, pin, *, fixture):
         need(len(pinned(root / name, 9_000_000, digest)) == size, "RAW_CHANGED")
     return {
         "schema": "p0e4_quarantine_witness_v1", "manifest_sha256": pin,
-        "source_kind": "SYNTHETIC_TEST_ONLY" if fixture else "DECLARED_PUBLIC_PREFLIGHT",
+        "source_kind": (
+            "SYNTHETIC_TEST_ONLY" if fixture else "DECLARED_PUBLIC_PREFLIGHT"
+        ),
         "messages": m["messages"], "epochs": len(connections), "chunks": len(chunks),
         "rejected_raw_receipts": rejected, "book_sha256": final,
         "three_replay_parity": True, "permanent_ingress_denial": True,
