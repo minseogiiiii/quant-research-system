@@ -472,3 +472,26 @@ permissive/symlinked ledger. Reverting this code does not erase a marker.
 A local marker is not authorization and this commit adds no external approval
 source, launcher, or public trigger. Next integrate the production-only
 receiver contract and pin all runtime code at the verified entry commit.
+
+## Verified reservation and fixed parent-to-receiver handoff
+
+Reservation run 47380650104/job 145207523539 passed 85 network-isolated
+tests on `94a037eac12cce681f40f79b75a2190155bafca9`. The independently
+downloaded ZIP 15864190823 matched SHA-256
+`5216af71954bbf94eb956dddc1333a7678d1479695a82366750510be6a8903c7`.
+The joint synthetic path had seven windows, 20 exact states per product
+and 40.030110577s ready; no public capture ran.
+
+The Python supervisor adapter encodes a canonical, bounded frame only
+after burning the one-shot reservation. A separate Node parser validates
+the actual parent PID, a brief expiry, evidence/run/source fields,
+fixed 1800s limits, no reconnects, no orders, and exactly one canonical
+frame through an inherited FIFO. It rejects a regular file, a writer
+that stays open, extra or malformed frames, widened limits, and a wrong
+parent. It does not execute any command or connect to a venue. The
+private pipe is a local handoff, not an authorization source; the eventual
+entry must still obtain and verify independent authorization before
+creating it. No existing public or fixture collector entry changed.
+Next wire this helper into the existing bounded producer and supervised
+shutdown path, first under isolated validation. Revert this commit to
+remove the handoff helpers, not to reset an already consumed reservation.
