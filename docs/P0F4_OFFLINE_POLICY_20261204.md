@@ -425,3 +425,25 @@ test, in addition to the exact evidence checks. Revert the development
 commit to roll back the optional binding. Next implement the exact-source
 one-shot launch dry-run and host admission contract before wiring any
 market-run implementation. No actual market collection was started.
+
+## Verified TCP binding and non-arming host dry-run
+
+TCP lease binding run 47376226471/job 145191921559 passed 75
+network-isolated tests on `a3fc0dd4cf99014f8b08f60523929516fe355ea4`.
+Artifact 15861702067 matched the official SHA-256
+`6902376408fe00c3853d0f741942c1da071b39a15d8001acb4680e74088fd950`.
+It recorded 40.033870920s of synthetic ready time, 324 messages,
+157,697 encoded bytes, seven windows and 21 exact states per product.
+
+The separate launch dry-run requires that exact aggregate and the F3
+receipt, plus SHA-256 pins for 11 critical runtime files witnessed on the
+binding commit. It checks a fresh absolute scratch target, Linux, disk
+admission, and an actual local AF_UNIX PID/UID handshake. Its tiny probe
+uses a private temporary directory and removes it; the intended capture
+target is never created. This is not full checkout or host attestation.
+It reports zero attempts and cannot authorize a capture, launch a
+collector, or place an order. The Dot shell denied AF_UNIX as expected;
+Linux CI is the positive host witness. Roll back by reverting the
+dry-run commit. Next verify end-to-end CI and wire the explicitly gated
+one-shot launcher, keeping zero reconnects, both socket deadlines and
+original evidence. Do not arm the collector before that path is verified.
