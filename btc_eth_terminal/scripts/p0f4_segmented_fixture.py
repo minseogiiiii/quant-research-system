@@ -21,10 +21,9 @@ from p0f4_fixture_schedule import OFFSETS, OPEN_SLOP_NS, WINDOW_SECONDS, Fixture
 from p0f4_guarded_fixture import GuardedTap
 from p0f4_offline_policy import NS, PRODUCTS, PolicyRejected, need
 from p0f4_segment_ledger import verify_segments
+from p0f4_window_lease import LeaseLedger
 from p0f_public_180s import F4_SEGMENTED_FIXTURE_DURATION, assess, capture
 from v36_live_gateway import server_for_live
-
-FIXTURE_STREAM_SECONDS = 3
 
 
 class SegmentedGateway(GatewayWitness):
@@ -32,28 +31,18 @@ class SegmentedGateway(GatewayWitness):
         super().__init__(fixture=True)
         self.ready = threading.Event()
         self.complete = threading.Event()
-        self.schedule = None
+        self.schedule = self.lease_ledger = None
         self.windows = []
         self.anchor = {}
 
     def start(self, engine):
         need(engine.mode == self.mode, "SEGMENT_FIXTURE_MODE")
         self.engine = engine
-        initial = engine.stream_initial
-
-        def witness_initial(product):
-            with engine._cv:
-                result = initial(product)
-                need(product not in self.anchor, "SEGMENT_SECOND_HANDSHAKE")
-                self.anchor[product] = result["state"]["state_version"]
-                return result
-
-        engine.stream_initial = witness_initial
         self.server = server_for_live(
             engine,
             host="127.0.0.1",
             port=0,
-            fixture_stream_seconds=FIXTURE_STREAM_SECONDS,
+            fixture_lease_claim=self.claim_lease,
         )
         self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
         self.runner = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -72,7 +61,20 @@ class SegmentedGateway(GatewayWitness):
                     engine.health(),
                     time.monotonic_ns(),
                 )
+                self.lease_ledger = LeaseLedger.for_fixture(self.schedule)
                 self.ready.set()
+
+    def claim_lease(self, product, session, now_ns, open_version):
+        need(self.lease_ledger is not None, "SEGMENT_LEASE_NOT_READY")
+        expiry = self.lease_ledger.claim_current(
+            product=product,
+            session=session,
+            now_ns=now_ns,
+        )
+        with self.engine._cv:
+            need(product not in self.anchor, "SEGMENT_SECOND_HANDSHAKE")
+            self.anchor[product] = open_version
+        return expiry
 
     def checkpoint(self):
         failure = self.failure.get("segments")
@@ -88,7 +90,6 @@ class SegmentedGateway(GatewayWitness):
         opener = build_opener(ProxyHandler({}))
         query = urlencode({"product": product})
         sse, http = [], []
-        requested = time.monotonic_ns()
         with opener.open(self.base + "/api/v36/stream?" + query, timeout=4) as resp:
             need(
                 resp.status == 200
@@ -120,7 +121,6 @@ class SegmentedGateway(GatewayWitness):
                         and sse
                         and row["after"] == sse[-1][0]
                         and row["reason"] == "BOUNDED_CONNECTION_LIFETIME"
-                        and rotated >= requested + FIXTURE_STREAM_SECONDS * NS
                         and resp.read(1) == b"",
                         "SEGMENT_ROTATION",
                     )
@@ -209,6 +209,15 @@ class SegmentedGateway(GatewayWitness):
             time.sleep(0.005)
         drained = time.monotonic_ns()
         schedule.check_health(self.engine.health())
+        self.lease_ledger.finish_slot(
+            index=index,
+            session=schedule.session,
+            opened_ns=start,
+            closed_ns=closed,
+            rotated_by_product={p: row["rotated_ns"] for p, row in results.items()},
+            drained_ns=drained,
+            active_streams=self.server.metrics()["active_sse_connections"],
+        )
         for p, result in results.items():
             need(
                 closed < result["rotated_ns"] <= drained <= limit,
@@ -294,6 +303,7 @@ class SegmentedGateway(GatewayWitness):
             **verify_segments(self.windows, fixture_schedule=self.schedule),
             "eof_revocation_verified": True,
             "fixture_native_rotation_verified": True,
+            "fixture_lease_gate": self.lease_ledger.seal(),
         }
 
 

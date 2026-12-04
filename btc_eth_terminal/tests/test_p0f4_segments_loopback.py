@@ -229,9 +229,46 @@ class SegmentsLoopbackTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(StateRejected, "FIXTURE_STREAM_LIMIT_ONLY"):
             server_for_live(live, fixture_stream_seconds=3)
+        with self.assertRaisesRegex(StateRejected, "FIXTURE_LEASE_CALLBACK_ONLY"):
+            server_for_live(live, fixture_lease_claim=lambda *_: 1)
+        with self.assertRaisesRegex(StateRejected, "FIXTURE_LEASE_CALLBACK_ONLY"):
+            server_for_live(
+                fixture, fixture_stream_seconds=1, fixture_lease_claim=lambda *_: 1
+            )
         for engine in (fixture, live):
             with server_for_live(engine) as server:
                 self.assertEqual(server.stream_seconds, MAX_STREAM_SECONDS)
+
+    def test_on_wire_fixture_lease_rejection_precedes_http_200(self):
+        fixture = ReplayFixture()
+        fixture.publish()
+        checked = []
+
+        def refuse(product, session, now_ns, version):
+            checked.append((product, session, now_ns, version))
+            raise StateRejected("FIXTURE_LEASE_REFUSED")
+
+        server = server_for_live(fixture.engine, fixture_lease_claim=refuse)
+        runner = threading.Thread(target=server.serve_forever, daemon=True)
+        runner.start()
+        fixture.witness.base = f"http://127.0.0.1:{server.server_address[1]}"
+        opener = build_opener(ProxyHandler({}))
+        try:
+            status, body = fixture.witness.get(
+                opener, "/api/v36/stream?product=BTC-USD"
+            )
+            self.assertEqual((status, body["error"]), (400, "FIXTURE_LEASE_REFUSED"))
+            ((product, session, now_ns, version),) = checked
+            self.assertEqual(product, "BTC-USD")
+            self.assertEqual(session, fixture.engine.session_id)
+            self.assertGreater(now_ns, 0)
+            self.assertEqual(version, fixture.endpoints()["BTC-USD"])
+            self.assertEqual(self.drain(server), 0)
+            self.assertEqual(server.metrics()["sse_started"], 0)
+        finally:
+            server.shutdown()
+            server.server_close()
+            runner.join(timeout=3)
 
     def test_seven_dual_product_socket_windows_and_post_source_revocation(self):
         fixture = ReplayFixture()

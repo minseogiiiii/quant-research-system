@@ -263,6 +263,20 @@ class LiveHandler(UnifiedHandler):
             source.poll(product, session, after, timeout=0.001)
         else:
             after = snap["state"]["state_version"]
+        lease_ns = None
+        lease_claim = self.server.fixture_lease_claim
+        if lease_claim is not None:
+            admitted_ns = time.monotonic_ns()
+            lease_ns = lease_claim(
+                product,
+                session,
+                admitted_ns,
+                snap["state"]["state_version"],
+            )
+            if type(lease_ns) is not int or not (
+                admitted_ns < lease_ns <= admitted_ns + 5_000_000_000
+            ):
+                raise StateRejected("FIXTURE_LEASE_BOUND")
         self.send_response(200)
         for k, v in [
             ("Content-Type", "text/event-stream; charset=utf-8"),
@@ -312,7 +326,13 @@ class LiveHandler(UnifiedHandler):
             started = time.monotonic()
             last_output = started
             deadline = started + self.server.stream_seconds
-            while (remaining := deadline - time.monotonic()) > 0:
+
+            def remaining_seconds():
+                if lease_ns is None:
+                    return deadline - time.monotonic()
+                return (lease_ns - time.monotonic_ns()) / 1_000_000_000
+
+            while (remaining := remaining_seconds()) > 0:
                 updates = source.poll(
                     product, session, after, timeout=min(1.0, remaining)
                 )
@@ -366,6 +386,7 @@ class LiveBoundedServer(BoundedServer):
 
     def __init__(self, *args, **kwargs):
         self.stream_seconds = MAX_STREAM_SECONDS
+        self.fixture_lease_claim = None
         super().__init__(*args, **kwargs)
         self.sse_slots = BoundedSemaphore(self.max_sse_clients)
         self._stats.update({"active_sse_connections": 0, "sse_rejected_slots": 0})
@@ -383,6 +404,7 @@ def server_for_live(
     historical_dataset: ReplayDataset | None = None,
     *,
     fixture_stream_seconds: int | None = None,
+    fixture_lease_claim=None,
 ) -> BoundedServer:
     if host not in ("127.0.0.1", "::1"):
         raise StateRejected("LOOPBACK_ONLY")
@@ -394,6 +416,13 @@ def server_for_live(
     ):
         raise StateRejected("FIXTURE_STREAM_LIMIT_ONLY")
 
+    if fixture_lease_claim is not None and (
+        engine.mode != "ARCHIVE_SIMULATION"
+        or not callable(fixture_lease_claim)
+        or fixture_stream_seconds is not None
+    ):
+        raise StateRejected("FIXTURE_LEASE_CALLBACK_ONLY")
+
     class BoundHandler(LiveHandler):
         pass
 
@@ -402,4 +431,5 @@ def server_for_live(
     server = LiveBoundedServer((host, port), BoundHandler)
     if fixture_stream_seconds is not None:
         server.stream_seconds = fixture_stream_seconds
+    server.fixture_lease_claim = fixture_lease_claim
     return server

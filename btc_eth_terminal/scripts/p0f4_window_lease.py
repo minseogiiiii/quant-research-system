@@ -59,15 +59,50 @@ class LeaseLedger:
     """One-use peer reservations and monotonic closing proof for a single session."""
 
     def __init__(self, ready_ns, session):
+        self._setup(leases(ready_ns), session, EDGE_SLOP_NS)
+
+    @classmethod
+    def for_fixture(cls, schedule):
+        """The same reservation and drain gates with short offsets offline."""
+        obj = cls.__new__(cls)
+        fixture = []
+        for i in range(len(WINDOW_SLOTS)):
+            opens, nominal_close, next_open = schedule.slot(i)
+            slot = Lease(
+                i,
+                opens,
+                opens + NS // 2,
+                nominal_close - opens,
+                opens + 3 * NS,
+                next_open - NS // 4,
+            )
+            need(
+                slot.opens_until_ns + slot.duration_ns + NS // 4
+                < slot.expiry_ns
+                < slot.drain_until_ns
+                < next_open,
+                "LEASE_FIXTURE_COOLDOWN",
+            )
+            fixture.append(slot)
+        obj._setup(tuple(fixture), schedule.session, NS // 4)
+        return obj
+
+    def _setup(self, plan, session, close_slop_ns):
         need(isinstance(session, str) and SESSION.fullmatch(session), "LEASE_SESSION")
         self._session = session
-        self._leases = leases(ready_ns)
+        self._leases = plan
+        self._close_slop_ns = close_slop_ns
         self._index = 0
         self._peers = {}
         self._lock = Lock()
 
+    def claim_current(self, *, product, session, now_ns):
+        return self.claim(index=None, product=product, session=session, now_ns=now_ns)
+
     def claim(self, *, index, product, session, now_ns):
         with self._lock:
+            if index is None:
+                index = self._index
             need(session == self._session, "LEASE_SESSION")
             need(
                 self._index < len(self._leases)
@@ -112,7 +147,7 @@ class LeaseLedger:
             exact_int(
                 closed_ns,
                 opened_ns + lease.duration_ns,
-                opened_ns + lease.duration_ns + EDGE_SLOP_NS,
+                opened_ns + lease.duration_ns + self._close_slop_ns,
                 "LEASE_CLOSE",
             )
             for now_ns in rotated_by_product.values():

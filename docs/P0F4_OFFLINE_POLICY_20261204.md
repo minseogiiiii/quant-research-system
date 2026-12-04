@@ -398,3 +398,30 @@ No gateway hook for live leases or public launcher is enabled by this
 change. Next wire the lease contract to the actual gateway and source
 session in an isolated dry-run before arming any entry. Revert this
 development commit to roll back its lease plan and evidence pin.
+
+## Verified fixed-lease dry-run and real TCP reservation wiring
+
+Run 47374604832, job 145186262354, on
+`7786d7c92ba44b52571a711049220e0734d8bbd1` passed 74 network-isolated
+tests. Artifact 15861687561 matches SHA-256
+`cab82aff7bc472eb44e2bd07b912516f7d74ef2beb9dd3d3853fad2f0f8c2128`.
+Its joint synthetic witness showed 7 windows, 20 exact states/product and
+40.034330834s ready. It did not exercise production duration.
+
+The loopback-only archive fixture now requires the lease ledger to claim
+the atomic snapshot session, product and opening version **before HTTP
+200**. A rejected lease releases the socket slot and starts no SSE
+stream. An accepted lease sets the gateway's absolute monotonic rotation
+deadline while retaining the default live route's existing 300s cap. Both
+normal rotations, the independent closing versions and zero active
+streams must be certified before advancing the next slot. Client input
+cannot select a lease or enable the callback. A callback cannot be
+installed on LIVE_SOURCE or combined with the independent fixture timeout.
+
+Local in-memory loopback completed all 14 lease claims and rotations,
+with 26 exact matches per product and EOF revocation. It is not Node/TAP
+validation. Linux CI runs the joined Node/TAP proof and the rejection
+test, in addition to the exact evidence checks. Revert the development
+commit to roll back the optional binding. Next implement the exact-source
+one-shot launch dry-run and host admission contract before wiring any
+market-run implementation. No actual market collection was started.
