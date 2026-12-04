@@ -25,7 +25,7 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def run(archive, output):
+def run(archive, output, *, terminal_mark=False):
     with tempfile.TemporaryDirectory(prefix="f7-real-") as d:
         root = Path(d) / "raw"
         root.mkdir()
@@ -61,8 +61,10 @@ def run(archive, output):
                 "independent_input_parser_parity",
             ):
                 expected.pop(k)
-            a, report = summarize(read_packets(root, m), p)
-            b, independent = summarize(read_independent(root, m), p)
+            a, report = summarize(read_packets(root, m), p, terminal_mark=terminal_mark)
+            b, independent = summarize(
+                read_independent(root, m), p, terminal_mark=terminal_mark
+            )
             require(
                 a == b == expected and report == independent, "F7_NATIVE_TRACE_PARITY"
             )
@@ -107,5 +109,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--release-zip", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--terminal-mark", action="store_true")
     a = p.parse_args()
-    run(a.release_zip, a.output)
+    run(a.release_zip, a.output, terminal_mark=a.terminal_mark)

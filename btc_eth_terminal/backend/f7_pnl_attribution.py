@@ -83,7 +83,58 @@ def decompose(buy, sell, signal_mid, exit_mid=None):
         return {k: None if v is None else fmt(v) for k, v in out.items()}
 
 
-def summarize(packets, product, policy=None):
+def _terminal_evidence(initial, cash, base, buy, last_grid, last_fill, realized):
+    """Mark only at the final observed grid; never turn a midpoint into proceeds."""
+    grid_ms, mid = last_grid if last_grid is not None else (None, None)
+    result = {
+        "schema": "f7_terminal_inventory_mark_v1",
+        "basis": "FINAL_PRE_PACKET_GRID_MIDPOINT_NOT_LIQUIDATION",
+        "grid_ms": grid_ms,
+        "open_base": fmt(base),
+        "model_cash_quote": fmt(cash),
+        "modeled_closed_roundtrip_pnl_quote": fmt(realized),
+        "mid_quote_per_base": None,
+        "open_entry_cost_quote": None,
+        "open_inventory_mark_quote": None,
+        "unrealized_pnl_quote": None,
+        "marked_equity_quote": None,
+        "liquidation_proceeds_quote": None,
+        "actual_fills_verified": False,
+        "research_admitted": False,
+        "execution_authorized": False,
+    }
+    if buy is not None:
+        basis = d(buy["quote"]["all_in_quote"])
+        result["open_entry_cost_quote"] = fmt(basis)
+    else:
+        basis = Decimal(0)
+    need(close(cash, initial + realized - basis), "TERMINAL_CASH_IDENTITY")
+    if grid_ms is None or (last_fill is not None and last_fill >= grid_ms):
+        return dict(result, status="UNAVAILABLE_NO_GRID_AFTER_FINAL_FILL")
+    if not base:
+        return dict(result, status="FLAT_AT_FINAL_GRID", marked_equity_quote=fmt(cash))
+    if mid is None:
+        return dict(result, status="UNAVAILABLE_NO_FRESH_FINAL_MID")
+    price = d(mid)
+    need(price > 0, "TERMINAL_MARK_PRICE")
+    marked = base * price
+    unrealized = marked - basis
+    equity = cash + marked
+    need(
+        close(equity - initial, realized + unrealized),
+        "TERMINAL_EQUITY_IDENTITY",
+    )
+    return dict(
+        result,
+        status="OPEN_MARKED_NOT_LIQUIDATED",
+        mid_quote_per_base=fmt(price),
+        open_inventory_mark_quote=fmt(marked),
+        unrealized_pnl_quote=fmt(unrealized),
+        marked_equity_quote=fmt(equity),
+    )
+
+
+def summarize(packets, product, policy=None, *, terminal_mark=False):
     trace = []
     report = project(packets, product, policy, trace=trace)
     with localcontext() as ctx:
@@ -93,6 +144,7 @@ def summarize(packets, product, policy=None):
         grid = []
         cash = d(report["baseline_cash"])
         base = Decimal(0)
+        last_grid = last_fill = None
         for row in trace:
             k = row["kind"]
             if k == "SIGNAL":
@@ -106,6 +158,7 @@ def summarize(packets, product, policy=None):
                     "BUY_TIME",
                 )
                 buy = row
+                last_fill = row["time"]
                 cash -= d(row["quote"]["all_in_quote"])
                 base = d(row["quote"]["requested_base"])
                 exit_mid = None
@@ -114,6 +167,7 @@ def summarize(packets, product, policy=None):
                 exit_mid = row["mid"]
             elif k == "SELL":
                 need(buy is not None and row["time"] > buy["time"], "SELL_TIME")
+                last_fill = row["time"]
                 completed.append(decompose(buy, row, signal["mid"], exit_mid))
                 cash += d(row["quote"]["all_in_quote"])
                 base = Decimal(0)
@@ -122,6 +176,7 @@ def summarize(packets, product, policy=None):
                 if row["side"] == "BUY":
                     signal = None
             elif k == "GRID":
+                last_grid = (row["time"], row["mid"])
                 need(
                     close(cash, d(row["cash"])) and close(base, d(row["base"])),
                     "LEDGER_CASH_BASE",
@@ -191,7 +246,7 @@ def summarize(packets, product, policy=None):
             for a, b in zip(grid[:-1], grid[1:], strict=True):
                 returns.append(float(d(b["equity"]) / d(a["equity"]) - 1))
                 times.append(b["time"])
-        return report, {
+        result = {
             "schema": "f7_attribution_v1",
             "strategy_report_sha256": digest(report),
             "product": product,
@@ -214,3 +269,9 @@ def summarize(packets, product, policy=None):
             "alpha_confirmed": False,
             "execution_authorized": False,
         }
+        if terminal_mark:
+            result["terminal_inventory_mark"] = _terminal_evidence(
+                d(report["baseline_cash"]), cash, base, buy, last_grid,
+                last_fill, d(report["realized_net_quote"]),
+            )
+        return report, result

@@ -4,7 +4,7 @@ from decimal import Decimal
 
 from f5_execution_depth import SCALE, walk
 from f6_liquidity_recovery import POLICY, project
-from f7_pnl_attribution import decompose, summarize
+from f7_pnl_attribution import _terminal_evidence, decompose, summarize
 from test_f4_ofi_markout import packet
 
 
@@ -74,3 +74,62 @@ class Attribution(unittest.TestCase):
         z = decompose({"quote": x}, {"quote": y}, "100")
         self.assertIsNone(z["exit_latency_pnl"])
         self.assertIsNone(z["decision_mid_gross_quote"])
+
+    def test_terminal_mark_uses_only_post_fill_grid_and_keeps_legacy_gate(self):
+        p = copy.deepcopy(POLICY)
+        p.update(
+            warmup_samples=2,
+            step_ms=100,
+            hold_ms=1000,
+            latency_ms=10,
+            tolerance_ms=100,
+            max_age_ms=100,
+            fee_bps="0",
+            extra_slippage_bps="0",
+            capacity_fraction="1",
+        )
+        rows = [
+            packet(0, 1000, "snapshot", [("bid", "99", "10"), ("offer", "101", "1")])
+        ]
+        for t, q in [
+            (1050, "10"), (1150, "10"), (1250, "4"),
+            (1350, "8"), (1450, "8"), (1550, "8"),
+        ]:
+            rows.append(packet(len(rows), t, "update", [("bid", "99", q)]))
+
+        r, legacy = summarize(rows, "BTC-USD", p)
+        report, extended = summarize(rows, "BTC-USD", p, terminal_mark=True)
+        mark = extended.pop("terminal_inventory_mark")
+        self.assertEqual((report, extended), (r, legacy))
+        self.assertTrue(r["unresolved_position"])
+        self.assertFalse(legacy["final_flat_cash_reconciled"])
+        self.assertEqual(mark["status"], "OPEN_MARKED_NOT_LIQUIDATED")
+        self.assertEqual(mark["grid_ms"], 1500)
+        self.assertEqual(Decimal(mark["unrealized_pnl_quote"]), Decimal("-0.01"))
+        self.assertEqual(Decimal(mark["modeled_closed_roundtrip_pnl_quote"]), 0)
+        self.assertIsNone(mark["liquidation_proceeds_quote"])
+
+        _, capped = summarize(rows[:-1], "BTC-USD", p, terminal_mark=True)
+        mark = capped["terminal_inventory_mark"]
+        self.assertEqual(mark["status"], "UNAVAILABLE_NO_GRID_AFTER_FINAL_FILL")
+        self.assertIsNone(mark["marked_equity_quote"])
+
+        rows.append(packet(len(rows), 1750, "update", [("bid", "99", "8")]))
+        _, stale = summarize(rows, "BTC-USD", p, terminal_mark=True)
+        mark = stale["terminal_inventory_mark"]
+        self.assertEqual(mark["status"], "UNAVAILABLE_NO_FRESH_FINAL_MID")
+        self.assertIsNone(mark["marked_equity_quote"])
+
+    def test_terminal_mark_does_not_value_fill_at_same_grid_timestamp(self):
+        result = _terminal_evidence(
+            Decimal("100"),
+            Decimal("89.90"),
+            Decimal("0.1"),
+            {"quote": {"all_in_quote": "10.10"}},
+            (1000, "100"),
+            1000,
+            Decimal(0),
+        )
+        self.assertEqual(result["status"], "UNAVAILABLE_NO_GRID_AFTER_FINAL_FILL")
+        self.assertIsNone(result["unrealized_pnl_quote"])
+        self.assertIsNone(result["liquidation_proceeds_quote"])
