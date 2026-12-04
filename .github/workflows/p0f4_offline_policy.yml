@@ -1,0 +1,51 @@
+name: P0-F4 offline process guard
+on:
+  push:
+    branches: ['development/p0f4-offline-policy-20261204']
+    paths:
+      - '.github/workflows/p0f4_offline_policy.yml'
+      - 'btc_eth_terminal/scripts/p0f4_*.py'
+      - 'btc_eth_terminal/tests/test_p0f4_*.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  linux-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: btc_eth_terminal/backend:btc_eth_terminal/scripts:btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.15.22
+      - run: ruff check .
+      - name: Verify exact F3 artifact and host disk admission
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os
+          import shutil
+
+          from p0f4_offline_policy import F3_COMMIT, F3_RUN, F3_ZIP, f3_archive, make_plan
+          from q29_artifact_transport import fetch_bytes
+
+          f3_archive(fetch_bytes(
+              os.environ["GITHUB_REPOSITORY"], os.environ["GH_TOKEN"],
+              artifact_id=15822375061, name="p0f3-public-http-sse-aggregate",
+              run_id=F3_RUN, sha=F3_COMMIT, zip_sha=F3_ZIP,
+          ))
+          print(make_plan(shutil.disk_usage(os.environ["RUNNER_TEMP"]).free))
+          PY
+      - name: Run process and policy tests with no network
+        run: |
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
+              test_p0f4_process_guard test_p0f4_offline_policy test_q296_c2_policy
+          ' bash "$(id -un)" "$(command -v python)"
