@@ -14,6 +14,7 @@ class JointFixtureTests(unittest.TestCase):
             r = run_segmented_fixture(Path(tmp).resolve() / "work")
         self.assertEqual(r["segments"]["windows"], 7)
         self.assertTrue(r["segments"]["fixture_wall_clock_verified"])
+        self.assertTrue(r["segments"]["fixture_native_rotation_verified"])
         self.assertGreaterEqual(r["segments"]["matched_receipts"]["BTC-USD"], 14)
         self.assertGreaterEqual(r["segments"]["matched_receipts"]["ETH-USD"], 14)
         self.assertTrue(r["archive"]["tap_archive_byte_parity"])

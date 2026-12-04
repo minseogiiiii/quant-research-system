@@ -5,8 +5,6 @@ from __future__ import annotations
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from types import SimpleNamespace
-from unittest.mock import patch
 from urllib.parse import urlencode
 from urllib.request import ProxyHandler, build_opener
 
@@ -24,7 +22,9 @@ from p0f4_guarded_fixture import GuardedTap
 from p0f4_offline_policy import NS, PRODUCTS, PolicyRejected, need
 from p0f4_segment_ledger import verify_segments
 from p0f_public_180s import F4_SEGMENTED_FIXTURE_DURATION, assess, capture
-from v36_live_gateway import MAX_STREAM_SECONDS, server_for_live
+from v36_live_gateway import server_for_live
+
+FIXTURE_STREAM_SECONDS = 3
 
 
 class SegmentedGateway(GatewayWitness):
@@ -35,7 +35,6 @@ class SegmentedGateway(GatewayWitness):
         self.schedule = None
         self.windows = []
         self.anchor = {}
-        self.clock = SimpleNamespace(tick=0, monotonic=lambda: self.clock.tick)
 
     def start(self, engine):
         need(engine.mode == self.mode, "SEGMENT_FIXTURE_MODE")
@@ -50,7 +49,12 @@ class SegmentedGateway(GatewayWitness):
                 return result
 
         engine.stream_initial = witness_initial
-        self.server = server_for_live(engine, host="127.0.0.1", port=0)
+        self.server = server_for_live(
+            engine,
+            host="127.0.0.1",
+            port=0,
+            fixture_stream_seconds=FIXTURE_STREAM_SECONDS,
+        )
         self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
         self.runner = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.runner.start()
@@ -84,7 +88,8 @@ class SegmentedGateway(GatewayWitness):
         opener = build_opener(ProxyHandler({}))
         query = urlencode({"product": product})
         sse, http = [], []
-        with opener.open(self.base + "/api/v36/stream?" + query, timeout=3) as resp:
+        requested = time.monotonic_ns()
+        with opener.open(self.base + "/api/v36/stream?" + query, timeout=4) as resp:
             need(
                 resp.status == 200
                 and resp.headers.get_content_type() == "text/event-stream",
@@ -108,16 +113,23 @@ class SegmentedGateway(GatewayWitness):
                 total += size
                 need(total <= MAX_STREAM_BYTES, "SEGMENT_WIRE_BYTES")
                 if kind == "stream_rotation":
+                    rotated = time.monotonic_ns()
                     need(
                         cursor is None
                         and row["session_id"] == session
                         and sse
                         and row["after"] == sse[-1][0]
                         and row["reason"] == "BOUNDED_CONNECTION_LIFETIME"
+                        and rotated >= requested + FIXTURE_STREAM_SECONDS * NS
                         and resp.read(1) == b"",
                         "SEGMENT_ROTATION",
                     )
-                    return {"sse": sse, "http": http, "sse_bytes": total}
+                    return {
+                        "sse": sse,
+                        "http": http,
+                        "sse_bytes": total,
+                        "rotated_ns": rotated,
+                    }
                 if kind == "heartbeat":
                     need(
                         cursor is None
@@ -157,45 +169,37 @@ class SegmentedGateway(GatewayWitness):
         schedule.check_health(self.engine.health())
         with self.engine._cv:
             self.anchor.clear()
-        self.clock.tick += 1
         opened, seen = {}, {}
         peers = {
             p: pool.submit(self.peer, p, schedule.session, opened, seen)
             for p in PRODUCTS
         }
-        try:
-            while True:
-                with self.lock:
-                    if len(opened) == len(PRODUCTS):
-                        start = max(opened.values())
-                        break
-                for item in peers.values():
-                    if item.done():
-                        item.result()
-                        need(False, "SEGMENT_PREMATURE_EOF")
-                need(time.monotonic_ns() <= nominal + OPEN_SLOP_NS, "SEGMENT_OPEN_LATE")
-                time.sleep(0.005)
-            self.wait_until(start + WINDOW_SECONDS * NS)
-            with self.engine._cv:
-                closed = time.monotonic_ns()
-                first = dict(self.anchor)
-                last = {p: self.engine.rows[p][-1]["state_version"] for p in PRODUCTS}
-            while True:
-                with self.lock:
-                    if all(seen.get(p, -1) >= last[p] for p in PRODUCTS):
-                        break
-                for task in peers.values():
-                    if task.done():
-                        task.result()
-                        need(False, "SEGMENT_EOF_BEFORE_CLOSE_ANCHOR")
-                need(
-                    time.monotonic_ns() <= limit - NS // 4, "SEGMENT_CLOSE_ANCHOR_LATE"
-                )
-                time.sleep(0.005)
-        finally:
-            # Fixture-only clock rotates the sockets. The observation timestamps
-            # and collector's monotonic clock are not mocked.
-            self.clock.tick += MAX_STREAM_SECONDS + 1
+        while True:
+            with self.lock:
+                if len(opened) == len(PRODUCTS):
+                    start = max(opened.values())
+                    break
+            for item in peers.values():
+                if item.done():
+                    item.result()
+                    need(False, "SEGMENT_PREMATURE_EOF")
+            need(time.monotonic_ns() <= nominal + OPEN_SLOP_NS, "SEGMENT_OPEN_LATE")
+            time.sleep(0.005)
+        self.wait_until(start + WINDOW_SECONDS * NS)
+        with self.engine._cv:
+            closed = time.monotonic_ns()
+            first = dict(self.anchor)
+            last = {p: self.engine.rows[p][-1]["state_version"] for p in PRODUCTS}
+        while True:
+            with self.lock:
+                if all(seen.get(p, -1) >= last[p] for p in PRODUCTS):
+                    break
+            for task in peers.values():
+                if task.done():
+                    task.result()
+                    need(False, "SEGMENT_EOF_BEFORE_CLOSE_ANCHOR")
+            need(time.monotonic_ns() <= limit - NS // 4, "SEGMENT_CLOSE_ANCHOR_LATE")
+            time.sleep(0.005)
         results = {
             p: f.result(timeout=max(0.001, (limit - time.monotonic_ns()) / NS))
             for p, f in peers.items()
@@ -206,6 +210,10 @@ class SegmentedGateway(GatewayWitness):
         drained = time.monotonic_ns()
         schedule.check_health(self.engine.health())
         for p, result in results.items():
+            need(
+                closed < result["rotated_ns"] <= drained <= limit,
+                "SEGMENT_NATIVE_ROTATION",
+            )
             a, b = first[p], last[p]
             with self.engine._cv:
                 published = [(v, h) for v, h in self.published[p] if a <= v <= b]
@@ -259,6 +267,13 @@ class SegmentedGateway(GatewayWitness):
     def finish(self):
         self.checkpoint()
         need(self.complete.is_set(), "SEGMENT_RUN_INCOMPLETE")
+        metrics = self.server.metrics()
+        need(
+            metrics["sse_completed"] == len(OFFSETS) * len(PRODUCTS)
+            and metrics["sse_aborted"] == 0
+            and metrics["active_sse_connections"] == 0,
+            "SEGMENT_NATIVE_DRAIN",
+        )
         opener = build_opener(ProxyHandler({}))
         session = self.schedule.session
         for product in PRODUCTS:
@@ -278,6 +293,7 @@ class SegmentedGateway(GatewayWitness):
         return {
             **verify_segments(self.windows, fixture_schedule=self.schedule),
             "eof_revocation_verified": True,
+            "fixture_native_rotation_verified": True,
         }
 
 
@@ -288,11 +304,7 @@ class SegmentedTap(GuardedTap):
 
 
 def run_segmented_fixture(work):
-    with (
-        SegmentedGateway() as gateway,
-        SegmentedTap(transport=gateway) as tap,
-        patch("v36_live_gateway.time", gateway.clock),
-    ):
+    with SegmentedGateway() as gateway, SegmentedTap(transport=gateway) as tap:
         root, pin, process = capture(
             work,
             fixture=True,

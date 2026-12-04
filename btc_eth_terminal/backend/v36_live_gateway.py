@@ -174,7 +174,7 @@ class LiveHandler(UnifiedHandler):
                         "active_sse_connections": counters["active_sse_connections"],
                         "sse_rejected_slots": counters["sse_rejected_slots"],
                         "max_events_per_burst": MAX_EVENTS_PER_BURST,
-                        "max_stream_seconds": MAX_STREAM_SECONDS,
+                        "max_stream_seconds": self.server.stream_seconds,
                         "state_retention_per_product": MAX_RETAINED,
                         **{
                             k: counters[k]
@@ -311,8 +311,11 @@ class LiveHandler(UnifiedHandler):
                 emit("snapshot", snap["state"], f"v36:{session}:{product}:{after}")
             started = time.monotonic()
             last_output = started
-            while time.monotonic() - started < MAX_STREAM_SECONDS:
-                updates = source.poll(product, session, after, timeout=1.0)
+            deadline = started + self.server.stream_seconds
+            while (remaining := deadline - time.monotonic()) > 0:
+                updates = source.poll(
+                    product, session, after, timeout=min(1.0, remaining)
+                )
                 if len(updates) > MAX_EVENTS_PER_BURST:
                     raise StateRejected("RESYNC_REQUIRED")
                 if not updates:
@@ -362,6 +365,7 @@ class LiveBoundedServer(BoundedServer):
     max_sse_clients = 8
 
     def __init__(self, *args, **kwargs):
+        self.stream_seconds = MAX_STREAM_SECONDS
         super().__init__(*args, **kwargs)
         self.sse_slots = BoundedSemaphore(self.max_sse_clients)
         self._stats.update({"active_sse_connections": 0, "sse_rejected_slots": 0})
@@ -377,13 +381,25 @@ def server_for_live(
     host="127.0.0.1",
     port=0,
     historical_dataset: ReplayDataset | None = None,
+    *,
+    fixture_stream_seconds: int | None = None,
 ) -> BoundedServer:
     if host not in ("127.0.0.1", "::1"):
         raise StateRejected("LOOPBACK_ONLY")
+
+    if fixture_stream_seconds is not None and (
+        engine.mode != "ARCHIVE_SIMULATION"
+        or type(fixture_stream_seconds) is not int
+        or not 1 <= fixture_stream_seconds <= 5
+    ):
+        raise StateRejected("FIXTURE_STREAM_LIMIT_ONLY")
 
     class BoundHandler(LiveHandler):
         pass
 
     BoundHandler.live_engine = engine
     BoundHandler.dataset = historical_dataset
-    return LiveBoundedServer((host, port), BoundHandler)
+    server = LiveBoundedServer((host, port), BoundHandler)
+    if fixture_stream_seconds is not None:
+        server.stream_seconds = fixture_stream_seconds
+    return server

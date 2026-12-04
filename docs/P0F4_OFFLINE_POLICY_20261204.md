@@ -343,3 +343,31 @@ the marker and observer hook by reverting this commit. Next: validate
 this fixture evidence, then qualify runtime window rotation at native
 clock values and bind the one-shot public entry to exact source, scope,
 and host admission. No live launcher is added here.
+
+## Verified EOF witness and native-clock fixture rotation
+
+EOF witness run 47363540785/job 145147145406 passed 68 network-isolated
+tests on `47d48c57767ee65213fbaf440d05972cdca25dfb`, including a real
+early TAP socket close with process reaping. The pinned ZIP artifact
+15855103127 matched SHA-256
+`699d32560a4d8c07faf5295df4a396f43a30ec0d6c9b4ad6ce2b78649b219418`.
+The normal synthetic run measured 40.013380310s, seven windows, 21 exact
+states per product, 324 messages and 157,697 encoded bytes.
+
+The joint seven-window fixture now uses the gateway's own monotonic clock
+for all 14 natural rotations, without a global clock patch. Only the
+loopback archive-simulation instance can select a 1–5 second lease; both
+default modes remain at 300 seconds. Polling is limited by the remaining
+lease. Every stream must deliver the independent publisher's closing
+version before rotation; both rotations and slot drain must occur before
+the next slot. The final gateway counters must show 14 normal rotations,
+no aborts and no open SSE slots. A second regression measures EOF on a
+quiet socket and confirms that the lifetime override cannot reach LIVE_SOURCE.
+The older logical-date loopback test is retained as a separate ledger test.
+
+This validates real elapsed fixture leases, not the proposed 240s/120s
+windows on actual Coinbase data. It does not arm any market run. The next
+step is a fixed production window lease/schedule contract that fits the
+20-second inter-slot cooldown, with offline dry-run of the launch arguments,
+scope, source identity and host admission. Revert this development commit
+to restore previous runtime rotation behavior.

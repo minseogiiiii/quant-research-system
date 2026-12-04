@@ -12,6 +12,7 @@ from urllib.request import ProxyHandler, build_opener
 from p0f3_http_sse import GatewayWitness, digest, frame, verify_http_version
 from p0f4_offline_policy import NS, WINDOW_SLOTS, PolicyRejected
 from p0f4_segment_ledger import verify_segments
+from v35_replay_service import StateRejected
 from v36_live_engine import SAMPLE_MS, LiveMarketEngine
 from v36_live_gateway import MAX_STREAM_SECONDS, server_for_live
 
@@ -178,6 +179,59 @@ class SegmentsLoopbackTests(unittest.TestCase):
             "active_streams_after": self.drain(server),
             "products": observed,
         }
+
+    def test_native_fixture_lease_uses_real_socket_eof_and_releases_slot(self):
+        fixture = ReplayFixture()
+        fixture.publish()
+        engine = fixture.engine
+        server = server_for_live(engine, fixture_stream_seconds=1)
+        runner = threading.Thread(target=server.serve_forever, daemon=True)
+        runner.start()
+        fixture.witness.base = f"http://127.0.0.1:{server.server_address[1]}"
+        opener = build_opener(ProxyHandler({}))
+        try:
+            code, metrics = fixture.witness.get(opener, "/api/v36/metrics")
+            self.assertEqual(code, 200)
+            self.assertEqual(metrics["max_stream_seconds"], 1)
+            start = time.monotonic()
+            with opener.open(
+                fixture.witness.base + "/api/v36/stream?product=BTC-USD", timeout=3
+            ) as response:
+                self.assertEqual(frame(response)[0], "source")
+                self.assertEqual(frame(response)[0], "snapshot")
+                kind, cursor, data, _ = frame(response)
+                self.assertEqual((kind, cursor), ("stream_rotation", None))
+                self.assertEqual(data["reason"], "BOUNDED_CONNECTION_LIFETIME")
+                self.assertEqual(response.read(1), b"")
+            elapsed = time.monotonic() - start
+            self.assertGreaterEqual(elapsed, 1)
+            self.assertLess(elapsed, 3)
+            self.assertEqual(self.drain(server), 0)
+            self.assertEqual(server.metrics()["sse_completed"], 1)
+            self.assertEqual(server.metrics()["sse_aborted"], 0)
+        finally:
+            server.shutdown()
+            server.server_close()
+            runner.join(timeout=3)
+
+    def test_nondefault_stream_lease_is_local_fixture_only(self):
+        fixture = LiveMarketEngine(mode="ARCHIVE_SIMULATION")
+        for candidate in (True, 0, 6, 2.5, "3"):
+            with (
+                self.subTest(candidate=candidate),
+                self.assertRaisesRegex(StateRejected, "FIXTURE_STREAM_LIMIT_ONLY"),
+            ):
+                server_for_live(fixture, fixture_stream_seconds=candidate)
+        live = LiveMarketEngine(
+            mode="LIVE_SOURCE",
+            collector_runtime_verified=True,
+            collector_script_sha256="f" * 64,
+        )
+        with self.assertRaisesRegex(StateRejected, "FIXTURE_STREAM_LIMIT_ONLY"):
+            server_for_live(live, fixture_stream_seconds=3)
+        for engine in (fixture, live):
+            with server_for_live(engine) as server:
+                self.assertEqual(server.stream_seconds, MAX_STREAM_SECONDS)
 
     def test_seven_dual_product_socket_windows_and_post_source_revocation(self):
         fixture = ReplayFixture()
