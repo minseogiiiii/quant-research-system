@@ -1,0 +1,15 @@
+{
+  "schema": "p0f4_single_public_read_only_v1",
+  "scope_id": "3dc6c608076df09eed9fc33382297e1ddee9af01c933197afae914cceb31df16",
+  "runtime_head": "47507cf0145f3b4711ebf3cc39e9cac32a81e0fe",
+  "runtime_receipt_sha": "d7f4389823fc8f66d9d75e173b0853f85c26e0b1bb86d34b2d9da2a85b03bace",
+  "not_before_s": 1796410724,
+  "before_s": 1796411574,
+  "duration_s": 1800,
+  "products": [
+    "BTC-USD",
+    "ETH-USD"
+  ],
+  "max_reconnects": 0,
+  "orders_enabled": false
+}
