@@ -233,7 +233,7 @@ def capture(
     command.append(str(COLLECTOR))
     start_ns = time.monotonic_ns()
     clock = FixtureClock(work, start_ns) if f4_fixture_guard else None
-    clock_receipt = None
+    clock_receipt = producer_clock = None
     start = last = time.monotonic()
     guard = None
     peak = samples = 0
@@ -282,6 +282,10 @@ def capture(
                 )
             if observer is not None:
                 observer.finish()
+                if guard is not None:
+                    producer_clock = observer.verify_producer_clock(
+                        clock_receipt, duration,
+                    )
         finally:
             if guard is not None:
                 guard.close()
@@ -304,7 +308,8 @@ def capture(
         "max_monitor_gap_seconds": max_gap,
         "process_elapsed_seconds": time.monotonic() - start,
         **(
-            {"fixture_process_witness": guard.summary(), "fixture_clock": clock_receipt}
+            {"fixture_process_witness": guard.summary(), "fixture_clock": clock_receipt,
+             "fixture_producer_clock": producer_clock}
             if guard is not None else {}
         ),
     }

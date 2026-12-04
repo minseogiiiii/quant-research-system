@@ -8,6 +8,7 @@ on:
       - 'btc_eth_terminal/scripts/p0e_quarantine_collector.mjs'
       - 'btc_eth_terminal/scripts/p0e_quarantine_archive_writer.mjs'
       - 'btc_eth_terminal/scripts/p0f_public_180s.py'
+      - 'btc_eth_terminal/scripts/p0f2_live_observer.py'
       - 'btc_eth_terminal/tests/test_p0f4_*.py'
       - 'btc_eth_terminal/tests/p0f4_*.mjs'
       - 'btc_eth_terminal/tests/q292_dual_source_mock.mjs'

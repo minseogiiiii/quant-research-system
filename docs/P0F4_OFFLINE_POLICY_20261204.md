@@ -316,3 +316,30 @@ Next verify the joint Linux run with the new mode, then add production
 clock/early EOF evidence and resolve the single-use public entry's
 scope and host admission separately. Roll back this fixture profile by
 reverting its commit, not by changing prior evidence or disabling gates.
+
+## Strict fixture verification and TAP termination witness
+
+Strict producer fixture run 47359056800/job 145131311468 passed 66
+network-isolated tests on `a4c5bd63d3759197429f4ec07bd86a59bbf29a12`.
+Artifact 15851274776 was independently checked against the official ZIP
+SHA-256 `d4ae76f223058ade87eb5dfd04bd42347703f8a786b369776e8c1fef16a69da6`.
+Synthetic witness: 40.033166239s ready, seven windows, 21 exact matches
+per product, 324 messages and 157,697 sealed bytes. No Coinbase collection.
+
+A healthy-looking prefix followed by TAP EOF is not completion. The
+existing collector now emits a private atomic clock/count marker in
+strict fixture mode only, after the writer confirms the durable seal and
+before intentional TAP EOF. The observer requires exact TAP counters,
+a bounded ready-to-seal duration, and a regular bounded marker. The parent
+independently brackets both producer times inside the observed process
+lifetime. A missing marker is a terminal early-EOF failure even if the
+last observed book was healthy. The normal monitor and session guard
+reap the child and its descendants on that failure. The fixed 180s public
+path and default TAP witness do not depend on this fixture marker.
+
+The Linux suite uses actual process/AF_UNIX transport and deliberately
+closes the receiving half while the synthetic source is alive. Roll back
+the marker and observer hook by reverting this commit. Next: validate
+this fixture evidence, then qualify runtime window rotation at native
+clock values and bind the one-shot public entry to exact source, scope,
+and host admission. No live launcher is added here.

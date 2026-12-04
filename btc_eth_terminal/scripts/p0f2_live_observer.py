@@ -75,6 +75,9 @@ class TapWitness:
         need(self.failure is None and self.result is not None,
              self.failure or "MISSING_TAP_RESULT")
 
+    def on_eof(self, count, total):
+        """Optional completion witness for bounded composed captures."""
+
     def receive(self, pid):
         engine = None
         try:
@@ -153,7 +156,9 @@ class TapWitness:
                             last_ready = now
                         elif first_ready is not None:
                             need(engine.status == "HEALTHY", "OBSERVER_DEGRADED")
-            need(not self.stop.is_set() and not buffer, "TRUNCATED_TAP")
+            need(not self.stop.is_set(), "TRUNCATED_TAP")
+            self.on_eof(count, total)
+            need(not buffer, "TRUNCATED_TAP")
             need(
                 engine.status == "HEALTHY" and not engine.witness_failure
                 and engine.messages == count and engine.seq == count - 1

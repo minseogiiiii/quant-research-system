@@ -104,7 +104,7 @@ const hash=x=>crypto.createHash('sha256').update(x).digest('hex'),utc=()=>new Da
 let c=null,committed=null,ws=null,stopped=false,fenced=false,timer=null,readyDeadline=null;
 let lastEventMono=process.hrtime.bigint(),acceptedBytes=0,acceptedRaw=0,writer;
 let openedMono=null,lastHeartbeatMono=null,lastHeartbeatCounter=null;
-let readyStartUtc=null,rejectedBytes=0;
+let readyStartUtc=null,readyStartMono=null,rejectedBytes=0;
 const NS_MS=1_000_000n;
 let epoch=0,ordinal=0,rotating=false,backoff=null,finishRequested=null;
 const setupDeadline=process.hrtime.bigint()+45n*1_000_000_000n;
@@ -147,7 +147,8 @@ writer=new CollectorArchiveWriter({root,synthetic:syntheticFixture,quarantine:tr
   if(!fenced)observeCommittedEnvelope(bytes);
   if(readyDeadline===null&&products.every(p=>committed.snapshots[p])){
    readyStartUtc=committed.first_ready_utc;
-   readyDeadline=process.hrtime.bigint()+BigInt(seconds+5)*1_000_000_000n;
+   readyStartMono=process.hrtime.bigint();
+   readyDeadline=readyStartMono+BigInt(seconds+5)*1_000_000_000n;
   }
  },onFailure:reason=>{states.clear();terminalStorage(reason);}});
 async function finish(reason){
@@ -164,6 +165,12 @@ async function finish(reason){
    ready_start_utc:readyStartUtc,finished_at_utc:utc()});
   if(states.size!==0||result.appendedThrough!==ordinal-1||
      result.sealedThrough!==result.appendedThrough)throw Error('D8_FINAL_WATERMARK');
+  if(f4Fixture&&liveTapPath!==undefined&&reason==='DURATION_REACHED'&&!fenced){
+   const seal={ready_ns:readyStartMono?.toString(),sealed_ns:process.hrtime.bigint().toString(),
+    duration:seconds,messages:ordinal,line_bytes:acceptedBytes};
+   fs.writeFileSync('.p0f4-producer-seal.tmp',JSON.stringify(seal),{flag:'wx',mode:0o600});
+   fs.renameSync('.p0f4-producer-seal.tmp','.p0f4-producer-seal');
+  }
   console.log(JSON.stringify({directory:root,status:'CAPTURE_INCOMPLETE_OR_INVALID',
    messages:connection.messages,synthetic_fixture:syntheticFixture,production_admission:false,writer:result}));
   process.exitCode=2;
