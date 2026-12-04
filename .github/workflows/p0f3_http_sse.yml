@@ -107,3 +107,5 @@ jobs:
 # Wrap long source-pin expression before execution.
 
 # Import ordering correction only; unchanged acceptance thresholds.
+
+# Match verified repository import ordering.

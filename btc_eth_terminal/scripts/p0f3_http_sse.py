@@ -13,8 +13,8 @@ from urllib.parse import urlencode
 from urllib.request import ProxyHandler, Request, build_opener
 
 from independent_soak_replay import strict_json
-from p0f_public_180s import assess, capture
 from p0f2_live_observer import TapWitness, compare
+from p0f_public_180s import assess, capture
 from v36_live_gateway import server_for_live
 
 PRODUCTS = ("BTC-USD", "ETH-USD")
