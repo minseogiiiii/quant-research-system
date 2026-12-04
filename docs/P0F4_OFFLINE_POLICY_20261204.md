@@ -495,3 +495,30 @@ creating it. No existing public or fixture collector entry changed.
 Next wire this helper into the existing bounded producer and supervised
 shutdown path, first under isolated validation. Revert this commit to
 remove the handoff helpers, not to reset an already consumed reservation.
+
+## Verified handoff and restricted receiver branch
+
+Handoff run 47381481060/job 145210470019 passed 89 network-isolated
+tests on `1d3900e72cfae3474d039e321e745e022185f3f9`. Artifact
+15862384263 was independently checked against ZIP SHA-256
+`197a97d709549ae3c4f8d6d49efe08343a3edd9ce00cddce5596be8dca854196`.
+Normal synthetic evidence: 40.021329123s ready, seven windows, 21 exact
+states per product, 324 messages and 157,697 encoded bytes.
+
+The existing producer and writer now recognize a separately gated
+supervised 1800s mode. It requires the inherited parent-bound scope,
+fixed budgets and same-owner private TAP, and will not initiate a
+Coinbase connection until local TAP connect and parent freshness are
+confirmed. A lost TAP or first source fault ends strict capture without
+starting another connection. Invalid scope is rejected before creating
+an archive; a stale local TAP exercises zero-message quarantine.
+The legacy non-synthetic mode remains capped at 180s, and prior
+fixture paths keep their synthetic scope.
+
+CI verifies the old exact runtime against its existing reference checkout
+rather than claiming this changed source already ran. Current-source
+negative producer probes and the full synthetic suite execute offline.
+No workflow arms a public 30-minute run. Next integrate the Python
+supervisor and production TCP leases, then qualify the new exact
+runtime and independently verify its execution scope. Revert this
+development commit to restore the previous receiver branch.

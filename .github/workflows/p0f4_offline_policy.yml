@@ -35,6 +35,12 @@ jobs:
           node-version: "22"
       - run: python -m pip install ruff==0.15.22
       - run: ruff check .
+      - name: Check out the exact previously verified runtime
+        uses: actions/checkout@v4
+        with:
+          ref: a3fc0dd4cf99014f8b08f60523929516fe355ea4
+          path: .p0f4-reference
+          persist-credentials: false
       - name: Verify pinned evidence and perform non-arming host dry-run
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,7 +64,7 @@ jobs:
               )
 
           report = launch_dry_run(
-              Path.cwd() / "btc_eth_terminal",
+              Path.cwd() / ".p0f4-reference" / "btc_eth_terminal",
               Path(os.environ["RUNNER_TEMP"]).resolve() / "p0f4-30m-dry",
               fetch(F3_ARTIFACT, "p0f3-public-http-sse-aggregate", F3_RUN, F3_COMMIT, F3_ZIP),
               fetch(F4_ARTIFACT, "p0f4-offline-fixture-aggregate", F4_RUN, F4_COMMIT, F4_ZIP),
@@ -67,20 +73,21 @@ jobs:
           PY
       - name: Run offline tests with loopback only
         env:
+          P0F4_REFERENCE: ${{ github.workspace }}/.p0f4-reference/btc_eth_terminal
           P0F4_RECEIPT: ${{ runner.temp }}/p0f4-public/p0f4-offline-receipt.json
         run: |
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/p0f4-public"
-          sudo --preserve-env=PATH,PYTHONPATH,P0F4_RECEIPT,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT unshare --net bash -euc '
+          sudo --preserve-env=PATH,PYTHONPATH,P0F4_REFERENCE,P0F4_RECEIPT,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT unshare --net bash -euc '
             test "$(ip -o link show | wc -l)" -eq 1
             ip link set lo up
-            sudo --preserve-env=PATH,PYTHONPATH,P0F4_RECEIPT,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT -u "$1" "$2" -m unittest -v \
+            sudo --preserve-env=PATH,PYTHONPATH,P0F4_REFERENCE,P0F4_RECEIPT,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT -u "$1" "$2" -m unittest -v \
               test_p0f4_process_guard test_p0f4_offline_policy test_q296_c2_policy \
               test_p0f4_clock_bridge test_p0f4_capture_witness test_p0f_public_180s \
               test_p0f4_segment_ledger test_p0f4_segments_loopback \
               test_p0f4_capacity test_v36_2_sse_backpressure \
               test_p0f4_guarded_fixture test_p0f4_fixture_schedule \
-              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope
+              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver
           ' bash "$(id -un)" "$(command -v python)"
       - uses: actions/upload-artifact@v4
         with:

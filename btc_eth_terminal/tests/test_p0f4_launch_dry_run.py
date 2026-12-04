@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,7 +12,7 @@ from p0f4_launch_dry_run import (
 )
 from p0f4_offline_policy import PolicyRejected
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("P0F4_REFERENCE", Path(__file__).resolve().parents[1]))
 
 
 class DryRunTests(unittest.TestCase):

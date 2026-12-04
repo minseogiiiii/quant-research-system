@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 import net from 'node:net';
 import {CollectorArchiveWriter} from './p0e_quarantine_archive_writer.mjs';
 import {preserveRejectedRaw} from './p0e_rejected_raw.mjs';
+import {requireReceiverScope} from './p0f4_receiver_scope.mjs';
 const products=['BTC-USD','ETH-USD'], channels=['level2','market_trades','heartbeats'];
 const endpoint='wss://advanced-trade-ws.coinbase.com';
 const seconds=Number(process.env.SOAK_DURATION_SECONDS||'150');
@@ -26,17 +27,38 @@ const faultAfterMessages=nonnegativeSafeInteger('SOAK_TEST_DISCONNECT_AFTER_MESS
 const syntheticFixture=process.env.SOAK_TEST_FIXTURE==='1';
 const f4Qualification=process.env.P0F4_QUALIFICATION_MODE;
 const f4Fixture=f4Qualification==='fixture-v1';
+const f4Public=f4Qualification==='supervised-1800-v1';
+const f4Strict=f4Fixture||f4Public;
+let f4Scope=null;
+const liveTapPath=process.env.V36_LIVE_TAP_SOCKET;
 const f4FrameBytes=9_000_000,f4Messages=200_000,f4StreamBytes=500_000_000;
 // Test the stricter producer behavior without opening any new public entry.
-if(f4Qualification!==undefined&&(!f4Fixture||!syntheticFixture||
+if(f4Qualification!==undefined&&!f4Public&&(!f4Fixture||!syntheticFixture||
     ![15,35].includes(seconds)||rawBudgetBytes>f4StreamBytes||archiveBudgetBytes>f4StreamBytes))
  throw Error('P0F4_QUALIFICATION_FIXTURE_ONLY');
-const frameBytes=f4Fixture?f4FrameBytes:18_000_000;
+const frameBytes=f4Strict?f4FrameBytes:18_000_000;
 // This port is a separately selected quarantine candidate, NOT the H13 default.
 if(process.env.P0E_QUARANTINE_CANDIDATE!=='1'||
    !['0','1'].includes(process.env.SOAK_TEST_FIXTURE??'')||faultAfterMessages!==0)
  throw Error('P0E_EXPLICIT_QUARANTINE_MODE_REQUIRED');
-if(syntheticFixture){
+if(f4Public){
+ const fd=process.env.P0F4_SCOPE_PIPE_FD;
+ if(syntheticFixture||process.env.P0E_REAL_PREFLIGHT!==undefined||
+    process.execArgv.length!==0||process.env.NODE_OPTIONS||
+    globalThis.WebSocket?.name!=='WebSocket'||process.env.V36_TAP_FIXTURE_MODE||
+    process.env.Q292_SYNTHETIC_FAULT||typeof fd!=='string'||!/^([3-9]|[1-9][0-9]{1,5})$/.test(fd))
+  throw Error('P0F4_PUBLIC_SUPERVISOR_REQUIRED');
+ f4Scope=requireReceiverScope(Number(fd));
+ if(seconds!==f4Scope.duration_s||archiveBudgetBytes!==f4Scope.byte_limit||
+    rawBudgetBytes!==f4Scope.byte_limit||diskReserveBytes!==4*1024**3||
+    chunkTargetBytes!==8_000_000||typeof liveTapPath!=='string'||
+    !path.isAbsolute(liveTapPath)||Buffer.byteLength(liveTapPath)>100||
+    path.dirname(liveTapPath)!==process.cwd()||path.basename(liveTapPath)!=='tap.sock')
+  throw Error('P0F4_PUBLIC_FIXED_SCOPE');
+ const tapInfo=fs.lstatSync(liveTapPath,{throwIfNoEntry:false});
+ if(!tapInfo?.isSocket()||tapInfo.uid!==process.getuid()||(tapInfo.mode&0o777)!==0o600)
+  throw Error('P0F4_PUBLIC_TAP_REQUIRED');
+}else if(syntheticFixture){
  if(process.env.V36_TAP_FIXTURE_MODE!=='1'||globalThis.WebSocket?.name!=='Fixture')
   throw Error('P0E_SYNTHETIC_FIXTURE_REQUIRED');
 }else{
@@ -51,21 +73,30 @@ if(syntheticFixture){
 // Optional out-of-band observation TAP. Existing v20 archival writes and v29
 // capture certification remain unchanged. A full/broken tap is permanently
 // dropped; never delay or compromise raw disk persistence for the terminal.
-const liveTapPath=process.env.V36_LIVE_TAP_SOCKET;
 // First authentic Coinbase BTC L2 snapshot can exceed 4 MiB. Node's default
 // highWaterMark is far too small, and write(false) is NOT a rejected write.
 // Bound pending observation bytes without blocking archival writes.
 const MAX_TAP_PENDING_BYTES=16*1024*1024;
-let liveTap=null, tapUsable=false;
+let liveTap=null, tapUsable=false, resolveTap, tapTimer;
+const tapOpened=f4Public?new Promise(resolve=>{
+ resolveTap=resolve;
+ tapTimer=setTimeout(()=>resolve(false),3000);
+}):null;
+function tapLost(){
+ const hadTap=tapUsable;
+ tapUsable=false;
+ if(f4Public){resolveTap(false);if(hadTap)void fail('P0F4_TAP_TRANSPORT_LOST');}
+}
+
 if(liveTapPath!==undefined){
  if(!path.isAbsolute(liveTapPath)||Buffer.byteLength(liveTapPath)>100||
     (syntheticFixture&&process.env.V36_TAP_FIXTURE_MODE!=='1'))
   throw Error('V36_LIVE_TAP_SOCKET_REQUIRES_ABSOLUTE_PATH_AND_REAL_SOURCE');
  liveTap=new net.Socket({writableHighWaterMark:MAX_TAP_PENDING_BYTES});
  liveTap.connect(liveTapPath);
- liveTap.on('connect',()=>{tapUsable=true;});
- liveTap.on('error',()=>{tapUsable=false;liveTap?.destroy();});
- liveTap.on('close',()=>{tapUsable=false;});
+ liveTap.on('connect',()=>{tapUsable=true;resolveTap?.(true);});
+ liveTap.on('error',()=>{tapLost();liveTap?.destroy();});
+ liveTap.on('close',tapLost);
 }
 function observeCommittedEnvelope(bytes){
  if(!tapUsable)return;
@@ -73,7 +104,7 @@ function observeCommittedEnvelope(bytes){
  if(bytes.length>9_000_000 ||
     liveTap.writableLength+bytes.length>=MAX_TAP_PENDING_BYTES){
   // A tap loss invalidates observer continuity, never the raw archive.
-  tapUsable=false;liveTap.destroy();return;
+  tapLost();liveTap.destroy();return;
  }
  // Node write(false) means the entire record WAS accepted into the socket
  // buffer. Never discard it merely due to its size. The preflight bound
@@ -128,7 +159,7 @@ function append(raw,seq,received,monotonic,state){
  const rawBytes=Buffer.from(raw),bytes=Buffer.from(JSON.stringify({connection_id:c.id,
  received_utc:received,local_monotonic_ns:monotonic,raw_text:raw,sha256:hash(rawBytes)})+'\n');
  if(rawBytes.length>9_000_000||bytes.length>frameBytes||
-    (f4Fixture&&ordinal>=f4Messages)||
+    (f4Strict&&ordinal>=f4Messages)||
     acceptedRaw+rawBytes.length>rawBudgetBytes||acceptedBytes+bytes.length>archiveBudgetBytes)
   throw Error('SIZE_CAP');
  const index=ordinal;
@@ -139,7 +170,7 @@ function append(raw,seq,received,monotonic,state){
 }
 writer=new CollectorArchiveWriter({root,synthetic:syntheticFixture,quarantine:true,chunkBytes:chunkTargetBytes,
  maxFrameBytes:frameBytes,rawBudgetBytes,archiveBytes:archiveBudgetBytes,reserveBytes:diskReserveBytes,
- duration:seconds,sampledFromUtc},
+ duration:seconds,sampledFromUtc,supervisedThirty:f4Public},
  {onAppend:(bytes,ack)=>{
   const state=states.get(ack.sequence);
   if(!state||state.id!==epoch||state.last_sequence!==(committed?.last_sequence??-1)+1)throw Error('D8_ACK_STATE');
@@ -165,7 +196,7 @@ async function finish(reason){
    ready_start_utc:readyStartUtc,finished_at_utc:utc()});
   if(states.size!==0||result.appendedThrough!==ordinal-1||
      result.sealedThrough!==result.appendedThrough)throw Error('D8_FINAL_WATERMARK');
-  if(f4Fixture&&liveTapPath!==undefined&&reason==='DURATION_REACHED'&&!fenced){
+  if(f4Strict&&liveTapPath!==undefined&&reason==='DURATION_REACHED'&&!fenced){
    const seal={ready_ns:readyStartMono?.toString(),sealed_ns:process.hrtime.bigint().toString(),
     duration:seconds,messages:ordinal,line_bytes:acceptedBytes};
    fs.writeFileSync('.p0f4-producer-seal.tmp',JSON.stringify(seal),{flag:'wx',mode:0o600});
@@ -199,7 +230,7 @@ async function fail(reason,raw){
  if(c){c.integrity_fault=true;c.state='QUARANTINED';}
  const old=ws;ws=null;try{old?.close();}catch{}
  if(/SIZE_CAP|D8_|P0E_FORENSIC_/.test(String(reason)))return finish('NONRECOVERABLE_STORAGE_LIMIT');
- if(f4Fixture)return finish('P0F4_FIRST_SOURCE_FAULT');
+ if(f4Strict)return finish('P0F4_FIRST_SOURCE_FAULT');
  if(epoch>=3)return finish('RECONNECT_BUDGET');
  rotating=true;
  try{
@@ -252,7 +283,16 @@ function connect(){if(stopped||rotating)return;fenced=false;openedMono=null;last
 await writer.ready;
 process.once('SIGTERM',()=>finish('SIGTERM_QUARANTINE'));
 process.once('SIGINT',()=>finish('SIGINT_QUARANTINE'));
-if(typeof WebSocket!=='function')finish('NO_WEBSOCKET');else{connect();
+let startupTap=true;
+if(tapOpened!==null){
+ startupTap=await tapOpened;
+ clearTimeout(tapTimer);
+ if(!startupTap||!tapUsable||process.ppid!==f4Scope.parent_pid||
+    Math.floor(Date.now()/1000)>=f4Scope.expires_s){
+  liveTap.destroy();await finish('P0F4_FIRST_SOURCE_FAULT');
+ }
+}
+if(!stopped&&typeof WebSocket!=='function')finish('NO_WEBSOCKET');else if(!stopped){connect();
  timer=setInterval(()=>{if(stopped||rotating||fenced)return;
  const now=process.hrtime.bigint();
  if(readyDeadline!==null&&now>=readyDeadline)finish('DURATION_REACHED');
