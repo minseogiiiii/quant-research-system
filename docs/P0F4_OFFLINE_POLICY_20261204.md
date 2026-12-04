@@ -573,3 +573,32 @@ Revert this development commit to remove the separate assessor. Next bind
 the production seven-slot lease schedule to the real read-only gateway;
 only then compose it with the receiver, supervisor and assessor using
 a separate bounded one-shot launch contract.
+
+## Verified supervised archive audit and production slot attachment
+
+Archive-assessor run 47391501547/job 145245785721 passed 108 isolated
+tests on `89b10bcc06b5c060a8ad70cc6e42ebd6a5454edc`.
+The independently downloaded ZIP 15870736774 matched SHA-256
+`05a0d73300fc4b3ef4ca77a0c2205bf1a1627adcab4fdce651210ae261c8d2ed`.
+Synthetic joint result: 40.034333726s, seven slots, 21 exact matches
+per product, 324 messages and 157,697 recorded bytes.
+
+The supervised gateway now applies the fixed 30-minute schedule to
+the same independent HTTP/SSE/publisher parity engine already exercised
+by the joined fixture. Slots are anchored to first dual-product readiness
+and bound to a single verified live-source session. They require 240/120s
+of parity, native absolute stream deadlines, exact opening and closing
+anchors, both products' orderly rotations, slot drain and post-EOF
+revocation. The callback is private to the loopback live-mode server,
+separate from the synthetic-only override, and cannot extend the
+existing 300s per-socket cap. Local tests measure a short absolute
+deadline on synthetic data represented by the live wire schema;
+they check production timing arithmetic without waiting 30 minutes.
+The full joint fixture should still validate all 14 rotations offline.
+
+No dispatcher, data promotion or actual public capture is added. Next
+compose the exact collector, process monitor, window transport and
+post-capture witness in one new entry, run the end-to-end isolated
+dry-run, and verify exact runtime and operational authorization before
+arming a single public attempt. Revert this commit to remove the
+additional gateway scope without touching the legacy paths.

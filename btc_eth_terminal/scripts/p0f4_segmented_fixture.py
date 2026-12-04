@@ -27,22 +27,40 @@ from v36_live_gateway import server_for_live
 
 
 class SegmentedGateway(GatewayWitness):
-    def __init__(self):
-        super().__init__(fixture=True)
+    def __init__(self, *, fixture=True):
+        super().__init__(fixture=fixture)
         self.ready = threading.Event()
         self.complete = threading.Event()
         self.schedule = self.lease_ledger = None
         self.windows = []
         self.anchor = {}
 
+    @property
+    def open_slop_ns(self):
+        return OPEN_SLOP_NS
+
+    def duration_ns(self, index):
+        return WINDOW_SECONDS * NS
+
+    def make_schedule(self, health, now_ns):
+        schedule = FixtureSchedule.from_health(health, now_ns)
+        return schedule, LeaseLedger.for_fixture(schedule)
+
+    def verify_windows(self):
+        return verify_segments(self.windows, fixture_schedule=self.schedule)
+
+    def timing_receipt(self):
+        return {
+            "fixture_native_rotation_verified": True,
+            "fixture_lease_gate": self.lease_ledger.seal(),
+        }
+
     def start(self, engine):
         need(engine.mode == self.mode, "SEGMENT_FIXTURE_MODE")
         self.engine = engine
+        key = "fixture_lease_claim" if self.fixture else "supervised_lease_claim"
         self.server = server_for_live(
-            engine,
-            host="127.0.0.1",
-            port=0,
-            fixture_lease_claim=self.claim_lease,
+            engine, host="127.0.0.1", port=0, **{key: self.claim_lease}
         )
         self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
         self.runner = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -57,11 +75,10 @@ class SegmentedGateway(GatewayWitness):
             if not self.ready.is_set() and (
                 engine.status == "HEALTHY" and all(self.published[p] for p in PRODUCTS)
             ):
-                self.schedule = FixtureSchedule.from_health(
+                self.schedule, self.lease_ledger = self.make_schedule(
                     engine.health(),
                     time.monotonic_ns(),
                 )
-                self.lease_ledger = LeaseLedger.for_fixture(self.schedule)
                 self.ready.set()
 
     def claim_lease(self, product, session, now_ns, open_version):
@@ -183,9 +200,11 @@ class SegmentedGateway(GatewayWitness):
                 if item.done():
                     item.result()
                     need(False, "SEGMENT_PREMATURE_EOF")
-            need(time.monotonic_ns() <= nominal + OPEN_SLOP_NS, "SEGMENT_OPEN_LATE")
+            need(
+                time.monotonic_ns() <= nominal + self.open_slop_ns, "SEGMENT_OPEN_LATE"
+            )
             time.sleep(0.005)
-        self.wait_until(start + WINDOW_SECONDS * NS)
+        self.wait_until(start + self.duration_ns(index))
         with self.engine._cv:
             closed = time.monotonic_ns()
             first = dict(self.anchor)
@@ -258,7 +277,7 @@ class SegmentedGateway(GatewayWitness):
             with ThreadPoolExecutor(max_workers=len(PRODUCTS)) as pool:
                 for i in range(len(OFFSETS)):
                     self.windows.append(self.take_window(pool, i))
-            verify_segments(self.windows, fixture_schedule=self.schedule)
+            self.verify_windows()
             self.complete.set()
         except Exception as exc:
             self.failure["segments"] = (
@@ -300,10 +319,9 @@ class SegmentedGateway(GatewayWitness):
                 "SEGMENT_REVOKE_CURSOR",
             )
         return {
-            **verify_segments(self.windows, fixture_schedule=self.schedule),
+            **self.verify_windows(),
+            **self.timing_receipt(),
             "eof_revocation_verified": True,
-            "fixture_native_rotation_verified": True,
-            "fixture_lease_gate": self.lease_ledger.seal(),
         }
 
 

@@ -20,8 +20,12 @@ PRODUCTS = ("BTC-USD", "ETH-USD")
 
 
 class ReplayFixture:
-    def __init__(self):
-        self.engine = LiveMarketEngine(mode="ARCHIVE_SIMULATION")
+    def __init__(self, engine=None):
+        self.engine = (
+            engine
+            if engine is not None
+            else LiveMarketEngine(mode="ARCHIVE_SIMULATION")
+        )
         self.witness = GatewayWitness(fixture=True)
         self.receiver_ms = 0
         with self.engine._cv:
