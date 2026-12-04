@@ -1,0 +1,167 @@
+{
+  "live_orders_enabled": false,
+  "paper_commands": "both rejected before creating SQLite ledger",
+  "qualification": [
+    {
+      "bar_seconds": 3600,
+      "cost_bps": [
+        40.0,
+        2.0,
+        5.0
+      ],
+      "count": 336,
+      "dataset_sha256": "88fe69a0fa6843f9f9280fdf6d88653ee0078e5a31720a17c6bd1af15e087cb4",
+      "holdout_folds": [
+        {
+          "double_cost": {
+            "cost": 109.16293642726478,
+            "halted": false,
+            "max_drawdown": 0.013423278917377712,
+            "net_return": -0.013423278917377712,
+            "round_trips": 6
+          },
+          "from_ts": 1759881600,
+          "matched_budget_hold": {
+            "cost": 17.543376005342203,
+            "halted": false,
+            "max_drawdown": 0.010974459096696032,
+            "net_return": -0.009242241659373929,
+            "round_trips": 1
+          },
+          "normal": {
+            "cost": 54.831393311962785,
+            "halted": false,
+            "max_drawdown": 0.008001603933205148,
+            "net_return": -0.008001603933205148,
+            "round_trips": 6
+          },
+          "pass": false,
+          "thru_ts": 1760180400
+        },
+        {
+          "double_cost": {
+            "cost": 109.48746068408505,
+            "halted": false,
+            "max_drawdown": 0.010454570043028744,
+            "net_return": -0.009928293768926566,
+            "round_trips": 6
+          },
+          "from_ts": 1760184000,
+          "matched_budget_hold": {
+            "cost": 18.303201538452893,
+            "halted": false,
+            "max_drawdown": 0.0045251128102598015,
+            "net_return": -0.0010592510266991262,
+            "round_trips": 1
+          },
+          "normal": {
+            "cost": 54.99439842841859,
+            "halted": false,
+            "max_drawdown": 0.005005455554250915,
+            "net_return": -0.004474314956680825,
+            "round_trips": 6
+          },
+          "pass": false,
+          "thru_ts": 1760482800
+        }
+      ],
+      "mode": "PAPER_ONLY",
+      "policy": "momentum-p0-v1",
+      "product": "BTC-USD",
+      "real_orders_enabled": false,
+      "source": "CALLER_SUPPLIED_NOT_ATTESTED",
+      "through_ts": 1760482800,
+      "train_end_ts": 1759878000,
+      "training_at_double_cost": {
+        "12": {
+          "cost": 164.42778053049565,
+          "halted": false,
+          "max_drawdown": 0.0147019863446749,
+          "net_return": -0.012775257165042797,
+          "round_trips": 9
+        },
+        "3": {
+          "cost": 255.62248837369543,
+          "halted": true,
+          "max_drawdown": 0.021531779941487028,
+          "net_return": -0.021531771977377878,
+          "round_trips": 14
+        },
+        "6": {
+          "cost": 237.33695408521447,
+          "halted": true,
+          "max_drawdown": 0.020282252349894447,
+          "net_return": -0.020282252349894447,
+          "round_trips": 13
+        }
+      },
+      "verdict": "REJECTED",
+      "window": 12
+    },
+    {
+      "bar_seconds": 3600,
+      "cost_bps": [
+        40.0,
+        2.0,
+        5.0
+      ],
+      "count": 336,
+      "dataset_sha256": "4a8fdc2e89772b59815fb42fd6e4ab2a7fe0b82cfd9754024681c3c6d20d71d6",
+      "holdout_folds": [],
+      "mode": "PAPER_ONLY",
+      "policy": "momentum-p0-v1",
+      "product": "ETH-USD",
+      "real_orders_enabled": false,
+      "source": "CALLER_SUPPLIED_NOT_ATTESTED",
+      "through_ts": 1760482800,
+      "train_end_ts": 1759878000,
+      "training_at_double_cost": {
+        "12": {
+          "cost": 200.48885445447627,
+          "halted": true,
+          "max_drawdown": 0.02076693285092368,
+          "net_return": -0.02076671709581368,
+          "round_trips": 11
+        },
+        "3": {
+          "cost": 200.47685618967085,
+          "halted": true,
+          "max_drawdown": 0.020896798340992118,
+          "net_return": -0.02089593319113081,
+          "round_trips": 11
+        },
+        "6": {
+          "cost": 200.50047321280806,
+          "halted": true,
+          "max_drawdown": 0.020641588120213994,
+          "net_return": -0.020641588120213994,
+          "round_trips": 11
+        }
+      },
+      "verdict": "REJECTED",
+      "window": null
+    }
+  ],
+  "source_receipts": [
+    {
+      "raw_sha256": "6122ed42bc118d3823e9a9d07e32120b759527cc2f6341b7e1bb10269e5f7b1e",
+      "rows": 168,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2025-10-01T00%3A00%3A00Z&end=2025-10-08T00%3A00%3A00Z&granularity=3600"
+    },
+    {
+      "raw_sha256": "ef92071e47f99a7178f6519bf9743163210f7c9698c28147b9f159af774121c2",
+      "rows": 168,
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2025-10-08T00%3A00%3A00Z&end=2025-10-15T00%3A00%3A00Z&granularity=3600"
+    },
+    {
+      "raw_sha256": "92250dba5915e43bd9a42683baf28dac3080e52350a2fd956c29bf7aa434b1cf",
+      "rows": 168,
+      "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2025-10-01T00%3A00%3A00Z&end=2025-10-08T00%3A00%3A00Z&granularity=3600"
+    },
+    {
+      "raw_sha256": "82787cb5971a85da2a52bb0639a56082ed1609f04353ed0f89d1dae85ad3da0b",
+      "rows": 168,
+      "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2025-10-08T00%3A00%3A00Z&end=2025-10-15T00%3A00%3A00Z&granularity=3600"
+    }
+  ]
+}
