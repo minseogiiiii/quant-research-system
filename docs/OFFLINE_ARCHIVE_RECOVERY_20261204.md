@@ -21,7 +21,7 @@ attempts remained. Dataset receipt digest:
 The unchanged F7 engineering attribution gate passed for both BTC-USD and
 ETH-USD using its two archive parsers and exact accounting comparison.
 Local receipt SHA-256 `af4d7d7f8ea8a0001b78758ac8eb4e76b98e0e60215c77791c60d41ae40822af`.
-The stricter U2-F pre-packet execution adapter accepted BTC-USD, with 12
+The stricter U2-F pre-packet execution adapter accepted BTC-USD, with 118
 complete bars and F7 accounting parity, receipt SHA-256
 `417942c79a9855b2ce20affc2c25c5e8e16428e8771fa44de54ff29d52f547a0`.
 ETH-USD correctly stopped with `U2D_FINAL_GRID_NOT_FLAT`: do not discard the
