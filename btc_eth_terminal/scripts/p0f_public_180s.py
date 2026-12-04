@@ -153,7 +153,7 @@ def assess(root, pin, *, fixture=False, duration=DURATION):
     }
 
 
-def capture(work, *, fixture=False):
+def capture(work, *, fixture=False, observer=None):
     """Private scratch only; no caller-controlled public endpoint or duration."""
     work = Path(work)
     need(work.is_absolute() and not work.exists() and work.parent.is_dir(), "WORK")
@@ -174,6 +174,8 @@ def capture(work, *, fixture=False):
         "SOAK_CHUNK_LIMIT_BYTES": "8000000",
         "SOAK_TEST_DISCONNECT_AFTER_MESSAGES": "0",
     }
+    if observer is not None:
+        env["V36_LIVE_TAP_SOCKET"] = str(observer.prepare(work))
     command = ["node"]
     if fixture:
         env["V36_TAP_FIXTURE_MODE"] = "1"
@@ -190,6 +192,8 @@ def capture(work, *, fixture=False):
             start_new_session=True,
         )
         try:
+            if observer is not None:
+                observer.start(child.pid)
             while child.poll() is None:
                 now = time.monotonic()
                 max_gap = max(max_gap, now - last)
@@ -203,6 +207,8 @@ def capture(work, *, fixture=False):
                 need(log.tell() <= 128 * 1024, "LOG_BOUND")
                 time.sleep(.25)
             need(child.returncode == 2, "COLLECTOR_EXIT")
+            if observer is not None:
+                observer.finish()
         finally:
             if child.poll() is None:
                 os.killpg(child.pid, signal.SIGTERM)
