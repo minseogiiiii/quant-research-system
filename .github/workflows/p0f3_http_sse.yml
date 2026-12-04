@@ -111,3 +111,5 @@ jobs:
 # Match verified repository import ordering.
 
 # Re-run the same gate after the context-manager layout correction.
+
+# Re-run unchanged gates after reconciling the existing version envelope.

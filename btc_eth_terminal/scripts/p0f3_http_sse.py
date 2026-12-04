@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import ProxyHandler, Request, build_opener
 
 from independent_soak_replay import strict_json
-from p0f2_live_observer import TapWitness, compare
+from p0f2_live_observer import TapRejected, TapWitness, compare
 from p0f_public_180s import assess, capture
 from v36_live_gateway import server_for_live
 
@@ -63,6 +63,23 @@ def ledger_match(published, received):
     first = received[0][0]
     tail = [r for r in published if r[0] >= first]
     need(tail == received, "PUBLICATION_LEDGER_MISMATCH")
+
+
+def verify_http_version(code, body, row, product, session):
+    # The current v36 response has trading_enabled on its envelope and both
+    # authority fields on its pinned state. Never infer permissions from 200.
+    need(
+        code == 200
+        and body.get("schema") == "v36_version_pinned_state_v1"
+        and body.get("product") == product
+        and body.get("session_id") == session
+        and body.get("trading_enabled") is False
+        and body.get("execution_authorized", False) is False
+        and body.get("state") == row
+        and row.get("trading_enabled") is False
+        and row.get("execution_authorized") is False,
+        "HTTP_VERSION_PARITY",
+    )
 
 
 class GatewayWitness:
@@ -203,13 +220,7 @@ class GatewayWitness:
                     code, state = self.get(opener, "/api/v36/state?" + urlencode({
                         "product": p, "session": session, "version": v,
                     }))
-                    need(
-                        code == 200 and state["state"] == row
-                        and state["session_id"] == session
-                        and state["execution_authorized"] is False
-                        and state["trading_enabled"] is False,
-                        "HTTP_VERSION_PARITY",
-                    )
+                    verify_http_version(code, state, row, p, session)
                     now = time.monotonic_ns()
                     if first is None:
                         first = now
@@ -308,7 +319,17 @@ def run(work, *, fixture=False):
         GatewayWitness(fixture=fixture) as gateway,
         TapWitness(fixture=fixture, transport=gateway) as observer,
     ):
-        root, pin, resources = capture(work, fixture=fixture, observer=observer)
+        try:
+            root, pin, resources = capture(work, fixture=fixture, observer=observer)
+        except TapRejected as exc:
+            # Client failures hold fixed diagnostic codes or exception class
+            # names, not market payloads, URLs or exception messages.
+            with gateway.lock:
+                failure = next((gateway.failure[p] for p in PRODUCTS
+                                if p in gateway.failure), None)
+            if failure:
+                raise GatewayRejected("P0F3_GATEWAY_CLIENT:" + failure) from exc
+            raise
         transport = gateway.finish()
         source = assess(root, pin, fixture=fixture, duration=15 if fixture else 180)
         match = compare(root, pin, source, observer.result, fixture=fixture)

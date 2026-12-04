@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from p0f3_http_sse import GatewayRejected, frame, ledger_match, run
+from p0f3_http_sse import GatewayRejected, frame, ledger_match, run, verify_http_version
+from v36_live_engine import LiveMarketEngine
 
 
 class GatewayParityTests(unittest.TestCase):
@@ -21,6 +22,40 @@ class GatewayParityTests(unittest.TestCase):
             row = r["gateway"]["products"][product]
             self.assertTrue(row["post_eof_cursor_409"])
             self.assertGreaterEqual(row["matched_states"], 10)
+
+    def test_versioned_http_envelope_matches_existing_gateway_contract(self):
+        product, session = "BTC-USD", "a" * 32
+        row = {
+            "product": product,
+            "session_id": session,
+            "state_version": 1,
+            "trading_enabled": False,
+            "execution_authorized": False,
+        }
+        engine = LiveMarketEngine(mode="ARCHIVE_SIMULATION")
+        with engine._cv:
+            engine.status = "HEALTHY"
+            engine.session_id = session
+            engine.rows[product].append(row)
+        envelope = engine.state_at_version(product, session, 1)
+        self.assertNotIn("execution_authorized", envelope)
+        verify_http_version(200, envelope, row, product, session)
+        bad = (
+            {**envelope, "execution_authorized": True},
+            {**envelope, "trading_enabled": True},
+            {**envelope, "product": "ETH-USD"},
+            {**envelope, "state": {**row, "state_version": 2}},
+        )
+        for mutated in bad:
+            with self.subTest(mutated=mutated), self.assertRaisesRegex(
+                GatewayRejected, "HTTP_VERSION_PARITY"
+            ):
+                verify_http_version(200, mutated, row, product, session)
+        unsafe = {**row, "execution_authorized": True}
+        with self.assertRaisesRegex(GatewayRejected, "HTTP_VERSION_PARITY"):
+            verify_http_version(
+                200, {**envelope, "state": unsafe}, unsafe, product, session
+            )
 
     def test_version_ledger_rejects_omission_and_changed_payload(self):
         published = [(1, "a"), (3, "b"), (5, "c")]
