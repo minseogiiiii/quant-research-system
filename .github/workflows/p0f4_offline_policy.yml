@@ -96,19 +96,20 @@ jobs:
         env:
           P0F4_REFERENCE: ${{ github.workspace }}/.p0f4-reference/btc_eth_terminal
           P0F4_RECEIPT: ${{ runner.temp }}/p0f4-public/p0f4-offline-receipt.json
+          P0F4_FAULT_MATRIX: ${{ runner.temp }}/p0f4-public/p0f4-fault-matrix.json
         run: |
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/p0f4-public"
-          sudo --preserve-env=PATH,PYTHONPATH,P0F4_REFERENCE,P0F4_RECEIPT,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT unshare --net bash -euc '
+          sudo --preserve-env=PATH,PYTHONPATH,P0F4_REFERENCE,P0F4_RECEIPT,P0F4_FAULT_MATRIX,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT unshare --net bash -euc '
             test "$(ip -o link show | wc -l)" -eq 1
             ip link set lo up
-            sudo --preserve-env=PATH,PYTHONPATH,P0F4_REFERENCE,P0F4_RECEIPT,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT -u "$1" "$2" -m unittest -v \
+            sudo --preserve-env=PATH,PYTHONPATH,P0F4_REFERENCE,P0F4_RECEIPT,P0F4_FAULT_MATRIX,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT -u "$1" "$2" -m unittest -v \
               test_p0f4_process_guard test_p0f4_offline_policy test_q296_c2_policy \
               test_p0f4_clock_bridge test_p0f4_capture_witness test_p0f_public_180s \
               test_p0f4_segment_ledger test_p0f4_segments_loopback \
               test_p0f4_capacity test_v36_2_sse_backpressure \
               test_p0f4_guarded_fixture test_p0f4_fixture_schedule \
-              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver test_p0f4_supervisor test_p0f4_supervised_audit test_p0e4_quarantine_audit test_p0f4_supervised_gateway test_p0f4_supervised_entry test_p0f4_dispatch_contract test_p0f4_actions_adapter test_p0f4_actions_live_once test_p0f4_failure_diagnostics
+              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver test_p0f4_supervisor test_p0f4_supervised_audit test_p0e4_quarantine_audit test_p0f4_supervised_gateway test_p0f4_supervised_entry test_p0f4_dispatch_contract test_p0f4_actions_adapter test_p0f4_actions_live_once test_p0f4_failure_diagnostics test_p0f4_fault_matrix
           ' bash "$(id -un)" "$(command -v python)"
       - uses: actions/upload-artifact@v4
         with:
@@ -120,5 +121,11 @@ jobs:
         with:
           name: p0f4-entry-dry-proof
           path: ${{ runner.temp }}/p0f4-reviewed-entry/p0f4-entry-dry-proof.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p0f4-offline-fault-matrix
+          path: ${{ runner.temp }}/p0f4-public/p0f4-fault-matrix.json
           if-no-files-found: error
           retention-days: 30

@@ -743,3 +743,23 @@ representative fault chains, sanitization and absent/malformed evidence.
 Next verify Linux and reproduce likely failure modes offline with the
 new diagnostics. Revert this commit to remove the diagnostic surface;
 do not reset the consumed scope.
+
+## Verified diagnostic change and isolated failure matrix
+
+Diagnostic run 47404119010/job 145290013894 passed 129 isolated tests
+on `1b164441a25edc78ac26fe2b7e528dba72a6f8e9`. Its downloaded synthetic
+aggregate ZIP 15877998335 matched SHA-256
+`75d11b81a84486b22d3c07d0daeeb39081cbcb637e04d7836ba5ab463de68c01`;
+joint witness 40.035537597s ready, seven slots and 21 exact states per
+product. This validates the diagnostic code, not the failed market run.
+
+The new offline matrix injects four distinct faults into a real isolated
+synthetic producer/TAP/process path: a typed source sequence gap, ETH-only
+staleness while BTC and heartbeats continue, premature TAP EOF, and
+a bounded observer overrun. Each must publish its distinct allowlisted
+reason, reject qualification and reap the entire process session within its
+test budget. The workflow emits a separate bounded synthetic failure
+receipt after CI success. No case retunes a tolerance or has permission
+to contact Coinbase. These are controls, not evidence of the specific
+cause of run 47403518348. Revert this test-only change to remove the
+matrix; retain the earlier failed public record and consumed lock.
