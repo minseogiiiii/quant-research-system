@@ -116,6 +116,17 @@ class QuarantineCollectorTests(unittest.TestCase):
             m["connections"][0]["last_sequence"],
         )
 
+    def test_heartbeat_only_stall_fences_even_with_l2_updates(self):
+        _, m = self.exercise("heartbeat")
+        self.assertEqual(len(m["connections"]), 2)
+        self.assertIn("HEARTBEAT_STALE_FORCE_CLOSE", m["faults"][0]["reason"])
+        first = m["connections"][0]
+        self.assertGreater(first["updates"]["BTC-USD"], first["heartbeat_count"])
+        self.assertGreater(first["updates"]["ETH-USD"], first["heartbeat_count"])
+        self.assertTrue(first["integrity_fault"])
+        self.assertNotIn("rejected_raw_receipt", first)
+        self.assertGreater(m["connections"][1]["heartbeat_count"], 0)
+
     def test_unguarded_real_mode_rejected_before_archive(self):
         env = {**self.env, "SOAK_TEST_FIXTURE": "0"}
         env.pop("V36_TAP_FIXTURE_MODE")
