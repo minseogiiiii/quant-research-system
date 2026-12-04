@@ -1,0 +1,48 @@
+name: P0-E quarantine collector port (offline source contract)
+on:
+  push:
+    branches: ['development/p0e-quarantine-collector-port-20261203']
+    paths: ['.github/workflows/p0e_quarantine_collector.yml']
+permissions:
+  contents: read
+jobs:
+  port:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts:${{ github.workspace }}/btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install ruff==0.15.22 pytest==9.1.1
+      - run: mkdir -m 700 "$RUNNER_TEMP/p0e"
+      - run: |
+          set -o pipefail
+          ruff check . 2>&1 | tee "$RUNNER_TEMP/p0e/ruff.txt"
+          python btc_eth_terminal/scripts/verify_fincept_vendor.py
+          git diff --exit-code b47208b4a3d0501bc482d28ce62a5f962f21fd57 HEAD -- . ':(exclude)btc_eth_terminal/scripts/p0e_quarantine_collector.mjs' ':(exclude)btc_eth_terminal/scripts/p0e_quarantine_archive_writer.mjs' ':(exclude)btc_eth_terminal/scripts/p0e_rejected_raw.mjs' ':(exclude)btc_eth_terminal/tests/test_p0e_quarantine_collector.py' ':(exclude).github/workflows/p0e_quarantine_collector.yml' ':(exclude)docs/P0E_QUARANTINE_PORT_20261203.md'
+          node --check btc_eth_terminal/scripts/p0e_quarantine_collector.mjs
+          node --check btc_eth_terminal/scripts/p0e_quarantine_archive_writer.mjs
+      - name: Actual subprocess and unchanged writer regression, loopback only
+        run: |
+          set -euo pipefail
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m pytest -c /dev/null -v btc_eth_terminal/tests/test_p0e_quarantine_collector.py
+            sudo --preserve-env=PATH -u "$1" node --test btc_eth_terminal/tests/q299d8b_epoch_archive_writer.test.mjs
+          ' bash "$(id -un)" "$(command -v python)" 2>&1 | tee "$RUNNER_TEMP/p0e/tests.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0e-quarantine-port-receipt
+          path: ${{ runner.temp }}/p0e/
+          if-no-files-found: error
