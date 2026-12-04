@@ -35,8 +35,9 @@ def need(ok, reason):
 
 
 class TapWitness:
-    def __init__(self, *, fixture):
+    def __init__(self, *, fixture, transport=None):
         self.fixture = fixture
+        self.transport = transport
         self.listener = self.client = self.thread = None
         self.stop = threading.Event()
         self.failure = None
@@ -97,6 +98,8 @@ class TapWitness:
                     COLLECTOR.read_bytes()
                 ).hexdigest(),
             )
+            if self.transport is not None:
+                self.transport.start(engine)
             h = hashlib.sha256()
             buffer = bytearray()
             count = total = checks = max_age = 0
@@ -122,6 +125,8 @@ class TapWitness:
                     need(count <= MAX_MESSAGES and total <= MAX_BYTES, "STREAM_BOUND")
                     h.update(line)
                     engine.consume(line)
+                    if self.transport is not None:
+                        self.transport.observe(engine)
                     need(not engine.witness_failure and engine.connection_id == 0
                          and engine.seq == count - 1, "OBSERVER_SEQUENCE")
                     now = time.monotonic_ns()
@@ -167,6 +172,8 @@ class TapWitness:
                 "checked_state_span_ns": last_ready - first_ready,
                 "last_sequence": engine.seq, "source_gaps": engine.gaps,
             }
+            if self.transport is not None:
+                self.transport.drain(engine)
         except Exception as exc:
             self.failure = (
                 str(exc).removeprefix("P0F2_") if isinstance(exc, TapRejected)
