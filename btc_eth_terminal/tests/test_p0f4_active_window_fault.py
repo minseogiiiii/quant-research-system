@@ -1,0 +1,124 @@
+"""Fault during an already streaming two-product window, never real market data."""
+
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.request import ProxyHandler, build_opener
+
+from p0f2_live_observer import TapRejected
+from p0f4_failure_diagnostics import EntryFailure
+from p0f4_offline_policy import PRODUCTS, PolicyRejected
+from p0f4_process_guard import proc_session
+from p0f4_segmented_fixture import SegmentedGateway, SegmentedTap
+from p0f_public_180s import capture
+
+REAL_POPEN = subprocess.Popen
+
+
+class InjectingGateway(SegmentedGateway):
+    def __init__(self, work):
+        super().__init__()
+        self.work = work
+        self.pins = dict.fromkeys(PRODUCTS, 0)
+        self.armed = False
+
+    def get(self, opener, route, headers=None):
+        code, data = super().get(opener, route, headers)
+        parsed = urlsplit(route)
+        if parsed.path == "/api/v36/state" and code == 200:
+            (product,) = parse_qs(parsed.query)["product"]
+            with self.lock:
+                self.pins[product] += 1
+                # Allow each peer to complete its first exact HTTP/version pin.
+                if not self.armed and min(self.pins.values()) >= 2:
+                    self.active_peers_at_injection = self.server.metrics()[
+                        "active_sse_connections"
+                    ]
+                    self.armed = True
+                    (self.work / "inject_fault").touch()
+        return code, data
+
+
+class TrackedTap(SegmentedTap):
+    def start(self, pid):
+        self.pid = pid
+        super().start(pid)
+
+
+class ActiveWindowFaultTests(unittest.TestCase):
+    def test_two_active_sse_peers_lose_source_and_all_handles_are_revoked(self):
+        def synthetic_popen(*args, **kwargs):
+            env = kwargs["env"]
+            if env["SOAK_TEST_FIXTURE"] != "1":
+                raise AssertionError("FAULT_ONLY_IN_SYNTHETIC_FIXTURE")
+            kwargs["env"] = env | {"Q292_SYNTHETIC_FAULT": "sequence"}
+            return REAL_POPEN(*args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp).resolve() / "work"
+            with (
+                InjectingGateway(work) as gateway,
+                TrackedTap(transport=gateway) as tap,
+                patch("p0f_public_180s.subprocess.Popen", synthetic_popen),
+                patch("v36_live_gateway.LiveHandler.log_message"),
+            ):
+                with self.assertRaisesRegex(TapRejected, "P0F2_SOURCE_GAP") as failure:
+                    capture(
+                        work,
+                        fixture=True,
+                        observer=tap,
+                        f4_fixture_guard=True,
+                        f4_segmented_fixture=True,
+                    )
+                # Guard waits for the whole source session before returning.
+                self.assertFalse(proc_session(tap.pid))
+                self.assertIsNone(tap.result)
+                self.assertTrue(gateway.armed)
+                self.assertEqual(gateway.active_peers_at_injection, 2)
+                self.assertFalse(gateway.complete.is_set())
+                with self.assertRaises(PolicyRejected):
+                    gateway.finish()
+                opener = build_opener(ProxyHandler({}))
+                session = gateway.schedule.session
+                for product in PRODUCTS:
+                    version = gateway.anchor[product]
+                    param = urlencode({"product": product})
+                    self.assertEqual(
+                        gateway.get(opener, "/api/v36/snapshot?" + param)[0], 503
+                    )
+                    route = (
+                        "/api/v36/state?"
+                        + param
+                        + f"&session={session}&version={version}"
+                    )
+                    self.assertEqual(gateway.get(opener, route)[0], 409)
+                    headers = {"Last-Event-ID": f"v36:{session}:{product}:{version}"}
+                    self.assertEqual(
+                        gateway.get(opener, "/api/v36/stream?" + param, headers)[0], 409
+                    )
+                report = EntryFailure(
+                    "receiver_monitor", failure.exception, work
+                ).diagnostic
+                self.assertIn("P0F2_SOURCE_GAP", report["codes"])
+            self.assertFalse(tap.thread.is_alive())
+            self.assertFalse(gateway.runner.is_alive())
+        print(
+            "P0F4_ACTIVE_WINDOW_FAULT",
+            json.dumps(
+                {
+                    "synthetic": True,
+                    "source_gap": True,
+                    "active_peers_at_injection": 2,
+                    "both_state_and_cursor_revoked": True,
+                    "child_reaped": True,
+                    "run_qualified": False,
+                    "live_retry_allowed": False,
+                },
+                sort_keys=True,
+            ),
+            flush=True,
+        )

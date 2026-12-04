@@ -763,3 +763,23 @@ receipt after CI success. No case retunes a tolerance or has permission
 to contact Coinbase. These are controls, not evidence of the specific
 cause of run 47403518348. Revert this test-only change to remove the
 matrix; retain the earlier failed public record and consumed lock.
+
+## Verified failure matrix and fault after two live-shaped SSE streams open
+
+Fault-matrix run 47406950243/job 145299937444 passed 130 isolated tests
+on `c914c925ebcb6e91fcf31b4d453d2e91d33439fe`. The downloaded synthetic
+fault ZIP 15879058975 matched SHA-256
+`d95873a3c2fb28c3b57ee08eac2ff953d6bda5b34962d922acb6d66575d2df38`.
+All four controls yielded distinct reasons and reaped their sessions:
+sequence gap 0.532s, ETH-only stale 4.270s, early EOF 0.316s, and TAP
+byte overrun 0.315s. They do not identify the historical public failure.
+
+The next regression injects a synthetic gap only when both real local
+SSE streams have opened and each has served its first versioned HTTP
+states. It requires the typed monitor rejection, empty child session,
+no completed window, and post-fault snapshot 503 plus old version and
+cursor 409 for **both** products. This more closely mirrors the observed
+partial first window without replaying or claiming the missing real
+fault. There are no configuration or threshold changes, credentials,
+or retries of any kind. Next verify the CI evidence. Revert the test
+commit to roll back the regression; leave the consumed public lock intact.
