@@ -83,9 +83,9 @@ def decompose(buy, sell, signal_mid, exit_mid=None):
         return {k: None if v is None else fmt(v) for k, v in out.items()}
 
 
-def summarize(packets, product, policy=None):
+def summarize(packets, product, policy=None, *, entry_rule=None):
     trace = []
-    report = project(packets, product, policy, trace=trace)
+    report = project(packets, product, policy, trace=trace, entry_rule=entry_rule)
     with localcontext() as ctx:
         ctx.prec = 80
         signal = buy = exit_mid = None

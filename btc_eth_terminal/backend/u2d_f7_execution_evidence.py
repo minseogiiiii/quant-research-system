@@ -210,7 +210,9 @@ def attribute(trace, report, *, return_clock=LEGACY_CLOCK):
         }
 
 
-def execute(factory, product, policy=None, *, return_clock=LEGACY_CLOCK):
+def execute(
+    factory, product, policy=None, *, return_clock=LEGACY_CLOCK, entry_rule=None,
+):
     """Run original strategy then original F7 witness on identical packet bytes."""
     hashes = []
 
@@ -230,9 +232,9 @@ def execute(factory, product, policy=None, *, return_clock=LEGACY_CLOCK):
         hashes.append(h.hexdigest())
 
     trace = BoundedTrace()
-    report = project(packets(), product, policy, trace=trace)
+    report = project(packets(), product, policy, trace=trace, entry_rule=entry_rule)
     bars = attribute(trace, report, return_clock=return_clock)
-    original, f7 = summarize(packets(), product, policy)
+    original, f7 = summarize(packets(), product, policy, entry_rule=entry_rule)
     need(len(hashes) == 2 and hashes[0] == hashes[1], "SOURCE_REPEAT_MISMATCH")
     need(original == report, "STRATEGY_REPORT_PARITY")
     need(

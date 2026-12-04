@@ -79,7 +79,7 @@ class RecoverySignal:
         return signal
 
 
-def project(packets, product, policy=None, *, trace=None):
+def project(packets, product, policy=None, *, trace=None, entry_rule=None):
     p = json.loads(json.dumps(POLICY if policy is None else policy))
     need(product in PRODUCTS and set(p) == set(POLICY), "POLICY")
     step, warm, hold, lat, tol, age = (
@@ -166,9 +166,14 @@ def project(packets, product, policy=None, *, trace=None):
         b = book.best("bid")
         a = book.best("offer")
         hit = signal.step(Decimal(b[1]), Decimal(a[1]))
+        eligible = pending is None and position is None and not blocked
+        if entry_rule is not None:
+            # Only fresh, flat, unblocked decisions reach the research hook.
+            hit = eligible and entry_rule(t, hit)
+            need(type(hit) is bool, "ENTRY_RULE_RESULT")
         if hit:
             signals += 1
-            if pending is None and position is None and not blocked:
+            if eligible:
                 pending = ("BUY", t + lat, t, last_seq)
                 record("SIGNAL", time=t, sequence=last_seq, mid=text(mid()))
 
