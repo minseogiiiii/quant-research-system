@@ -711,3 +711,35 @@ to verify the offline CI and exact proof, confirm the existing one-time
 scope, then add the approval descriptor alone when it is safe to arm.
 Revert the development commit to disable the dormant workflow; never
 delete a consumed reference to create another attempt.
+
+## Public trial failed; preserve sanitized root-cause evidence
+
+Dormant workflow run 47402869936 passed 126 tests on
+`47507cf0145f3b4711ebf3cc39e9cac32a81e0fe`. The exact dry-proof ZIP
+15878128781 and runtime proof
+`d7f4389823fc8f66d9d75e173b0853f85c26e0b1bb86d34b2d9da2a85b03bace`
+were validated before the one approved 1800s public attempt. The arming
+commit `1d6c65319092dfc115dc1b2035b5abb05eda784d` added only the
+descriptor; its create-once reference was successfully claimed.
+
+Public run 47403518348/job 145287959911 **failed**. Its only artifact
+15878467234 matched SHA-256
+`b430c96bfbaba1440afd6fed844bdeac26d4737da6a54e18ea7d0e78efd15f56`;
+CRC and the sole receipt verified. It reported `ATTEMPT_NOT_VERIFIED`
+during `capture_and_verification` with only a broad `PolicyRejected`.
+Both first-window loopback streams returned HTTP 200 and 41 versioned
+state requests returned HTTP 200 over 20.03s of visible requests, but this
+does not certify any full window, archive parity, or 30-minute capture.
+The precise failure is unknown; the ephemeral raw/private logs are not
+available and no inference should be promoted to confirmed root cause.
+
+This change adds a bounded, allowlisted failure stage/code summary and
+an optional summary of the private producer's terminal manifest. The
+published diagnostics omit any session token, raw payload, filesystem path,
+API token or arbitrary exception text. Missing or corrupt manifests stay
+unavailable. It preserves existing constraints, does not erase the remote
+claimed scope, and adds no live retry or fresh approval. Tests cover
+representative fault chains, sanitization and absent/malformed evidence.
+Next verify Linux and reproduce likely failure modes offline with the
+new diagnostics. Revert this commit to remove the diagnostic surface;
+do not reset the consumed scope.

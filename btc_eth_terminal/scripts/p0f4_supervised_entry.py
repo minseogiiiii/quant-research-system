@@ -12,8 +12,9 @@ import time
 from pathlib import Path
 
 from p0e4_quarantine_audit import MAX_MANIFEST, pinned
+from p0f4_failure_diagnostics import EntryFailure
 from p0f4_launch_dry_run import launch_dry_run
-from p0f4_offline_policy import PRODUCTS, PolicyRejected, need
+from p0f4_offline_policy import PRODUCTS, need
 from p0f4_one_shot import Envelope, Reservation, verify_reservation
 from p0f4_receiver_scope import reserve_receiver_scope
 from p0f4_segmented_fixture import SegmentedTap
@@ -144,6 +145,7 @@ def capture_owned(repo, work, reservation_frame):
     major = version.split(".", 1)[0].removeprefix("v")
     need(major.isdecimal() and int(major) >= 22, "ENTRY_NODE_RUNTIME")
     work.mkdir(mode=0o700)
+    phase = "private_setup"
     try:
         with (
             SupervisedGateway() as gateway,
@@ -168,6 +170,7 @@ def capture_owned(repo, work, reservation_frame):
                         pass_fds=(read_fd,),
                         start_new_session=True,
                     )
+                    phase = "receiver_monitor"
                     supervisor = supervise_started_receiver(
                         child,
                         work=work,
@@ -177,7 +180,9 @@ def capture_owned(repo, work, reservation_frame):
                     )
             finally:
                 os.close(read_fd)
+            phase = "gateway_final"
             windows = gateway.finish()
+            phase = "archive_audit"
             root, pin = archive_candidate(work)
             source = assess_supervised_30m(
                 root, pin, supervisor=supervisor, observed=tap.result
@@ -185,6 +190,7 @@ def capture_owned(repo, work, reservation_frame):
             gateway.schedule.reconcile_archive_ready(
                 source["coverage"]["native_time_and_bytes"]
             )
+            phase = "receipt_final"
             return assemble_receipt(pin, windows, source, supervisor)
     except (
         ValueError,
@@ -195,7 +201,7 @@ def capture_owned(repo, work, reservation_frame):
     ) as exc:
         # The private raw/archive logs may contain payloads. No auto-repeat or
         # automatic publication of either data or failure text.
-        raise PolicyRejected("P0F4_ENTRY_ATTEMPT_FAILED") from exc
+        raise EntryFailure(phase, exc, work) from exc
 
 
 def assemble_receipt(pin, windows, source, supervisor):

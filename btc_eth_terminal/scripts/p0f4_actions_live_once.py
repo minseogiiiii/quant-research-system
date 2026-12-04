@@ -22,6 +22,7 @@ from p0f4_30m_preflight import (
 )
 from p0f4_actions_adapter import create_git_lock, reviewed_zip, runner_plan
 from p0f4_dispatch_contract import claim_dispatch_ref
+from p0f4_failure_diagnostics import EntryFailure, exception_codes
 from p0f4_offline_policy import exact_int, need
 from p0f4_one_shot import HEX40, HEX64, REPOSITORY
 from p0f4_supervised_entry import (
@@ -190,10 +191,13 @@ def main():
             "status": "ATTEMPT_NOT_VERIFIED",
             "failure_class": type(exc).__name__,
             "stage": stage,
+            "reason_codes": exception_codes(exc),
             "orders_enabled": False,
             "research_admitted": False,
             "five_hour_approved": False,
         }
+        if isinstance(exc, EntryFailure):
+            receipt["receiver_diagnostic"] = exc.diagnostic
         status = 2
     with (output / "receipt.json").open("x", encoding="utf-8") as out:
         json.dump(receipt, out, sort_keys=True, separators=(",", ":"))
