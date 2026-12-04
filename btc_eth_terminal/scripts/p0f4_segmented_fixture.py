@@ -275,7 +275,10 @@ class SegmentedGateway(GatewayWitness):
                 self.get(opener, "/api/v36/stream?" + query, cursor)[0] == 409,
                 "SEGMENT_REVOKE_CURSOR",
             )
-        return verify_segments(self.windows, fixture_schedule=self.schedule)
+        return {
+            **verify_segments(self.windows, fixture_schedule=self.schedule),
+            "eof_revocation_verified": True,
+        }
 
 
 class SegmentedTap(GuardedTap):

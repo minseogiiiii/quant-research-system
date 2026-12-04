@@ -47,15 +47,25 @@ jobs:
           print(make_plan(shutil.disk_usage(os.environ["RUNNER_TEMP"]).free))
           PY
       - name: Run offline tests with loopback only
+        env:
+          P0F4_RECEIPT: ${{ runner.temp }}/p0f4-public/p0f4-offline-receipt.json
         run: |
-          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/p0f4-public"
+          sudo --preserve-env=PATH,PYTHONPATH,P0F4_RECEIPT,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT unshare --net bash -euc '
             test "$(ip -o link show | wc -l)" -eq 1
             ip link set lo up
-            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
+            sudo --preserve-env=PATH,PYTHONPATH,P0F4_RECEIPT,GITHUB_SHA,GITHUB_RUN_ID,GITHUB_RUN_ATTEMPT -u "$1" "$2" -m unittest -v \
               test_p0f4_process_guard test_p0f4_offline_policy test_q296_c2_policy \
               test_p0f4_clock_bridge test_p0f4_capture_witness test_p0f_public_180s \
               test_p0f4_segment_ledger test_p0f4_segments_loopback \
               test_p0f4_capacity test_v36_2_sse_backpressure \
               test_p0f4_guarded_fixture test_p0f4_fixture_schedule \
-              test_p0f4_segmented_fixture
+              test_p0f4_segmented_fixture test_p0f4_fixture_receipt
           ' bash "$(id -un)" "$(command -v python)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p0f4-offline-fixture-aggregate
+          path: ${{ runner.temp }}/p0f4-public/p0f4-offline-receipt.json
+          if-no-files-found: error
+          retention-days: 30

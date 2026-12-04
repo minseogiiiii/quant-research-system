@@ -236,3 +236,26 @@ Local loopback with an independent in-memory synthetic publisher matched
 35 states per product through all seven measured windows and confirmed EOF
 denials. Five ledger regressions and Ruff passed as well. This precheck did
 not use the Node/TAP fixture; the required integration runs in Linux CI.
+
+## Verified integrated fixture and aggregate receipt
+
+Linux run 47342966443/job 145075266088 passed 53 tests on
+`d25fb5cc20c5f3cd847bdf56624e9d5dad48cb1a`. Its synthetic-only log recorded
+40.031670238s of ready data, 324 sealed messages (157,697 encoded bytes),
+seven windows, and 21 exact states per product. It did not connect to
+Coinbase or prove a real 30-minute run.
+
+The successor workflow emits one small aggregate JSON only after the joint
+test's assertions; its artifact step runs only if the entire offline suite
+passes. Receipt fields bind the exact GitHub source/run/attempt, explicit
+non-approval flags and measured counts, resource sample digest, archive
+manifest digest and TAP byte digest. No raw records, session identity,
+credential, work path or quote payload is retained in the artifact. The
+loader is fail-closed on SHA, size, ZIP entry inventory, CRC, source identity,
+window coverage and authority flags. The downloaded ZIP digest and job
+success must be verified externally before using the receipt as evidence.
+It cannot authorize market access, 30 minutes, 5 hours, research, or orders.
+
+Next: verify the real uploaded aggregate and build a separate 30m preflight
+contract before any launch. The existing 180s launcher remains independently
+strict. Rollback by reverting this development-branch commit.

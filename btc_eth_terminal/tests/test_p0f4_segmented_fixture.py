@@ -1,8 +1,10 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
+from p0f4_fixture_receipt import encode_receipt
 from p0f4_segmented_fixture import run_segmented_fixture
 
 
@@ -34,3 +36,13 @@ class JointFixtureTests(unittest.TestCase):
             ),
             flush=True,
         )
+        target = os.environ.get("P0F4_RECEIPT")
+        if target:
+            payload = encode_receipt(
+                r,
+                source_sha=os.environ["GITHUB_SHA"],
+                run_id=int(os.environ["GITHUB_RUN_ID"]),
+                run_attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
+            )
+            with Path(target).open("xb") as f:
+                f.write(payload)
