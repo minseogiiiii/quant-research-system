@@ -18,6 +18,7 @@ from f2_research_contract import psr_reference, regular_returns
 from f6_fincept_metrics_adapter import PIN, VENDOR, load
 from h5_experiment_registry import need, series_hash, sha, snapshot
 from independent_soak_replay import strict_json
+from stationary_index_paths import stationary_indices
 
 
 def modules():
@@ -80,17 +81,13 @@ def bootstrap(v, mc, seed, block):
         horizon=horizon,
     )
     # Same documented random draws, independent scalar index/path recurrence.
-    rng = np.random.default_rng(seed)
-    restart = rng.random((sims, horizon)) < 1 / block
-    starts = rng.integers(0, n, size=(sims, horizon))
+    paths = stationary_indices(n, sims, horizon, seed, block)
     finals = []
     dds = []
-    for i in range(sims):
-        idx = 0
+    for indices in paths:
         equity = peak = 1.0
         dd = 0.0
-        for j in range(horizon):
-            idx = int(starts[i, j]) if j == 0 or restart[i, j] else (idx + 1) % n
+        for idx in indices:
             equity *= 1 + float(v[idx])
             peak = max(peak, equity)
             dd = max(dd, 1 - equity / peak)
