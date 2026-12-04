@@ -109,3 +109,5 @@ jobs:
 # Import ordering correction only; unchanged acceptance thresholds.
 
 # Match verified repository import ordering.
+
+# Re-run the same gate after the context-manager layout correction.

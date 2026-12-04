@@ -304,12 +304,14 @@ class GatewayWitness:
 
 
 def run(work, *, fixture=False):
-    with GatewayWitness(fixture=fixture) as gateway:
-        with TapWitness(fixture=fixture, transport=gateway) as observer:
-            root, pin, resources = capture(work, fixture=fixture, observer=observer)
-            transport = gateway.finish()
-            source = assess(root, pin, fixture=fixture, duration=15 if fixture else 180)
-            match = compare(root, pin, source, observer.result, fixture=fixture)
+    with (
+        GatewayWitness(fixture=fixture) as gateway,
+        TapWitness(fixture=fixture, transport=gateway) as observer,
+    ):
+        root, pin, resources = capture(work, fixture=fixture, observer=observer)
+        transport = gateway.finish()
+        source = assess(root, pin, fixture=fixture, duration=15 if fixture else 180)
+        match = compare(root, pin, source, observer.result, fixture=fixture)
     return {
         "source": source, "manifest_sha256": pin, "resources": resources,
         **match, "gateway": transport,
