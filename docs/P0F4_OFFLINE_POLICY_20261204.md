@@ -186,3 +186,27 @@ The existing trusted P0-E production launcher refuses durations above 180s.
 That gate remains unchanged. Any future 30-minute diagnostic needs its own
 approved entry contract and evidence; passing this fixture cannot silently
 widen the existing launcher.
+
+## Bounded readiness schedule for the combined offline run
+
+Run 47333418051 on `f06b7ebd32bbfdb9ef8d73b466e74f455dcf9886` passed
+both actual IPC and the induced TAP-overrun test under loopback-only Linux.
+This checkpoint prepares a strictly fixture-only 35s capture for seven
+additional 2s logical socket windows with nominal offsets 2, 6, 10, 14,
+18, 22, and 26s, all relative to observed readiness. A 500ms opening
+budget, minimum 2s dwell, slot drain cutoff, stable synthetic source
+identity and exact both-product readiness are prerequisites. A separate
+post-seal assertion reconciles the in-process readiness observation to
+the independently bracketed archive readiness and rejects a run ending
+before the final window reserve. Tests include a short dwell, drain leak,
+gapped/switched source, and wrong-mode launcher refusal.
+
+The now-available 35s fixture uses the guarded collector and real
+archive/process evidence, but does not yet exercise any window over its
+actual TAP. The real launcher and 1800s policy are unchanged. Next, wire
+a single bounded segmented client against that TAP, collect broadcaster
+open/close anchors independently, and on failure revoke with process and
+socket cleanup. No simulated time may be reported as a real 30m run.
+Rollback by reverting this development-only checkpoint.
+
+Local evidence: four schedule/collector tests and repository Ruff passed.

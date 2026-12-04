@@ -22,6 +22,7 @@ COLLECTOR = ROOT / "scripts/p0e_quarantine_collector.mjs"
 MOCK = ROOT / "tests/q292_dual_source_mock.mjs"
 PRODUCTS = {"BTC-USD", "ETH-USD"}
 DURATION = 180
+F4_SEGMENTED_FIXTURE_DURATION = 35
 
 
 class PreflightRejected(ValueError):
@@ -139,7 +140,11 @@ def coverage(root, m, duration, *, fixture_clock=None):
 def assess(root, pin, *, fixture=False, duration=DURATION, fixture_clock=None):
     need(fixture_clock is None or fixture is True, "F4_FIXTURE_ONLY")
     need(
-        (fixture and duration == 15) or (not fixture and duration == DURATION),
+        (fixture and (
+            duration == 15 or (
+                duration == F4_SEGMENTED_FIXTURE_DURATION and fixture_clock is not None
+            )
+        )) or (not fixture and duration == DURATION),
         "DURATION_POLICY",
     )
     witness = verify(root, pin, fixture=fixture)
@@ -180,13 +185,25 @@ def assess(root, pin, *, fixture=False, duration=DURATION, fixture_clock=None):
     }
 
 
-def capture(work, *, fixture=False, observer=None, f4_fixture_guard=False):
+def capture(
+    work, *, fixture=False, observer=None, f4_fixture_guard=False,
+    f4_segmented_fixture=False,
+):
     """Private scratch only; no caller-controlled public endpoint or duration."""
     need(not f4_fixture_guard or fixture is True, "F4_FIXTURE_ONLY")
+    need(
+        type(f4_segmented_fixture) is bool
+        and (
+            not f4_segmented_fixture or (fixture is True and f4_fixture_guard is True)
+        ),
+        "F4_SEGMENTED_FIXTURE_ONLY",
+    )
     work = Path(work)
     need(work.is_absolute() and not work.exists() and work.parent.is_dir(), "WORK")
     need(not any(p.is_symlink() for p in work.parents), "WORK_PATH")
     duration = 15 if fixture else DURATION
+    if f4_segmented_fixture:
+        duration = F4_SEGMENTED_FIXTURE_DURATION
     raw_cap, archive_cap = budgets(duration)
     need(shutil.disk_usage(work.parent).free >= DISK_RESERVE + archive_cap + GIB,
          "DISK_PREFLIGHT")
