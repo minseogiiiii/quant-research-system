@@ -98,7 +98,7 @@ jobs:
               test_p0f4_segment_ledger test_p0f4_segments_loopback \
               test_p0f4_capacity test_v36_2_sse_backpressure \
               test_p0f4_guarded_fixture test_p0f4_fixture_schedule \
-              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver test_p0f4_supervisor test_p0f4_supervised_audit test_p0e4_quarantine_audit test_p0f4_supervised_gateway test_p0f4_supervised_entry
+              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver test_p0f4_supervisor test_p0f4_supervised_audit test_p0e4_quarantine_audit test_p0f4_supervised_gateway test_p0f4_supervised_entry test_p0f4_dispatch_contract
           ' bash "$(id -un)" "$(command -v python)"
       - uses: actions/upload-artifact@v4
         with:

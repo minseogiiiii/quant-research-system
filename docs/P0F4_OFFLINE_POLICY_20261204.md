@@ -632,3 +632,29 @@ and add the explicitly bounded one-use orchestration entry, confirm the
 operative scope/host, and only then run one 30-minute public attempt if
 permitted. Revert the composition commit to roll back; never remove
 existing reservation markers or raw quarantine evidence.
+
+## Verified composed entry and bounded dispatch decision
+
+Entrypoint run 47396595722/job 145263649921 passed 116 isolated tests
+on `53a6b3f3ef4efa45a75b21888edd8ea201bb7d2f`. The composed dry-run
+reported zero attempts started, no authorization and the exact evidence
+SHA-256 `f82bf7c06485c3874ae9d6155264bb9c78019896961e991ecc3cb80d57ecdb49`.
+The downloaded fixture ZIP 15873312231 also independently matched
+`cd3f59fa1e8363cd8f0f542dad80eb0db3ce90ea9a90b9a99e1b838335396b6a`:
+40.042378896s ready, seven synthetic slots, 20 matches per product.
+
+The dispatch contract rejects an altered runtime SHA, forged proof
+reference, expanded scope or rerun. On the fixed development branch,
+only a new single-parent commit adding the approval descriptor can
+qualify; it cannot carry any runtime or workflow edits. The exact
+runtime must match an independently reviewed CI record. Before starting
+a child, a future dispatcher must use a successful create-once remote
+ref to prevent cross-run duplication on ephemeral hosts, in addition to
+the process-local persistent scope record. An absent, conflicting or
+ambiguous response fails closed and is never retried. Tests use in-memory
+remote responses and no GitHub write API. No public trigger, authorization
+descriptor, GitHub lock ref, or market run was created by this commit.
+Next attach the actual GitHub runner adapter to this scope and verify it
+in dry-run mode, then evaluate whether the user-approved one-time public
+validation can be armed on the exact candidate. Revert the development
+commit to remove this dispatch contract.
