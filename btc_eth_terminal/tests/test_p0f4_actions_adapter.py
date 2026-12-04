@@ -17,7 +17,7 @@ from p0f4_actions_adapter import (
     reviewed_zip,
     runner_plan,
 )
-from p0f4_dispatch_contract import ARM_PATH, LOCK_PREFIX
+from p0f4_dispatch_contract import LOCK_PREFIX, approval_path
 from p0f4_offline_policy import PolicyRejected
 from p0f4_one_shot import DEVELOPMENT_REF, REPOSITORY
 from test_p0f4_dispatch_contract import DOC, EVENT, PROOF
@@ -71,9 +71,11 @@ class ActionsAdapterTests(unittest.TestCase):
             repo.mkdir()
             git(repo, "init", "-q")
             (repo / "original").write_text("kept")
+            old = repo / ".github/release-evidence/p0f4-30m-approval.json"
+            old.parent.mkdir(parents=True)
+            old.write_text("retained historical approval")
             baseline = commit(repo)
-            arm = repo / ARM_PATH
-            arm.parent.mkdir(parents=True)
+            arm = repo / approval_path(DOC["scope_id"])
             arm.write_text(json.dumps(DOC | {"runtime_head": baseline}))
             event_head = commit(repo)
             event_data = root / "event.json"

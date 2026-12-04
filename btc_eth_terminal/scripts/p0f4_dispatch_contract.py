@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from independent_soak_replay import strict_json
@@ -16,7 +17,8 @@ from p0f4_one_shot import (
     verify_reservation,
 )
 
-ARM_PATH = ".github/release-evidence/p0f4-30m-approval.json"
+ARM_PATH_PREFIX = ".github/release-evidence/p0f4-30m-approval-"
+ARM_PATH_PATTERN = re.compile(re.escape(ARM_PATH_PREFIX) + r"[a-f0-9]{64}\.json")
 LOCK_PREFIX = "refs/heads/qualification/p0f4-consumed/"
 REVIEWED_SCHEMA = "p0f4_single_public_read_only_v1"
 FIELDS = {
@@ -48,6 +50,11 @@ class DispatchPlan:
     event_head: str
     lock_ref: str
     run_id: int
+
+
+def approval_path(scope_id):
+    need(isinstance(scope_id, str) and HEX64.fullmatch(scope_id), "DISPATCH_SCOPE_ID")
+    return ARM_PATH_PREFIX + scope_id + ".json"
 
 
 def plan_dispatch(
@@ -94,7 +101,7 @@ def plan_dispatch(
         and HEX40.fullmatch(event["after"])
         and event["after"] != event["before"]
         and tuple(parents_of_arm) == (reviewed.runtime_head,)
-        and tuple(path_changes) == (("A", ARM_PATH),),
+        and tuple(path_changes) == (("A", approval_path(doc["scope_id"])),),
         "DISPATCH_EVENT",
     )
     envelope = Envelope(

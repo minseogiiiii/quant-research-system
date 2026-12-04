@@ -783,3 +783,22 @@ partial first window without replaying or claiming the missing real
 fault. There are no configuration or threshold changes, credentials,
 or retries of any kind. Next verify the CI evidence. Revert the test
 commit to roll back the regression; leave the consumed public lock intact.
+
+## Verified active-stream fail-closed proof; prepare a distinct approval slot
+
+Active-window fault run 47407718494/job 145302622480 passed 131 isolated
+tests on `522c6714c798153bb512e4ce0a33703beaf7ca93`. Both first-window
+local SSE peers were active at injection, earlier prices and cursors
+were revoked for both products, and the synthetic child was reaped.
+No window or public capture was certified. Historical run 47403518348
+remains failed with unknown underlying cause; no automatic retry is allowed.
+
+The one-shot workflow now accepts only a newly added descriptor with the
+scope digest in its filename, and validates that filename against the
+document's scope ID. Its create-once ref still uses the same digest.
+A new approved attempt can be reviewed without editing or deleting the
+historical descriptor/reference. No new descriptor, reservation, or
+capture is created by this code change. A subsequent live attempt
+requires fresh authorization and exact successful CI for its parent.
+Revert the development commit to remove this change; do not modify the
+old approval or consumed reference.

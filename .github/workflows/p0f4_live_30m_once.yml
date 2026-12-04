@@ -2,7 +2,7 @@ name: P0-F4 one-shot 30m public read-only qualification
 on:
   push:
     branches: ['development/p0f4-offline-policy-20261204']
-    paths: ['.github/release-evidence/p0f4-30m-approval.json']
+    paths: ['.github/release-evidence/p0f4-30m-approval-*.json']
 concurrency:
   group: p0f4-one-public-readonly
   cancel-in-progress: false

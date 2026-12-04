@@ -3,9 +3,9 @@ import unittest
 from unittest.mock import Mock
 
 from p0f4_dispatch_contract import (
-    ARM_PATH,
     REVIEWED_SCHEMA,
     ReviewedEntry,
+    approval_path,
     claim_dispatch_ref,
     plan_dispatch,
 )
@@ -38,6 +38,8 @@ EVENT = {
     "before": HEAD,
     "after": ARMED,
 }
+
+ARM_PATH = approval_path(DOC["scope_id"])
 
 
 def plan(doc=None, **overrides):
@@ -76,6 +78,7 @@ class DispatchTests(unittest.TestCase):
                 "DISPATCH_EVENT",
             ),
             ({"path_changes": [("M", ARM_PATH)]}, "DISPATCH_EVENT"),
+            ({"path_changes": [("A", approval_path("f" * 64))]}, "DISPATCH_EVENT"),
             ({"parents_of_arm": (HEAD, "f" * 40)}, "DISPATCH_EVENT"),
             ({"run_attempt": 2}, "ATTEMPT_RUN_ATTEMPT"),
             ({"now_s": 150}, "ATTEMPT_EXPIRED_OR_EARLY"),

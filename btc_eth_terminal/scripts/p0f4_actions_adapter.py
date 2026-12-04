@@ -13,7 +13,12 @@ from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from independent_soak_replay import strict_json
-from p0f4_dispatch_contract import ARM_PATH, LOCK_PREFIX, ReviewedEntry, plan_dispatch
+from p0f4_dispatch_contract import (
+    ARM_PATH_PATTERN,
+    LOCK_PREFIX,
+    ReviewedEntry,
+    plan_dispatch,
+)
 from p0f4_offline_policy import PolicyRejected, exact_int, need
 from p0f4_one_shot import DEVELOPMENT_REF, HEX40, HEX64, REPOSITORY
 
@@ -97,8 +102,14 @@ def runner_plan(checkout, event_file, env, reviewed, *, now_s):
     parents = git("show", "-s", "--format=%P", head).decode("ascii").split()
     need(len(parents) == 1, "ACTIONS_EVENT_PARENTS")
     edits = git("diff", "--name-status", "--no-renames", "-z", parents[0], head)
-    need(edits == b"A\0" + ARM_PATH.encode() + b"\0", "ACTIONS_EVENT_EDITS")
-    object_ref = f"{head}:{ARM_PATH}"
+    fields = edits.split(b"\0")
+    need(
+        len(fields) == 3 and fields[0] == b"A" and fields[2] == b"",
+        "ACTIONS_EVENT_EDITS",
+    )
+    added_path = fields[1].decode("ascii")
+    need(ARM_PATH_PATTERN.fullmatch(added_path), "ACTIONS_APPROVAL_PATH")
+    object_ref = f"{head}:{added_path}"
     exact_int(int(git("cat-file", "-s", object_ref)), 1, 4096, "ACTIONS_SCOPE_BLOB")
     raw = git("show", object_ref)
     with event_file.open("rb") as stream:
@@ -110,7 +121,7 @@ def runner_plan(checkout, event_file, env, reviewed, *, now_s):
         raw,
         reviewed=reviewed,
         event=event,
-        path_changes=(("A", ARM_PATH),),
+        path_changes=(("A", added_path),),
         parents_of_arm=parents,
         run_id=int(env["GITHUB_RUN_ID"]),
         run_attempt=int(env["GITHUB_RUN_ATTEMPT"]),
