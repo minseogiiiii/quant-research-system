@@ -547,3 +547,29 @@ does not admit any archive on its own. Revert the development
 commit to remove this supervision path. Next implement the distinct
 1800s archive/replay assessor and real-clock slot composition before
 a one-shot operational launch.
+
+## Verified supervisor and supervised 1800s archive qualification
+
+Owned-process supervisor run 47386987860/job 145229836737 passed 96
+network-isolated tests on `fa3a0bea486c91f8e3e9b42e70ded61adc9dcc29`.
+The independently downloaded ZIP 15868416982 matched SHA-256
+`c52a0b27b2c0749af88e19053c3a256eb0656133ae3dca16503cb1d7c23a7217`.
+Synthetic fixture: 40.032924214s ready, seven windows, 19 exact states
+per product, 324 messages and 157,697 encoded bytes.
+
+A separate 1800s archive assessor pins the supervised producer marker,
+exact public source/products/channels, no gaps or reconnects, permanent
+quarantine, the strict 500 MB limits, and clean timed shutdown. It reuses
+the three independent replay witnesses and verifies exact TAP bytes,
+event counts and final book digests. It also reconciles the native
+parent/receiver clocks, minimum sustained TAP coverage and both-product
+trade and book coverage. A 180s or fixture receipt cannot qualify it.
+The original short/fixture audit explicitly rejects supervised manifests
+and retains its original duration gate. New tests include 1800s of
+synthetic receiver timestamp arithmetic without waiting or claiming market
+data. No archive is admitted and no live run or order is enabled.
+
+Revert this development commit to remove the separate assessor. Next bind
+the production seven-slot lease schedule to the real read-only gateway;
+only then compose it with the receiver, supervisor and assessor using
+a separate bounded one-shot launch contract.

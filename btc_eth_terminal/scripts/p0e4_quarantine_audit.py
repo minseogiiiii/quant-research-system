@@ -14,6 +14,8 @@ VARIANT = "P0E_QUARANTINE_EPOCH_WRITER"
 MAX_MANIFEST = 1_000_000
 MAX_BYTES = 1024**3
 MAX_MESSAGES = 200_000
+SUPERVISED_SECONDS = 1800
+SUPERVISED_BYTES = 500_000_000
 
 
 def need(ok, reason):
@@ -35,7 +37,16 @@ def pinned(path, size, pin):
 
 
 def verify(root, pin, *, fixture):
-    """Only completed, bounded, sealed candidates on a trusted local volume."""
+    """Existing short/fixture audit; the real preflight remains capped at 180s."""
+    return _verify(root, pin, fixture=fixture, supervised=False)
+
+
+def verify_supervised_30m(root, pin):
+    """Distinct fixed read-only quarantine audit, never a launch or admission."""
+    return _verify(root, pin, fixture=False, supervised=True)
+
+
+def _verify(root, pin, *, fixture, supervised):
     root = Path(root)
     need(
         root.is_absolute() and root.is_dir()
@@ -86,11 +97,15 @@ def verify(root, pin, *, fixture):
         and all(c["integrity_fault"] is True for c in connections[:-1]),
         "FAULT_INVENTORY",
     )
+    if supervised:
+        verify_supervised_metadata(m)
+    else:
+        need("p0f4_supervised_duration" not in m, "SUPERVISED_SCOPE")
     ready = [c["first_ready_utc"] for c in connections if c["became_ready"]]
     need(
         bool(ready) and m["capture_window_start_ready_utc"] == ready[0]
         and m["capture_window_target_seconds"] == m["required_duration_seconds"]
-        and (fixture or 15 <= m["required_duration_seconds"] <= 180)
+        and (supervised or fixture or 15 <= m["required_duration_seconds"] <= 180)
         and parse_utc(m["sampled_from_utc"]) <= parse_utc(ready[0])
         <= parse_utc(m["finished_at_utc"]),
         "READY_CLOCK",
@@ -215,7 +230,10 @@ def verify(root, pin, *, fixture):
     return {
         "schema": "p0e4_quarantine_witness_v1", "manifest_sha256": pin,
         "source_kind": (
-            "SYNTHETIC_TEST_ONLY" if fixture else "DECLARED_PUBLIC_PREFLIGHT"
+            "SYNTHETIC_TEST_ONLY" if fixture else (
+                "DECLARED_PUBLIC_SUPERVISED_30M" if supervised
+                else "DECLARED_PUBLIC_PREFLIGHT"
+            )
         ),
         "messages": m["messages"], "epochs": len(connections), "chunks": len(chunks),
         "rejected_raw_receipts": rejected, "book_sha256": final,
@@ -223,3 +241,37 @@ def verify(root, pin, *, fixture):
         "market_authentication_verified": False, "research_admitted": False,
         "five_hour_approved": False, "orders_enabled": False,
     }
+
+
+def verify_supervised_metadata(m):
+    chunks = m["chunks"]
+    need(
+        type(m.get("p0f4_supervised_duration")) is int
+        and m["p0f4_supervised_duration"] == SUPERVISED_SECONDS
+        and type(m["required_duration_seconds"]) is int
+        and m["required_duration_seconds"] == SUPERVISED_SECONDS
+        and m["source"] == "wss://advanced-trade-ws.coinbase.com"
+        and m["products"] == ["BTC-USD", "ETH-USD"]
+        and m["subscribed_channels"] == ["level2", "market_trades", "heartbeats"]
+        and m["finish_reason"] == "DURATION_REACHED"
+        and len(m["connections"]) == 1
+        and m["connections"][0]["integrity_fault"] is False
+        and m["faults"] == []
+        and type(m["total_reconnects"]) is int and m["total_reconnects"] == 0
+        and m["complete_sequence_per_connection"] is True
+        and m["all_connections_have_snapshots"] is True,
+        "SUPERVISED_SCOPE",
+    )
+    limits = m["rolling_policy"]
+    tel = m["resource_telemetry"]
+    need(
+        type(m["bytes"]) is int and 0 < m["bytes"] <= SUPERVISED_BYTES
+        and 0 < sum(c["archived_line_bytes"] for c in chunks) <= SUPERVISED_BYTES
+        and all(type(v) is int and v == SUPERVISED_BYTES for v in (
+            limits["raw_budget_bytes"], limits["archived_jsonl_budget_bytes"],
+            tel["archive_budget_bytes"],
+        ))
+        and type(tel["disk_reserve_bytes"]) is int
+        and tel["disk_reserve_bytes"] == 4 * 1024**3,
+        "SUPERVISED_CAPS",
+    )

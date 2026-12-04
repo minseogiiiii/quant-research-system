@@ -187,6 +187,7 @@ function writer(o){
    'PUBLIC_WEBSOCKET_NO_SIGNED_EXCHANGE_ATTESTATION',products:['BTC-USD','ETH-USD'],
   subscribed_channels:['level2','market_trades','heartbeats'],producer_release:'v20_multiday_bounded',
   synthetic_fixture:o.synthetic,...(o.synthetic?{synthetic_fixture_never_admit:true}:{}),
+  ...(o.supervisedThirty?{p0f4_supervised_duration:1800}:{}),
   production_candidate_never_admit:true,ready_for_research:false,orders_enabled:false,
   strategy_execution_enabled:false,executable_alpha_verified:false,point_in_time_historical_availability_verified:false,
   status:'CAPTURE_INCOMPLETE_OR_INVALID',complete_sequence_per_connection:false,
