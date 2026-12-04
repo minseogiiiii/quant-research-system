@@ -5,6 +5,7 @@ from __future__ import annotations
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import ProxyHandler, build_opener
 
@@ -12,11 +13,13 @@ from p0f2_live_observer import compare
 from p0f3_http_sse import (
     MAX_ROWS,
     MAX_STREAM_BYTES,
+    GatewayRejected,
     GatewayWitness,
     digest,
     frame,
     verify_http_version,
 )
+from p0f4_failure_diagnostics import SAFE_CODES
 from p0f4_fixture_schedule import OFFSETS, OPEN_SLOP_NS, WINDOW_SECONDS, FixtureSchedule
 from p0f4_guarded_fixture import GuardedTap
 from p0f4_offline_policy import NS, PRODUCTS, PolicyRejected, need
@@ -95,7 +98,9 @@ class SegmentedGateway(GatewayWitness):
 
     def checkpoint(self):
         failure = self.failure.get("segments")
-        need(failure is None, failure or "SEGMENT_CLIENT")
+        if failure is not None:
+            # Coordinator stored a final, allowlisted code, not a need() suffix.
+            raise PolicyRejected(failure)
 
     def wait_until(self, goal):
         while time.monotonic_ns() < goal:
@@ -104,6 +109,16 @@ class SegmentedGateway(GatewayWitness):
             self.stop.wait(min(0.015, max(0, (goal - time.monotonic_ns()) / NS)))
 
     def peer(self, product, session, opened, seen):
+        try:
+            return self.read_peer(product, session, opened, seen)
+        except TimeoutError:
+            raise PolicyRejected("P0F4_SEGMENT_PEER_SOCKET_TIMEOUT") from None
+        except URLError as exc:
+            if isinstance(exc.reason, TimeoutError):
+                raise PolicyRejected("P0F4_SEGMENT_PEER_SOCKET_TIMEOUT") from None
+            raise
+
+    def read_peer(self, product, session, opened, seen):
         opener = build_opener(ProxyHandler({}))
         query = urlencode({"product": product})
         sse, http = [], []
@@ -280,8 +295,14 @@ class SegmentedGateway(GatewayWitness):
             self.verify_windows()
             self.complete.set()
         except Exception as exc:
+            if isinstance(exc, TimeoutError):
+                reason = "P0F4_SEGMENT_PEER_DEADLINE"
+            elif isinstance(exc, (PolicyRejected, GatewayRejected)):
+                reason = str(exc)
+            else:
+                reason = ""
             self.failure["segments"] = (
-                str(exc) if isinstance(exc, PolicyRejected) else (type(exc).__name__)
+                reason if reason in SAFE_CODES else "P0F4_SEGMENT_CLIENT"
             )
 
     def drain(self, engine):
