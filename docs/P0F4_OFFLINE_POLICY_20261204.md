@@ -683,3 +683,31 @@ launch descriptor, or market run was created. After CI, attach a separate
 dev-only workflow with no default arming and validate its plan before
 considering the one approved public test. Revert this commit to remove
 the adapter and its receipt step.
+
+## Runner verification and dormant public workflow
+
+Adapter run 47401915545/job 145282276288 passed 123 network-isolated
+tests on `d07452f878c8085f3c76c34a0dc573f0bb8b40bf`.
+The independent dry-proof ZIP 15875994933 matched
+`9e0b3f5a7198166524b4c2de529ef1bf1c8709500300a324aec124d997216444`
+and carried proof `73a239daaa11c1c1729d209f53e71e68b16e7e7e3a184a798c5f0d75f14512fb`.
+The fixture ZIP 15878282475 independently matched
+`c60a1c2b7ebc41cc2832f36532283f5bdc3ed674d639a14a858d9605747136da`.
+No market run was enabled.
+
+The dev-only one-shot workflow is dormant unless a new single-parent
+push on the exact development branch adds the approval file and nothing
+else. Its runner checks actual Git ancestry and fetches the successful
+first-attempt offline workflow and official proof artifact for that exact
+parent. It recomputes checkout, host and artifact proof, then performs
+one create-only persistent reference claim before running. The Actions
+token is never passed to the receiver. Only the sanitized qualification
+receipt uploads; no raw records, work paths or credentials. Failure
+reports the stage but does not retry. The workflow has no schedule,
+dispatch button, production target, or ability to approve a 5-hour run.
+
+No approval file is added in this commit. The next allowed transition is
+to verify the offline CI and exact proof, confirm the existing one-time
+scope, then add the approval descriptor alone when it is safe to arm.
+Revert the development commit to disable the dormant workflow; never
+delete a consumed reference to create another attempt.

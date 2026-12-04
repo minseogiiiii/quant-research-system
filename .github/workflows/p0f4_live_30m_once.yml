@@ -1,0 +1,52 @@
+name: P0-F4 one-shot 30m public read-only qualification
+on:
+  push:
+    branches: ['development/p0f4-offline-policy-20261204']
+    paths: ['.github/release-evidence/p0f4-30m-approval.json']
+concurrency:
+  group: p0f4-one-public-readonly
+  cancel-in-progress: false
+permissions:
+  actions: read
+  contents: write
+jobs:
+  bounded-public-capture:
+    if: github.run_attempt == 1 && github.repository == 'minseogiiiii/quant-research-system'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    env:
+      PYTHONPATH: btc_eth_terminal/backend:btc_eth_terminal/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.before }}
+          path: .p0f4-runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a3fc0dd4cf99014f8b08f60523929516fe355ea4
+          path: .p0f4-reference
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact single-use scope and run once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          python btc_eth_terminal/scripts/p0f4_actions_live_once.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0f4-30m-public-aggregate
+          path: ${{ runner.temp }}/p0f4-live-result/receipt.json
+          if-no-files-found: ignore
+          retention-days: 30
