@@ -1,4 +1,5 @@
 """BTC/ETH spot strategy qualification and automated PAPER fills. No order transport."""
+
 from __future__ import annotations
 
 import argparse
@@ -51,9 +52,16 @@ def read_bars(path, step):
         for row in reader:
             if len(bars) >= MAX_ROWS or set(row) != set(HEADER):
                 raise ValueError("BAR_LIMIT_OR_SCHEMA")
-            b = Bar(int(row["ts"]), row["product"], float(row["open"]), float(row["close"]))
-            if (b.ts <= 0 or b.product not in PRODUCTS
-                    or not all(math.isfinite(x) and 1e-8 <= x <= 1e9 for x in (b.open, b.close))):
+            b = Bar(
+                int(row["ts"]), row["product"], float(row["open"]), float(row["close"])
+            )
+            if (
+                b.ts <= 0
+                or b.product not in PRODUCTS
+                or not all(
+                    math.isfinite(x) and 1e-8 <= x <= 1e9 for x in (b.open, b.close)
+                )
+            ):
                 raise ValueError("INVALID_BAR")
             if bars and (b.product != bars[-1].product or b.ts != bars[-1].ts + step):
                 raise ValueError("PRODUCT_CHANGE_OR_DUPLICATE_OR_GAP")
@@ -71,14 +79,25 @@ def fingerprint(bars):
 
 
 def cost_rate(fee, spread, slip, stress=1):
-    if not all(math.isfinite(x) and 0 <= x <= 500 for x in (fee, spread, slip)) or fee <= 0:
+    if (
+        not all(math.isfinite(x) and 0 <= x <= 500 for x in (fee, spread, slip))
+        or fee <= 0
+    ):
         raise ValueError("INVALID_COST_ASSUMPTIONS")
     return (fee + spread / 2 + slip) * stress / 10_000
 
 
 def position():
-    return {"cash": CAPITAL, "units": 0.0, "peak": CAPITAL, "max_dd": 0.0,
-            "halted": False, "open_ts": None, "trips": 0, "costs": 0.0}
+    return {
+        "cash": CAPITAL,
+        "units": 0.0,
+        "peak": CAPITAL,
+        "max_dd": 0.0,
+        "halted": False,
+        "open_ts": None,
+        "trips": 0,
+        "costs": 0.0,
+    }
 
 
 def liquidation_equity(s, price, rate):
@@ -121,8 +140,15 @@ def pulse(bars, i, window, s, rate, *, baseline=False, last=False):
         s["costs"] += fill[2]
     equity = update_risk(s, b.close, rate)
     if fill:
-        return {"ts": b.ts, "side": fill[0], "units": fill[1], "reference_open": b.open,
-                "fees_spread_slippage": fill[2], "mode": "PAPER", "equity": equity}
+        return {
+            "ts": b.ts,
+            "side": fill[0],
+            "units": fill[1],
+            "reference_open": b.open,
+            "fees_spread_slippage": fill[2],
+            "mode": "PAPER",
+            "equity": equity,
+        }
     return None
 
 
@@ -130,8 +156,13 @@ def simulate(bars, lo, hi, window, rate, *, baseline=False):
     s = position()
     for i in range(lo, hi):
         pulse(bars, i, window, s, rate, baseline=baseline, last=i == hi - 1)
-    return {"net_return": s["cash"] / CAPITAL - 1, "max_drawdown": s["max_dd"],
-            "round_trips": s["trips"], "halted": s["halted"], "cost": s["costs"]}
+    return {
+        "net_return": s["cash"] / CAPITAL - 1,
+        "max_drawdown": s["max_dd"],
+        "round_trips": s["trips"],
+        "halted": s["halted"],
+        "cost": s["costs"],
+    }
 
 
 def qualify(bars, step, fee, spread, slip):
@@ -140,31 +171,58 @@ def qualify(bars, step, fee, spread, slip):
     n = len(bars)
     rate = cost_rate(fee, spread, slip)
     train_end, fold_end = n // 2, n * 3 // 4
-    training = {w: simulate(bars, max(WINDOWS) + 1, train_end, w, rate * 2) for w in WINDOWS}
-    eligible = [w for w in WINDOWS if not training[w]["halted"]
-                and training[w]["round_trips"] >= MIN_VALIDATION_ROUND_TRIPS]
-    selected = max(eligible, key=lambda w: (training[w]["net_return"], -w), default=None)
+    training = {
+        w: simulate(bars, max(WINDOWS) + 1, train_end, w, rate * 2) for w in WINDOWS
+    }
+    eligible = [
+        w
+        for w in WINDOWS
+        if not training[w]["halted"]
+        and training[w]["round_trips"] >= MIN_VALIDATION_ROUND_TRIPS
+    ]
+    selected = max(
+        eligible, key=lambda w: (training[w]["net_return"], -w), default=None
+    )
     folds = []
     if selected is not None:
         for lo, hi in ((train_end, fold_end), (fold_end, n)):
             normal = simulate(bars, lo, hi, selected, rate)
             stressed = simulate(bars, lo, hi, selected, rate * 2)
             benchmark = simulate(bars, lo, hi, selected, rate * 2, baseline=True)
-            folds.append({
-                "from_ts": bars[lo].ts, "thru_ts": bars[hi - 1].ts,
-                "normal": normal, "double_cost": stressed, "matched_budget_hold": benchmark,
-                "pass": (not normal["halted"] and not stressed["halted"]
-                         and normal["net_return"] > 0
-                         and stressed["net_return"] > max(0, benchmark["net_return"])
-                         and stressed["round_trips"] >= MIN_VALIDATION_ROUND_TRIPS),
-            })
-    verdict = "PAPER_ELIGIBLE" if folds and all(f["pass"] for f in folds) else "REJECTED"
+            folds.append(
+                {
+                    "from_ts": bars[lo].ts,
+                    "thru_ts": bars[hi - 1].ts,
+                    "normal": normal,
+                    "double_cost": stressed,
+                    "matched_budget_hold": benchmark,
+                    "pass": (
+                        not normal["halted"]
+                        and not stressed["halted"]
+                        and normal["net_return"] > 0
+                        and stressed["net_return"] > max(0, benchmark["net_return"])
+                        and stressed["round_trips"] >= MIN_VALIDATION_ROUND_TRIPS
+                    ),
+                }
+            )
+    verdict = (
+        "PAPER_ELIGIBLE" if folds and all(f["pass"] for f in folds) else "REJECTED"
+    )
     return {
-        "policy": POLICY, "mode": "PAPER_ONLY", "verdict": verdict, "real_orders_enabled": False,
-        "source": "CALLER_SUPPLIED_NOT_ATTESTED", "product": bars[0].product,
-        "count": n, "dataset_sha256": fingerprint(bars), "through_ts": bars[-1].ts,
-        "bar_seconds": step, "cost_bps": [fee, spread, slip], "window": selected,
-        "train_end_ts": bars[train_end - 1].ts, "training_at_double_cost": {str(k): v for k, v in training.items()},
+        "policy": POLICY,
+        "mode": "PAPER_ONLY",
+        "verdict": verdict,
+        "real_orders_enabled": False,
+        "source": "CALLER_SUPPLIED_NOT_ATTESTED",
+        "product": bars[0].product,
+        "count": n,
+        "dataset_sha256": fingerprint(bars),
+        "through_ts": bars[-1].ts,
+        "bar_seconds": step,
+        "cost_bps": [fee, spread, slip],
+        "window": selected,
+        "train_end_ts": bars[train_end - 1].ts,
+        "training_at_double_cost": {str(k): v for k, v in training.items()},
         "holdout_folds": folds,
     }
 
@@ -182,14 +240,27 @@ def paper(bars, report, db):
         raise ValueError("QUALIFICATION_MISMATCH")
     rid = digest(expected)
     with sqlite3.connect(db, timeout=5) as conn:
-        conn.execute("CREATE TABLE IF NOT EXISTS checkpoint (id INTEGER PRIMARY KEY CHECK(id=1), "
-                     "rid TEXT NOT NULL, count INTEGER NOT NULL, sha TEXT NOT NULL, state TEXT NOT NULL)")
-        conn.execute("CREATE TABLE IF NOT EXISTS fills (ts INTEGER PRIMARY KEY, body TEXT NOT NULL)")
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS checkpoint ("
+            "id INTEGER PRIMARY KEY CHECK(id=1), "
+            "rid TEXT NOT NULL, count INTEGER NOT NULL, "
+            "sha TEXT NOT NULL, state TEXT NOT NULL)"
+        )
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS fills ("
+            "ts INTEGER PRIMARY KEY, body TEXT NOT NULL)"
+        )
         conn.execute("BEGIN IMMEDIATE")
-        old = conn.execute("SELECT rid,count,sha,state FROM checkpoint WHERE id=1").fetchone()
+        old = conn.execute(
+            "SELECT rid,count,sha,state FROM checkpoint WHERE id=1"
+        ).fetchone()
         if old:
             saved_id, at, sha, raw = old
-            if saved_id != rid or not n <= at <= len(bars) or sha != fingerprint(bars[:at]):
+            if (
+                saved_id != rid
+                or not n <= at <= len(bars)
+                or sha != fingerprint(bars[:at])
+            ):
                 raise ValueError("PAPER_HISTORY_CHANGED")
             s = json.loads(raw)
         else:
@@ -198,13 +269,24 @@ def paper(bars, report, db):
         for i in range(at, len(bars)):
             fill = pulse(bars, i, report["window"], s, rate)
             if fill:
-                conn.execute("INSERT INTO fills VALUES (?,?)", (fill["ts"], stable(fill)))
+                conn.execute(
+                    "INSERT INTO fills VALUES (?,?)", (fill["ts"], stable(fill))
+                )
                 fills += 1
-        conn.execute("INSERT OR REPLACE INTO checkpoint VALUES (1,?,?,?,?)",
-                     (rid, len(bars), fingerprint(bars), stable(s)))
-    return {"mode": "PAPER_ONLY", "real_orders_enabled": False, "qualification_sha256": rid,
-            "appended_bars": len(bars) - at, "new_fills": fills, "through_ts": bars[-1].ts,
-            "equity": liquidation_equity(s, bars[-1].close, rate), "risk_halted": s["halted"]}
+        conn.execute(
+            "INSERT OR REPLACE INTO checkpoint VALUES (1,?,?,?,?)",
+            (rid, len(bars), fingerprint(bars), stable(s)),
+        )
+    return {
+        "mode": "PAPER_ONLY",
+        "real_orders_enabled": False,
+        "qualification_sha256": rid,
+        "appended_bars": len(bars) - at,
+        "new_fills": fills,
+        "through_ts": bars[-1].ts,
+        "equity": liquidation_equity(s, bars[-1].close, rate),
+        "risk_halted": s["halted"],
+    }
 
 
 def main():
@@ -220,7 +302,9 @@ def main():
     p.add_argument("report")
     p.add_argument("sqlite")
     p.add_argument("--watch-seconds", type=int, default=0)
-    p.add_argument("--stop-file", type=Path, help="Stop before reading new bars when file exists")
+    p.add_argument(
+        "--stop-file", type=Path, help="Stop before reading new bars when file exists"
+    )
     a = parser.parse_args()
     try:
         if a.action == "qualify":
@@ -234,8 +318,16 @@ def main():
         seen = None
         while True:
             if a.stop_file and a.stop_file.exists():
-                print(stable({"mode": "PAPER_ONLY", "status": "MANUAL_STOP",
-                              "real_orders_enabled": False}), flush=True)
+                print(
+                    stable(
+                        {
+                            "mode": "PAPER_ONLY",
+                            "status": "MANUAL_STOP",
+                            "real_orders_enabled": False,
+                        }
+                    ),
+                    flush=True,
+                )
                 return 0
             stat = Path(a.csv).stat()
             version = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
@@ -253,7 +345,9 @@ def main():
                 return 0
             time.sleep(a.watch_seconds)
     except (ValueError, TypeError, OSError, KeyError, sqlite3.Error) as exc:
-        print(stable({"error": str(exc), "real_orders_enabled": False}), file=sys.stderr)
+        print(
+            stable({"error": str(exc), "real_orders_enabled": False}), file=sys.stderr
+        )
         return 1
 
 
