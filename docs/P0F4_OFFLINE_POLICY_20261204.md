@@ -102,3 +102,26 @@ collect the HTTP/SSE digests through the real loopback gateway; exercise a
 compressed, explicitly non-live fixture plus load/cap negative controls
 without advancing 30-minute or 5-hour gates. Rollback by reverting this
 development-only commit. No production or research path was changed.
+
+## Seven-window loopback evidence
+
+Linux run 47319307850 on `543cd52b59216d2479a3afccfbebd44f13da77ac`
+passed the validator checks without connecting live. This next fixture uses
+the real v36 gateway over loopback and real engine publication for synthetic
+BTC/ETH books. It reuses F3 frame and exact-version checks. The publisher's
+start/end anchors come from the engine under its lock; clients do not choose
+them. Seven logical windows opened 14 real SSE sockets, matched 21 states per
+product against the publisher and versioned HTTP, and drained all slots.
+A one-field corruption failed the parity gate. After source stop both
+products' snapshots returned 503 and old versions/cursors returned 409.
+
+The gateway lifespan runs on an injected test clock without modifying any
+transport constant. Planned open/close/drain times passed to the checker
+are logical fixture times, not observed 240/120-second wall times. No
+Coinbase connection or long-run resource claim. The Linux job's isolated
+namespace explicitly enables only loopback for this test. Local loopback
+plus the five pure ledger tests passed (six total), as did repository Ruff.
+Next: qualify the stricter common byte/row/lag envelope at sustained and
+burst load, then join the real readiness clock and observation windows in
+the bounded offline runner. Roll back this test, workflow and documentation
+with a single development-branch revert.

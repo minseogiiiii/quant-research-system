@@ -46,12 +46,13 @@ jobs:
           ))
           print(make_plan(shutil.disk_usage(os.environ["RUNNER_TEMP"]).free))
           PY
-      - name: Run process and policy tests with no network
+      - name: Run offline tests with loopback only
         run: |
           sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
             test "$(ip -o link show | wc -l)" -eq 1
+            ip link set lo up
             sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
               test_p0f4_process_guard test_p0f4_offline_policy test_q296_c2_policy \
               test_p0f4_clock_bridge test_p0f4_capture_witness test_p0f_public_180s \
-              test_p0f4_segment_ledger
+              test_p0f4_segment_ledger test_p0f4_segments_loopback
           ' bash "$(id -un)" "$(command -v python)"
