@@ -371,3 +371,30 @@ step is a fixed production window lease/schedule contract that fits the
 20-second inter-slot cooldown, with offline dry-run of the launch arguments,
 scope, source identity and host admission. Revert this development commit
 to restore previous runtime rotation behavior.
+
+## Verified native-clock capture and production lease dry-run
+
+Native-clock run 47369238287/job 145167328870 passed 70 network-isolated
+tests on `4ff4631e1cabf4ad4262dce2f4d81e0c011f6f03`. The ZIP artifact
+15858854069 matched SHA-256
+`b62a2b7a7acc283b8db8ceb0d7cd305266ec0c6f55d0e8a81a67a036f6a2f363`.
+The joint synthetic path recorded 40.028326955s ready, seven windows,
+20 exact states per product, 324 messages and 157,697 encoded bytes.
+It verified all 14 native rotations and zero aborted sockets. Preflight
+now pins this exact aggregate and continues to reject weaker or unrelated
+claims. This does not authorize public runs.
+
+The offline 30-minute lease ledger freezes the existing 240/120s
+observation lengths. Each slot admits two single-use reservations keyed
+to the fixed source session, with a 2s open allowance, the existing 2s
+closing-anchor allowance, rotation at nominal close +8s, and a +15s
+drain deadline. It preserves 5s before each subsequent slot and 75s after
+the last drain before the 1,800s cutoff. A later slot cannot open before
+the prior slot's two measured expiries and zero active slots. Sample
+validation exercises clock edges, skipped or duplicate peers, early
+rotation and late drain without waiting 30 minutes or contacting Coinbase.
+
+No gateway hook for live leases or public launcher is enabled by this
+change. Next wire the lease contract to the actual gateway and source
+session in an isolated dry-run before arming any entry. Revert this
+development commit to roll back its lease plan and evidence pin.

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
+
 from p0f4_capacity import capacity, f3_projection
 from p0f4_fixture_receipt import verify_fixture_zip
 from p0f4_offline_policy import (
@@ -13,13 +15,14 @@ from p0f4_offline_policy import (
     make_plan,
     need,
 )
+from p0f4_window_lease import leases
 
 F3_ARTIFACT = 15822375061
-F4_ARTIFACT = 15851715077
-F4_RUN = 47352842364
+F4_ARTIFACT = 15858854069
+F4_RUN = 47369238287
 F4_ATTEMPT = 1
-F4_COMMIT = "79196e8aa7bedfe3fc5d59301520e9f35469f632"
-F4_ZIP = "254f7009f581fbae2f2fd5454d39531e88512a1303722eaa9d7eeb18ce2e0993"
+F4_COMMIT = "4ff4631e1cabf4ad4262dce2f4d81e0c011f6f03"
+F4_ZIP = "b62a2b7a7acc283b8db8ceb0d7cd305266ec0c6f55d0e8a81a67a036f6a2f363"
 
 
 def contract(disk_free_bytes):
@@ -41,6 +44,7 @@ def contract(disk_free_bytes):
         "max_reconnects": 0,
         "max_attempts_per_authorization": 1,
         "gateway_bind": "127.0.0.1",
+        "lease_offsets_ns_from_readiness": [asdict(lease) for lease in leases(0)],
         "actual_target_host_admission_required": True,
         "separate_entry_contract_required": True,
         "execution_scope_verification_required": True,
