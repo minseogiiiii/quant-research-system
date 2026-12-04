@@ -602,3 +602,33 @@ post-capture witness in one new entry, run the end-to-end isolated
 dry-run, and verify exact runtime and operational authorization before
 arming a single public attempt. Revert this commit to remove the
 additional gateway scope without touching the legacy paths.
+
+## Verified production gateway and standalone one-shot composition
+
+Gateway run 47392288601/job 145248545732 passed 111 isolated tests on
+`3e5101fbe8e7bd3c3f50a5ca90c3b9f2a8adc5d2`. The pinned ZIP
+15871411325 independently matched SHA-256
+`e24a08f67b75a0f2239dcc8ac951cc4b3599ca78cf7e620edb860ae962cdd763`.
+Its synthetic joint witness kept 40.021294022s ready, seven slots and
+20 matching states per product, 324 messages and 157,697 encoded bytes.
+
+The separate one-shot Python entry now combines exact checkout and
+artifact verification, actual host probing, persistent reservation,
+private FIFO, scoped collector, PID-bound TAP, native clocks, seven
+loopback SSE leases, three-replay quarantine audit and final proof.
+Missing scope or altered evidence fails before reservation or capture.
+The source commitment covered by approval is computed over actual
+tracked backend/script code files and rejects modified or extra code.
+The composition starts at most one process session; a failed attempt
+does not reset either reservation and exposes no raw payload. Success
+can only report both-product HTTP/SSE, archive/replay and EOF agreement;
+it grants no research admission, orders or 5-hour approval. CI builds
+the exact current entry digest in non-arming mode, and tests real closed
+local IPC with no external network.
+
+The entry is a library under a trusted dispatcher, not an active trigger
+or general CLI. No public collection was started. Next verify exact CI
+and add the explicitly bounded one-use orchestration entry, confirm the
+operative scope/host, and only then run one 30-minute public attempt if
+permitted. Revert the composition commit to roll back; never remove
+existing reservation markers or raw quarantine evidence.

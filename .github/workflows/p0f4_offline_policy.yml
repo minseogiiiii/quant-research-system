@@ -55,7 +55,10 @@ jobs:
               F3_ARTIFACT, F3_COMMIT, F3_RUN, F3_ZIP, F4_ARTIFACT, F4_COMMIT,
               F4_RUN, F4_ZIP,
           )
-          from p0f4_launch_dry_run import launch_dry_run
+          from p0f4_supervised_entry import (
+              GATEWAY_ARTIFACT, GATEWAY_RUN, GATEWAY_SOURCE, GATEWAY_ZIP_SHA,
+              build_entry_evidence,
+          )
           from q29_artifact_transport import fetch_bytes
 
           def fetch(artifact, name, run, sha, expected_zip):
@@ -64,13 +67,20 @@ jobs:
                   artifact_id=artifact, name=name, run_id=run, sha=sha, zip_sha=expected_zip,
               )
 
-          report = launch_dry_run(
-              Path.cwd() / ".p0f4-reference" / "btc_eth_terminal",
+          proof = build_entry_evidence(
+              Path.cwd(),
               Path(os.environ["RUNNER_TEMP"]).resolve() / "p0f4-30m-dry",
-              fetch(F3_ARTIFACT, "p0f3-public-http-sse-aggregate", F3_RUN, F3_COMMIT, F3_ZIP),
-              fetch(F4_ARTIFACT, "p0f4-offline-fixture-aggregate", F4_RUN, F4_COMMIT, F4_ZIP),
+              Path.cwd() / ".p0f4-reference" / "btc_eth_terminal",
+              f3_zip=fetch(F3_ARTIFACT, "p0f3-public-http-sse-aggregate", F3_RUN, F3_COMMIT, F3_ZIP),
+              f4_zip=fetch(F4_ARTIFACT, "p0f4-offline-fixture-aggregate", F4_RUN, F4_COMMIT, F4_ZIP),
+              gateway_zip=fetch(GATEWAY_ARTIFACT, "p0f4-offline-fixture-aggregate",
+                                GATEWAY_RUN, GATEWAY_SOURCE, GATEWAY_ZIP_SHA),
+              head=os.environ["GITHUB_SHA"],
           )
-          print(json.dumps(report, sort_keys=True))
+          print(json.dumps({
+              "status": "ENTRY_DRY_RUN_ONLY", "head_sha": os.environ["GITHUB_SHA"],
+              "proof_sha256": proof, "attempts_started": 0, "launch_authorized": False,
+          }, sort_keys=True))
           PY
       - name: Run offline tests with loopback only
         env:
@@ -88,7 +98,7 @@ jobs:
               test_p0f4_segment_ledger test_p0f4_segments_loopback \
               test_p0f4_capacity test_v36_2_sse_backpressure \
               test_p0f4_guarded_fixture test_p0f4_fixture_schedule \
-              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver test_p0f4_supervisor test_p0f4_supervised_audit test_p0e4_quarantine_audit test_p0f4_supervised_gateway
+              test_p0f4_segmented_fixture test_p0f4_fixture_receipt test_p0f4_30m_preflight test_p0f4_producer_fixture test_p0f4_window_lease test_p0f4_launch_dry_run test_p0f4_one_shot test_p0f4_receiver_scope test_p0f4_supervised_receiver test_p0f4_supervisor test_p0f4_supervised_audit test_p0e4_quarantine_audit test_p0f4_supervised_gateway test_p0f4_supervised_entry
           ' bash "$(id -un)" "$(command -v python)"
       - uses: actions/upload-artifact@v4
         with:
