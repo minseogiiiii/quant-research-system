@@ -124,3 +124,44 @@ class ArchiveExecutionTests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "SOURCE_REPEAT_MISMATCH"),
         ):
             self.run_fixture()
+
+    def test_opt_in_receiver_witness_keeps_legacy_receipt_unchanged(self):
+        original = self.run_fixture()
+        augmented = run(
+            self.root, self.pin, "BTC-USD", self.policy,
+            fixture=True, receiver_clock_witness=True,
+        )
+        clock = augmented["execution"].pop("receiver_clock_witness")
+        self.assertEqual(augmented, original)
+        returns = original["execution"]["bars"]["timestamps"]
+        self.assertEqual(clock["grid_points"], len(returns) + 1)
+        self.assertGreater(clock["grid_points_tied_to_packet_receive_ms"], 0)
+        self.assertTrue(clock["strictly_pre_packet_receiver_cursor_verified"])
+        self.assertFalse(clock["processing_or_publication_availability_verified"])
+        self.assertFalse(clock["external_source_clock_attested"])
+        self.assertFalse(clock["point_in_time_labels_verified"])
+
+    def test_receiver_witness_rejects_inclusive_tie_and_missing_grid_coverage(self):
+        from u2d_f7_execution_evidence import project
+
+        for mode, code in (("TIE", "RECEIVER_CLOCK_CURSOR"),
+                           ("COVERAGE", "RECEIVER_CLOCK_COVERAGE")):
+            def corrupt(*args, mode=mode, **kwargs):
+                result = project(*args, **kwargs)
+                sources = kwargs["grid_sources"]
+                if mode == "TIE":
+                    t, _, _ = sources[0]
+                    sources[0] = (t, 0, t)
+                else:
+                    del sources[-1]
+                return result
+
+            with (
+                self.subTest(mode=mode),
+                patch("u2d_f7_execution_evidence.project", corrupt),
+                self.assertRaisesRegex(ValueError, code),
+            ):
+                run(
+                    self.root, self.pin, "BTC-USD", self.policy, fixture=True,
+                    receiver_clock_witness=True,
+                )

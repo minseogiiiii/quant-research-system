@@ -210,11 +210,67 @@ def attribute(trace, report, *, return_clock=LEGACY_CLOCK):
         }
 
 
-def execute(factory, product, policy=None, *, return_clock=LEGACY_CLOCK):
+class ReceiverClockWitness:
+    """Check the recorded pre-packet cursor using the independent input pass."""
+
+    def __init__(self, product, grid_sources):
+        self.product = product
+        self.grid = grid_sources
+        self.cursor = 0
+        self.latest = (None, None)
+        self.ties = self.initial_empty = 0
+
+    def feed(self, packet):
+        sequence, received_ms, wire = packet
+        while self.cursor < len(self.grid) and self.grid[self.cursor][0] <= received_ms:
+            decision, source_seq, source_ms = self.grid[self.cursor]
+            need(
+                (source_seq, source_ms) == self.latest
+                and (source_ms is None or source_ms < decision),
+                "RECEIVER_CLOCK_CURSOR",
+            )
+            self.ties += decision == received_ms
+            self.initial_empty += source_ms is None
+            self.cursor += 1
+        if wire["channel"] == "l2_data" and any(
+            event["product_id"] == self.product for event in wire["events"]
+        ):
+            self.latest = (sequence, received_ms)
+
+    def seal(self, bars):
+        expected = [bars["grid_start_ms"], *bars["timestamps"]]
+        need(
+            self.cursor == len(self.grid) == len(expected)
+            and [row[0] for row in self.grid] == expected,
+            "RECEIVER_CLOCK_COVERAGE",
+        )
+        return {
+            "schema": "u2d_pre_packet_receiver_clock_witness_v1",
+            "grid_points": self.cursor,
+            "grid_points_tied_to_packet_receive_ms": self.ties,
+            "without_prior_product_l2": self.initial_empty,
+            "grid_sources_sha256": hashlib.sha256(canonical(self.grid)).hexdigest(),
+            "strictly_pre_packet_receiver_cursor_verified": True,
+            "processing_or_publication_availability_verified": False,
+            "external_source_clock_attested": False,
+            "point_in_time_labels_verified": False,
+        }
+
+
+def execute(
+    factory, product, policy=None, *, return_clock=LEGACY_CLOCK,
+    receiver_clock_witness=False,
+):
     """Run original strategy then original F7 witness on identical packet bytes."""
     hashes = []
 
-    def packets():
+    need(
+        type(receiver_clock_witness) is bool
+        and (not receiver_clock_witness or return_clock == PRE_PACKET_LEFT_CLOSED),
+        "RECEIVER_CLOCK_POLICY",
+    )
+
+    def packets(witness=None):
         h = hashlib.sha256()
         total = 0
         for i, packet in enumerate(factory()):
@@ -226,13 +282,20 @@ def execute(factory, product, policy=None, *, return_clock=LEGACY_CLOCK):
                 "SOURCE_BOUND",
             )
             h.update(raw + b"\n")
+            if witness is not None:
+                witness.feed(packet)
             yield packet
         hashes.append(h.hexdigest())
 
     trace = BoundedTrace()
-    report = project(packets(), product, policy, trace=trace)
+    grid_sources = BoundedTrace() if receiver_clock_witness else None
+    report = project(packets(), product, policy, trace=trace, grid_sources=grid_sources)
     bars = attribute(trace, report, return_clock=return_clock)
-    original, f7 = summarize(packets(), product, policy)
+    clock = (
+        ReceiverClockWitness(product, grid_sources)
+        if grid_sources is not None else None
+    )
+    original, f7 = summarize(packets(clock), product, policy)
     need(len(hashes) == 2 and hashes[0] == hashes[1], "SOURCE_REPEAT_MISMATCH")
     need(original == report, "STRATEGY_REPORT_PARITY")
     need(
@@ -250,7 +313,7 @@ def execute(factory, product, policy=None, *, return_clock=LEGACY_CLOCK):
                 for k in COSTS),
             "F7_COST_PARITY",
         )
-    return {
+    result = {
         "schema": "u2d_f7_execution_evidence_v1",
         "product": product,
         "canonical_packet_stream_sha256": hashes[0],
@@ -269,3 +332,6 @@ def execute(factory, product, policy=None, *, return_clock=LEGACY_CLOCK):
         "executable_alpha_verified": False,
         "orders_enabled": False,
     }
+    if clock is not None:
+        result["receiver_clock_witness"] = clock.seal(bars)
+    return result

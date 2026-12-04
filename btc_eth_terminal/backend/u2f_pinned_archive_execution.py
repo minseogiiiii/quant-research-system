@@ -30,7 +30,9 @@ def manifest_bytes(root, pin):
     return raw
 
 
-def run(root, pin, product, policy=None, *, fixture=False):
+def run(
+    root, pin, product, policy=None, *, fixture=False, receiver_clock_witness=False,
+):
     """Trusted operator selects local sealed archive and independent manifest pin."""
     root = Path(root)
     require(
@@ -85,7 +87,10 @@ def run(root, pin, product, policy=None, *, fixture=False):
         require(count == cert["messages"], "PACKET_COUNT")
         passes.append(count)
 
-    result = execute(factory, product, policy, return_clock=PRE_PACKET_LEFT_CLOSED)
+    result = execute(
+        factory, product, policy, return_clock=PRE_PACKET_LEFT_CLOSED,
+        receiver_clock_witness=receiver_clock_witness,
+    )
     require(passes == [cert["messages"]] * 2, "PARSER_PASSES")
     require(manifest_bytes(root, pin) == raw, "MANIFEST_CHANGED")
     require(verify_capture(root, pin) == cert, "INGRESS_CHANGED")

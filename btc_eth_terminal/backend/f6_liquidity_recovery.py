@@ -79,7 +79,7 @@ class RecoverySignal:
         return signal
 
 
-def project(packets, product, policy=None, *, trace=None):
+def project(packets, product, policy=None, *, trace=None, grid_sources=None):
     p = json.loads(json.dumps(POLICY if policy is None else policy))
     need(product in PRODUCTS and set(p) == set(POLICY), "POLICY")
     step, warm, hold, lat, tol, age = (
@@ -143,6 +143,8 @@ def project(packets, product, policy=None, *, trace=None):
 
     def decide(t):
         nonlocal pending, signals, valid, missing
+        if grid_sources is not None:
+            grid_sources.append((t, last_seq, last_l2))
         fresh = (
             last_l2 is not None
             and last_l2 < t
