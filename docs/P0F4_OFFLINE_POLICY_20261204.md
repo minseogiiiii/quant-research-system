@@ -210,3 +210,29 @@ socket cleanup. No simulated time may be reported as a real 30m run.
 Rollback by reverting this development-only checkpoint.
 
 Local evidence: four schedule/collector tests and repository Ruff passed.
+
+## Joint segmented fixture
+
+The 35-second source/clock and readiness schedule passed Linux run
+47338046119 on `0181f5eae7d00e47b3ba42016145669b0d7f15fd`.
+The new offline-only runner connects the existing guarded collector, TAP,
+engine publication ledger, 14 loopback sockets and versioned HTTP in one
+run. Each opening anchor comes from the engine's atomic snapshot, never
+from the client's first response. The closing boundary comes from the
+publisher lock at the measured end of the window; both peers must receive
+it before rotation. Only the in-window version range contributes to exact
+parity; later frames remain bounded and checked on the wire. The full
+archive and its counts still reconcile against the independent TAP, and
+post-EOF quote, old version and cursor access is revoked.
+
+Only the fixture socket rotation uses the injected clock. Readiness,
+opening, closing, drain, and process durations use actual monotonic time.
+This does not exercise 240/120-second real-time windows or authorize real
+collection. Synthetic book producer/loopback can be tested locally;
+the Node collector plus AF_UNIX TAP and seven windows require Linux CI.
+Keep the new path fixture-only; rollback by reverting this commit.
+
+Local loopback with an independent in-memory synthetic publisher matched
+35 states per product through all seven measured windows and confirmed EOF
+denials. Five ledger regressions and Ruff passed as well. This precheck did
+not use the Node/TAP fixture; the required integration runs in Linux CI.

@@ -27,7 +27,7 @@ def checked_rows(rows):
     return tuple(map(tuple, rows))
 
 
-def verify_segments(windows):
+def verify_segments(windows, *, fixture_schedule=None):
     need(
         isinstance(windows, (list, tuple)) and len(windows) == len(WINDOW_SLOTS),
         "SEGMENT_COUNT",
@@ -39,23 +39,48 @@ def verify_segments(windows):
     for i, ((offset, duration), window) in enumerate(scheduled_windows):
         observed_session = window["session_before"]
         need(
-            isinstance(observed_session, str) and SESSION.fullmatch(observed_session)
+            isinstance(observed_session, str)
+            and SESSION.fullmatch(observed_session)
             and observed_session == window["session_after"]
             and (session is None or observed_session == session),
             "SEGMENT_SOURCE_SESSION",
         )
         session = observed_session
-        need(window["source_healthy_before"] is True
-             and window["source_healthy_after"] is True
-             and window["orders_enabled"] is False, "SEGMENT_SOURCE_HEALTH")
+        need(
+            window["source_healthy_before"] is True
+            and window["source_healthy_after"] is True
+            and window["orders_enabled"] is False,
+            "SEGMENT_SOURCE_HEALTH",
+        )
         exact_int(window["index"], i, i, "SEGMENT_ORDER")
-        opened = exact_int(window["opened_ns"], offset * NS,
-                           offset * NS + EDGE_SLOP_NS, "SEGMENT_OPEN")
-        closed = exact_int(window["closed_ns"], opened + duration * NS,
-                           opened + duration * NS + EDGE_SLOP_NS, "SEGMENT_CLOSE")
-        # The scheduled end of each cooldown must precede the next slot.
-        drain_bound = WINDOW_SLOTS[i + 1][0] if i + 1 < len(windows) else DURATION
-        exact_int(window["drained_ns"], closed, drain_bound * NS, "SEGMENT_DRAIN_TIME")
+        if fixture_schedule is not None:
+            need(
+                observed_session == fixture_schedule.session, "SEGMENT_FIXTURE_SESSION"
+            )
+            fixture_schedule.check_window(
+                i,
+                opened=window["opened_ns"],
+                closed=window["closed_ns"],
+                drained=window["drained_ns"],
+            )
+        else:
+            opened = exact_int(
+                window["opened_ns"],
+                offset * NS,
+                offset * NS + EDGE_SLOP_NS,
+                "SEGMENT_OPEN",
+            )
+            closed = exact_int(
+                window["closed_ns"],
+                opened + duration * NS,
+                opened + duration * NS + EDGE_SLOP_NS,
+                "SEGMENT_CLOSE",
+            )
+            # The scheduled end of each cooldown must precede the next slot.
+            drain_bound = WINDOW_SLOTS[i + 1][0] if i + 1 < len(windows) else DURATION
+            exact_int(
+                window["drained_ns"], closed, drain_bound * NS, "SEGMENT_DRAIN_TIME"
+            )
         exact_int(window["active_streams_after"], 0, 0, "SEGMENT_STREAM_LEAK")
         need(set(window["products"]) == PRODUCTS, "SEGMENT_PRODUCT_SET")
         seen_global_versions = set()
@@ -67,10 +92,18 @@ def verify_segments(windows):
             http = checked_rows(row["http"])
             # Anchors must be captured independently by the publisher, not
             # inferred from the first and last client response.
-            exact_int(row["open_version"], published[0][0], published[0][0],
-                      "SEGMENT_OPEN_ANCHOR")
-            exact_int(row["close_version"], published[-1][0], published[-1][0],
-                      "SEGMENT_CLOSE_ANCHOR")
+            exact_int(
+                row["open_version"],
+                published[0][0],
+                published[0][0],
+                "SEGMENT_OPEN_ANCHOR",
+            )
+            exact_int(
+                row["close_version"],
+                published[-1][0],
+                published[-1][0],
+                "SEGMENT_CLOSE_ANCHOR",
+            )
             need(published == stream == http, "SEGMENT_EXACT_PARITY")
             versions = {v for v, _ in published}
             need(not versions & seen_global_versions, "SEGMENT_PRODUCT_COLLISION")
@@ -78,14 +111,21 @@ def verify_segments(windows):
             if product in last:
                 v, h = published[0]
                 previous_v, previous_h = last[product]
-                need(v > previous_v or (v == previous_v and h == previous_h),
-                     "SEGMENT_RECONNECT_REGRESSION")
+                need(
+                    v > previous_v or (v == previous_v and h == previous_h),
+                    "SEGMENT_RECONNECT_REGRESSION",
+                )
             last[product] = published[-1]
             matched[product] += len(published)
     return {
         "offline_segment_ledger_pass": True,
         "windows": len(windows),
-        "planned_observation_seconds": sum(duration for _, duration in WINDOW_SLOTS),
+        "planned_observation_seconds": (
+            sum(duration for _, duration in WINDOW_SLOTS)
+            if fixture_schedule is None
+            else None
+        ),
+        "fixture_wall_clock_verified": fixture_schedule is not None,
         "matched_receipts": matched,
         "continuous_sse_verified": False,
         "live_30m_approved": False,
