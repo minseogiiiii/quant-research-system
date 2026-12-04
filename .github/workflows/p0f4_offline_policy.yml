@@ -22,6 +22,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: python -m pip install ruff==0.15.22
       - run: ruff check .
       - name: Verify exact F3 artifact and host disk admission
@@ -47,5 +50,6 @@ jobs:
           sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
             test "$(ip -o link show | wc -l)" -eq 1
             sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
-              test_p0f4_process_guard test_p0f4_offline_policy test_q296_c2_policy
+              test_p0f4_process_guard test_p0f4_offline_policy test_q296_c2_policy \
+              test_p0f4_capture_witness test_p0f_public_180s
           ' bash "$(id -un)" "$(command -v python)"

@@ -31,3 +31,23 @@ Build and test a bounded offline runner that obtains real OS sample data and obs
 `p0f4_process_guard.py` samples the actual Linux process tree (Q293 RSS), monotonic clock and filesystem free space. It refuses an inherited process group, detects separate groups in a dedicated session, sends bounded TERM/KILL when needed, waits for the original child, and refuses a cleanup receipt if the dedicated session still has members. The sample digest covers ordered clock, RSS and disk samples. These are offline OS process tests, not an integration with the market collector. The witness attests only its dedicated session; it is not a general containment mechanism for workers which create a new session. It is not yet connected to the readiness and sealed-byte inputs.
 
 Four real subprocess tests exercise clean exit with samples, forced kill after a rejected deadline, refusal to supervise an inherited session, and detection of a separate process group. The offline-only Linux workflow checks the predecessor receipt and runs tests with networking disabled; it has no market collection job. Next: use this guard in the existing capture path, validate the real fixture's process lifecycle and readiness clocks, then implement and verify the seven segmented gateway windows. Roll back by reverting this development-only commit; no previous workflow is changed.
+
+## Existing collector hookup (offline fixture only)
+
+The first guard-only Linux run, 47302804739 on
+`ca6363338ba9c7ea76570f1545cb5bd16fec335f`, passed the exact F3 ZIP check,
+host disk admission, Ruff and all 22 network-disabled tests. It produced
+no new aggregate artifact.
+
+The guarded path now reuses the current 15-second Node collector fixture
+without creating a second collector. It verifies an actual final monitoring
+sample and a reaped session before exposing the sample digest alongside the
+existing independent archive witness. Separate tests inject an observer
+startup failure after Popen and check that the session is empty, and verify
+that enabling the guard without fixture mode is rejected before any work
+directory or process is created. The unguarded F1 entry point retains its
+original resource contract and its four regression tests. No 30-minute
+validation is claimed. Remaining: join witness clocks and audited byte
+counts for the full duration, implement segmented gateway evidence, then
+perform offline qualification. Rollback: revert this isolated change;
+the earlier guard-only job remains documented above.

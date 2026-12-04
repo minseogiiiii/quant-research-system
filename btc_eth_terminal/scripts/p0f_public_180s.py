@@ -13,6 +13,7 @@ from pathlib import Path
 
 from independent_soak_replay import parse_utc, strict_json
 from p0e4_quarantine_audit import verify
+from p0f4_process_guard import ProcessGuard
 from q293_long_policy import DISK_RESERVE, GIB, budgets, process_sample
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,8 +154,9 @@ def assess(root, pin, *, fixture=False, duration=DURATION):
     }
 
 
-def capture(work, *, fixture=False, observer=None):
+def capture(work, *, fixture=False, observer=None, f4_fixture_guard=False):
     """Private scratch only; no caller-controlled public endpoint or duration."""
+    need(not f4_fixture_guard or fixture is True, "F4_FIXTURE_ONLY")
     work = Path(work)
     need(work.is_absolute() and not work.exists() and work.parent.is_dir(), "WORK")
     need(not any(p.is_symlink() for p in work.parents), "WORK_PATH")
@@ -183,7 +185,9 @@ def capture(work, *, fixture=False, observer=None):
     else:
         env["P0E_REAL_PREFLIGHT"] = "1"
     command.append(str(COLLECTOR))
+    start_ns = time.monotonic_ns()
     start = last = time.monotonic()
+    guard = None
     peak = samples = 0
     max_gap = 0.0
     with (work / "private-process.log").open("xb") as log:
@@ -192,6 +196,11 @@ def capture(work, *, fixture=False, observer=None):
             start_new_session=True,
         )
         try:
+            if f4_fixture_guard:
+                guard = ProcessGuard(
+                    child, work, started_ns=start_ns,
+                    deadline_ns=start_ns + (duration + 75) * 10**9,
+                )
             if observer is not None:
                 observer.start(child.pid)
             while child.poll() is None:
@@ -199,18 +208,30 @@ def capture(work, *, fixture=False, observer=None):
                 max_gap = max(max_gap, now - last)
                 last = now
                 need(now - start <= duration + 75, "PROCESS_DEADLINE")
-                sample = process_sample(os.getpid())
-                peak = max(peak, sample["rss_bytes"])
+                if guard is None:
+                    rss = process_sample(os.getpid())["rss_bytes"]
+                    need(shutil.disk_usage(work).free >= DISK_RESERVE, "DISK_RESERVE")
+                else:
+                    guard.tick()
+                    rss = guard.samples[-1][1]
+                peak = max(peak, rss)
                 samples += 1
                 need(peak <= 3 * GIB and max_gap <= 1, "RESOURCE_BOUND")
-                need(shutil.disk_usage(work).free >= DISK_RESERVE, "DISK_RESERVE")
                 need(log.tell() <= 128 * 1024, "LOG_BOUND")
                 time.sleep(.25)
             need(child.returncode == 2, "COLLECTOR_EXIT")
+            if guard is not None:
+                need(
+                    guard.samples
+                    and time.monotonic_ns() - guard.samples[-1][0] <= 10**9,
+                    "F4_FINAL_SAMPLE_GAP",
+                )
             if observer is not None:
                 observer.finish()
         finally:
-            if child.poll() is None:
+            if guard is not None:
+                guard.close()
+            elif child.poll() is None:
                 os.killpg(child.pid, signal.SIGTERM)
                 try:
                     child.wait(timeout=5)
@@ -228,6 +249,7 @@ def capture(work, *, fixture=False, observer=None):
         "sample_count": samples, "peak_sampled_tree_rss_bytes": peak,
         "max_monitor_gap_seconds": max_gap,
         "process_elapsed_seconds": time.monotonic() - start,
+        **({"fixture_process_witness": guard.summary()} if guard is not None else {}),
     }
 
 
