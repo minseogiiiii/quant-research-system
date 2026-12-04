@@ -267,3 +267,31 @@ witness. The failed run produced no aggregate and remains failed. The
 successor resolves only that field path, rejects a missing witness pin,
 and exercises the actual nested encoder shape through ZIP validation.
 No threshold, state parity, duration or authority setting changed.
+
+## Exact aggregate verification and separate 30-minute preflight
+
+Linux run 47352842364, attempt 1, job 145109530282 passed on
+`79196e8aa7bedfe3fc5d59301520e9f35469f632`. Artifact 15851715077
+(687-byte ZIP) was downloaded and independently matched to the GitHub SHA-256
+`254f7009f581fbae2f2fd5454d39531e88512a1303722eaa9d7eeb18ce2e0993`.
+Its sole receipt passed CRC, source/run/attempt and safety checks: seven
+windows, 20 exact states per product, 40.029388178s ready, 324 messages and
+157,697 sealed bytes. TAP-to-archive byte parity, replay parity and EOF
+revocation passed. This is synthetic; it is not a second real-market run.
+
+The new preflight accepts only the exact prior F3 and F4 ZIPs, computes
+candidate resource and window limits from existing contracts with the
+strictest shared source/consumer caps, and returns no launch authority.
+Ubuntu CI verifies the GitHub artifact identity and the actual ZIP bytes
+before its network-isolated tests. Artifact expiry is a fail-closed condition;
+refresh evidence explicitly rather than using an arbitrary substitute.
+No launcher, public network path for the collector, or 180s change is added.
+
+Q18 supplies the seven window lengths and the existing Node receiver, not
+30-minute admission: its legacy observer budgets are looser, its resource
+sampling is minute-scale, and its Node path can attempt reconnects. Next
+implement and exercise a separate guarded entry adapter offline: preserve
+the fixed public source, abort and reap on first source loss or overrun,
+enforce the candidate envelope online, verify actual target-host resources
+and confirm execution scope. Revert this development commit to roll back the
+preflight without modifying any prior receipts or raw evidence.
