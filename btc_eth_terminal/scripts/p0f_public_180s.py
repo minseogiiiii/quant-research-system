@@ -244,6 +244,8 @@ def capture(work, *, fixture=False, observer=None, f4_fixture_guard=False):
                 else:
                     clock.poll()
                     guard.tick()
+                    if observer is not None:
+                        observer.checkpoint()
                     rss = guard.samples[-1][1]
                 peak = max(peak, rss)
                 samples += 1

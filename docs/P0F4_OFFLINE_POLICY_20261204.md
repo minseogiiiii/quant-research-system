@@ -159,3 +159,30 @@ negative controls. Rollback by reverting this development-only checkpoint.
 Local checks for this checkpoint: repository Ruff and ten tests comprising
 five capacity boundaries, two unchanged gateway backpressure controls, and
 three guarded collector/clock fixture cases.
+
+## Guarded source-to-gateway fixture
+
+Linux capacity run 47328961327 passed on
+`27489d60028ade59f24af163b478eee999a62148`. The next checkpoint composes the
+existing Node fixture (not an exchange), process witness, PID/UID-bound TAP,
+actual gateway and independent replay in a single bounded run. It reconciles
+the sealed archive's byte/message counts against the independent TAP and
+uses the previous exact HTTP version, SSE publication and EOF controls.
+The new collector monitor checks TAP rejection while the process is still
+running; fixture tests inject a one-byte TAP ceiling and require denial at
+the monitor tick, full process reaping and reader/gateway cleanup. The
+ordinary 180s capture path and prior live limits do not change.
+
+This is one short continuous fixture stream per product, not the separately
+verified seven-window loopback or a production-duration claim. The Dot shell
+disallows AF_UNIX creation, so compound success and injected overflow depend
+on isolated Linux CI, not mocks or an exception to the socket policy.
+Next: after CI, run actual segmented clients against the same TAP stream in
+a bounded synthetic schedule (explicitly not 1800s); verify there is no
+silent middle omission, reconnect session drift or old cursor resurrection.
+Rollback by reverting this isolated development-branch commit.
+
+The existing trusted P0-E production launcher refuses durations above 180s.
+That gate remains unchanged. Any future 30-minute diagnostic needs its own
+approved entry contract and evidence; passing this fixture cannot silently
+widen the existing launcher.
