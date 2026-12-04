@@ -83,3 +83,22 @@ workflow; the GitHub connector now lists no retained artifact for that run.
 This is evidence for reusing the topology, not a transferable byte/digest
 receipt for the current F4 branch. The clock/byte checkpoint passed 32 local
 targeted tests and repository Ruff, including mismatched seal-byte rejection.
+
+## Segmented ledger checkpoint
+
+Clock/byte verification passed Linux run 47306149318 on
+`554f728ac04de6cf626810fe7a0d6e511fd3f461`. The new offline ledger validates
+the seven fixed windows against separate publisher, HTTP and SSE receipt
+sequences. Both publisher endpoints are independent anchors; matching
+but truncated client sequences cannot redefine them. It also checks stable
+source session IDs, two products, increasing versions, F3 byte/row caps,
+slot release before the next window, and read-only state. It explicitly
+does not claim a continuous SSE connection, operational wall-clock
+coverage, live authorization, or actual socket validation.
+
+Five synthetic validator tests and seven existing policy tests pass locally.
+Next: obtain the independent endpoint anchors under the actual engine lock;
+collect the HTTP/SSE digests through the real loopback gateway; exercise a
+compressed, explicitly non-live fixture plus load/cap negative controls
+without advancing 30-minute or 5-hour gates. Rollback by reverting this
+development-only commit. No production or research path was changed.

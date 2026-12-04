@@ -16,6 +16,7 @@ F3_COMMIT = "ecca62e98a70ebade8cb9245e60e8cea6549c361"
 F3_ZIP = "fb0d5ffb4ad32d1f781297afbf4e222ec8694ae279eb5b60f30db0a67eea1447"
 PRODUCTS = {"BTC-USD", "ETH-USD"}
 WINDOWS = (240,) * 6 + (120,)  # Q18's seven segmented client windows.
+WINDOW_SLOTS = tuple((30 + 260 * i, t) for i, t in enumerate(WINDOWS))
 DURATION = 1800
 NS = 10**9
 MAX_ZIP = 32_768
@@ -39,9 +40,8 @@ def make_plan(disk_free):
     raw, archive = budgets(DURATION)
     required = DISK_RESERVE + archive + GIB
     exact_int(disk_free, required, 2**63 - 1, "DISK_PREFLIGHT")
-    slots = [(30 + 260 * i, t) for i, t in enumerate(WINDOWS)]
     need(
-        slots[-1][0] + slots[-1][1] <= DURATION
+        WINDOW_SLOTS[-1][0] + WINDOW_SLOTS[-1][1] <= DURATION
         and sum(WINDOWS) == 1560
         and max(WINDOWS) < 300,
         "SSE_WINDOW_PLAN",
@@ -53,7 +53,7 @@ def make_plan(disk_free):
         "archive_budget_bytes": archive,
         "minimum_start_disk_bytes": required,
         "reserve_disk_bytes": DISK_RESERVE,
-        "sse_windows_start_duration_seconds": slots,
+        "sse_windows_start_duration_seconds": list(WINDOW_SLOTS),
         "max_rss_bytes": 3 * GIB,
         "max_monitor_gap_ns": NS,
         "live_30m_approved": False,

@@ -52,5 +52,6 @@ jobs:
             test "$(ip -o link show | wc -l)" -eq 1
             sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
               test_p0f4_process_guard test_p0f4_offline_policy test_q296_c2_policy \
-              test_p0f4_clock_bridge test_p0f4_capture_witness test_p0f_public_180s
+              test_p0f4_clock_bridge test_p0f4_capture_witness test_p0f_public_180s \
+              test_p0f4_segment_ledger
           ' bash "$(id -un)" "$(command -v python)"
