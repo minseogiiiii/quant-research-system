@@ -447,3 +447,28 @@ Linux CI is the positive host witness. Roll back by reverting the
 dry-run commit. Next verify end-to-end CI and wire the explicitly gated
 one-shot launcher, keeping zero reconnects, both socket deadlines and
 original evidence. Do not arm the collector before that path is verified.
+
+## Verified host dry-run and persistent one-use reservation
+
+Host dry-run 47377179743/job 145195274490 passed 79 network-isolated
+tests on `38160d9b867cc6cff96a08ee5b01704477c891f1`. It explicitly
+verified the local Linux PID/UID handshake and all 11 critical source
+file pins without arming a collector. The separate synthetic ZIP
+artifact 15861927531 matched SHA-256
+`5ffa5ea5e417c5c9e013eba43b66e92b4db3fe26fa0fcdd4a17e84da3c3e4e93`;
+joint witness 40.025173685 seconds ready, seven windows, 20 exact states
+per product. No public collection ran.
+
+The one-use reservation module validates both the independently approved
+scope and trusted orchestration envelope: exact repository, development ref,
+head SHA, run identity/attempt, evidence digest, bounded admission time,
+fixed read-only BTC/ETH scope, exactly 1,800s, no reconnects and no orders.
+It atomically burns the scope and run markers on an operator-owned private,
+persistent ledger and syncs them before returning. An ambiguous write or
+reused run never renews an approval. Tests use synthetic approvals only,
+including 16 racing requests, a second run trying the same scope, a second
+scope trying the same run, a failed sync, expired scope, altered evidence and
+permissive/symlinked ledger. Reverting this code does not erase a marker.
+A local marker is not authorization and this commit adds no external approval
+source, launcher, or public trigger. Next integrate the production-only
+receiver contract and pin all runtime code at the verified entry commit.
