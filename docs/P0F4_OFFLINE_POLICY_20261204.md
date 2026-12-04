@@ -125,3 +125,37 @@ Next: qualify the stricter common byte/row/lag envelope at sustained and
 burst load, then join the real readiness clock and observation windows in
 the bounded offline runner. Roll back this test, workflow and documentation
 with a single development-branch revert.
+
+## Capacity reconciliation
+
+Linux loopback run 47324404113 on
+`76bc6eb32f2588ef57c61267ef5d3759cad74416` passed, with the exact F3 pin and
+network namespace containing only loopback. This does not qualify the live
+duration. The 30-minute execution envelope is limited by the strictest
+participating stage: 500,000,000 encoded JSONL bytes, 200,000 messages and
+9,000,000 encoded bytes per line. A separate raw-frame budget still applies.
+The 1.62 GB outer allocation ceiling is not a transport promise. Per-SSE
+limits remain 64 updates per burst, 256 retained states per product,
+300 seconds per transport, plus the unchanged F3 frame/stream/receipt caps.
+
+A conservative constant-rate arithmetic reference uses all F3 sealed bytes
+over the F3 ready span: 455,518,628 B for 1,800 s, leaving 44,481,372 B
+of the stricter cap. About 9.8% above that reference exhausts the envelope;
+this is not a forecast or evidence for raising the limit. Bursts, reconnects
+and larger messages remain separate failure modes. The constant-space
+ledger checks bounds before committing counters, permanently rejects an
+over-bound attempt, and is wired into the synthetic sealed-archive scan.
+The logical count test processes 200,000 measured-length placeholders, not
+500 MB of real traffic, I/O proof, or a long-run timing claim. Unchanged
+socket regressions verify stale retention/cursor denial and 8-slot
+saturation/release. No exchange connection, no cap increases.
+
+Next: combine budget monitoring, collection readiness and publication clocks
+in one network-isolated runner that drives the seven windows while the
+existing collector is running; enforce and measure bounded abort/cleanup
+instead of accepting a completed prefix. Preserve clock/byte and socket
+negative controls. Rollback by reverting this development-only checkpoint.
+
+Local checks for this checkpoint: repository Ruff and ten tests comprising
+five capacity boundaries, two unchanged gateway backpressure controls, and
+three guarded collector/clock fixture cases.

@@ -41,19 +41,23 @@ def coverage(root, m, duration, *, fixture_clock=None):
     updates = dict.fromkeys(PRODUCTS, 0)
     trades = dict.fromkeys(PRODUCTS, 0)
     ready_utc = None
-    raw_limit, archive_limit = budgets(duration)
-    wire_bytes = archive_bytes = 0
+    ledger = None
+    if fixture_clock is not None:
+        # F2 reuses capture from this module. Only the completed offline
+        # reader imports the common capacity gate, after both modules load.
+        from p0f4_capacity import SourceLedger
+
+        ledger = SourceLedger(duration)
+    line_limit = 18_000_000 if ledger is None else ledger.limits["encoded_line_bytes"]
     for ch in m["chunks"]:
         chunk_bytes = 0
         with (root / ch["file"]).open("rb") as stream:
-            while line := stream.readline(18_000_001):
-                need(len(line) <= 18_000_000, "LINE_LIMIT")
+            while line := stream.readline(line_limit + 1):
+                need(len(line) <= line_limit, "LINE_LIMIT")
                 env = strict_json(line)
-                if fixture_clock is not None:
-                    wire_bytes += len(env["raw_text"].encode("utf-8"))
+                if ledger is not None:
+                    ledger.accept(len(env["raw_text"].encode("utf-8")), len(line))
                     chunk_bytes += len(line)
-                    need(wire_bytes <= raw_limit and archive_bytes + chunk_bytes
-                         <= archive_limit, "F4_CAPTURE_BYTES")
                 wire = strict_json(env["raw_text"])
                 mono = int(env["local_monotonic_ns"])
                 need(last_ns is None or mono > last_ns, "CLOCK")
@@ -92,9 +96,8 @@ def coverage(root, m, duration, *, fixture_clock=None):
                         if ev["type"] == "update":
                             for tr in ev["trades"]:
                                 trades[tr["product_id"]] += 1
-        if fixture_clock is not None:
+        if ledger is not None:
             need(chunk_bytes == ch["archived_line_bytes"], "F4_SEAL_BYTES")
-            archive_bytes += chunk_bytes
     need(
         ready_ns is not None and last_ns is not None
         and ready_utc == m["capture_window_start_ready_utc"],
@@ -121,12 +124,14 @@ def coverage(root, m, duration, *, fixture_clock=None):
         "book_updates_after_ready": updates,
         "trade_records_after_ready": trades,
     }
-    if fixture_clock is not None:
-        need(0 < wire_bytes <= archive_bytes, "F4_CAPTURE_BYTES")
+    if ledger is not None:
+        totals = ledger.seal()
+        need(totals["messages"] == m["messages"], "F4_SEAL_MESSAGES")
         result["fixture_time_and_bytes"] = {
             **verify_span(fixture_clock, ready_ns, last_ns),
-            "sealed_wire_bytes": wire_bytes,
-            "sealed_archive_line_bytes": archive_bytes,
+            "sealed_wire_bytes": totals["raw_frame_bytes"],
+            "sealed_archive_line_bytes": totals["encoded_line_bytes"],
+            "sealed_messages": totals["messages"],
         }
     return result
 

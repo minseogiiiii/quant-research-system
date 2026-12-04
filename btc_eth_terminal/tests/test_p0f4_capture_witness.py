@@ -38,6 +38,7 @@ class CaptureWitnessTests(unittest.TestCase):
                 coverage(root, m, 15, fixture_clock=resources["fixture_clock"])
         witness = resources["fixture_process_witness"]
         counts = result["coverage"]["fixture_time_and_bytes"]
+        self.assertEqual(counts["sealed_messages"], result["witness"]["messages"])
         self.assertGreater(counts["sealed_wire_bytes"], 0)
         self.assertGreater(
             counts["sealed_archive_line_bytes"], counts["sealed_wire_bytes"],
