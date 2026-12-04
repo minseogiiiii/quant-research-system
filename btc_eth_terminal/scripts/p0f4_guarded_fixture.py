@@ -11,13 +11,13 @@ from p0f2_live_observer import TapWitness, compare
 from p0f2_live_observer import need as tap_need
 from p0f3_http_sse import GatewayWitness
 from p0f4_clock_bridge import verify_span
-from p0f4_offline_policy import NS, need
+from p0f4_offline_policy import DURATION, NS, need
 from p0f_public_180s import assess, capture
 
 
 class GuardedTap(TapWitness):
-    def __init__(self, *, transport=None):
-        super().__init__(fixture=True, transport=transport)
+    def __init__(self, *, transport=None, fixture=True):
+        super().__init__(fixture=fixture, transport=transport)
         self.producer_clock = None
 
     def prepare(self, work):
@@ -44,7 +44,7 @@ class GuardedTap(TapWitness):
             and all(
                 type(data[k]) is int for k in ("duration", "messages", "line_bytes")
             )
-            and data["duration"] in (15, 35)
+            and data["duration"] in ((15, 35) if self.fixture else (DURATION,))
             and data["messages"] == count > 0
             and data["line_bytes"] == total > 0
             and all(

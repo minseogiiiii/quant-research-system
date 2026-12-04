@@ -70,6 +70,16 @@ if(f4Public){
     !Number.isSafeInteger(seconds)||seconds<15||seconds>180)
   throw Error('P0E_REAL_PREFLIGHT_GATED');
 }
+// The production mode records its own monotonic anchors; no preloaded hooks.
+function supervisorClock(name){
+ const file='.p0f4-clock-'+name;
+ fs.writeFileSync(file+'.tmp',process.hrtime.bigint().toString(),{flag:'wx',mode:0o600});
+ fs.renameSync(file+'.tmp',file);
+}
+if(f4Public){
+ supervisorClock('start');
+ process.once('exit',()=>supervisorClock('exit'));
+}
 // Optional out-of-band observation TAP. Existing v20 archival writes and v29
 // capture certification remain unchanged. A full/broken tap is permanently
 // dropped; never delay or compromise raw disk persistence for the terminal.

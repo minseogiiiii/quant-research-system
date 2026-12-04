@@ -522,3 +522,28 @@ No workflow arms a public 30-minute run. Next integrate the Python
 supervisor and production TCP leases, then qualify the new exact
 runtime and independently verify its execution scope. Revert this
 development commit to restore the previous receiver branch.
+
+## Restricted receiver verification and owned-process supervisor
+
+Receiver run 47386089245/job 145226684363 passed 92 isolated tests
+on `fe5a96dce198b7767e7f7c7ad9624a3082cf2ef6`. The independently
+downloaded ZIP artifact 15868097001 matched
+`abdf86ffd2738872792a3701be73599c633a98fe1b691898751de5c8ab97b6fb`.
+Synthetic evidence: 40.022545438s ready, seven windows, 20 exact states
+per product, 324 messages and 157,697 B. Actual native producer
+negative probes in an isolated network namespace refused drift and
+confirmed a stale TAP seals an empty archive with no reconnect.
+
+The new supervisor builds a fixed-minimal environment and monitors
+a separately started, owned 1800s receiver process session. It latches
+TAP failure, enforces process/log limits, requires independently
+bracketed native clock and seal evidence, and reaps the process group
+even on guard initialization failure. An expected process exit number
+without clock/seal evidence is rejected. The strict receiver now
+writes its own native start/exit clock anchors without a fixture
+preload; the observer accepts exactly 1800s only in the non-fixture
+guarded mode. This module does not launch the public collector and
+does not admit any archive on its own. Revert the development
+commit to remove this supervision path. Next implement the distinct
+1800s archive/replay assessor and real-clock slot composition before
+a one-shot operational launch.

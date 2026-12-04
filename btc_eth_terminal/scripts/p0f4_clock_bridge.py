@@ -1,4 +1,4 @@
-"""Bracket a synthetic worker's Node monotonic clock against the parent clock."""
+"""Bracket the receiver's Node monotonic clock against the parent clock."""
 
 from __future__ import annotations
 

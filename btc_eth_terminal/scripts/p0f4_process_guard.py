@@ -84,13 +84,14 @@ class ProcessGuard:
         need(len(self.identities) <= 512, "IDENTITY_BOUND")
         self.samples.append((now, rss, free))
 
-    def _signal_session(self, sig):
+    @staticmethod
+    def _signal_session(session_id, sig):
         seen = {}
-        for pid, (state, group, started) in proc_session(self.child.pid).items():
+        for pid, (state, group, started) in proc_session(session_id).items():
             if state != "Z":
                 seen.setdefault(group, []).append((pid, started))
         for group, members in seen.items():
-            current = proc_session(self.child.pid)
+            current = proc_session(session_id)
             if not any(
                 pid in current and current[pid][1:] == (group, started)
                 for pid, started in members
@@ -99,26 +100,37 @@ class ProcessGuard:
             with contextlib.suppress(ProcessLookupError):
                 os.killpg(group, sig)
 
-    def close(self):
-        """Reap the leader and independently require an empty dedicated session."""
-        if self.reaped:
-            return
+    @classmethod
+    def reap_owned(cls, child):
+        """Reap a known Popen created by this supervisor with start_new_session."""
+        session_id = child.pid
+        if child.poll() is None:
+            with contextlib.suppress(ProcessLookupError):
+                # Do not signal a foreign or parent process group.
+                if os.getsid(session_id) != session_id:
+                    child.kill()
+                    child.wait(timeout=2)
+                    need(False, "CHILD_SESSION")
         for sig, seconds in ((None, 0), (signal.SIGTERM, 1), (signal.SIGKILL, 2)):
             if sig is not None:
-                self._signal_session(sig)
+                cls._signal_session(session_id, sig)
             end = time.monotonic() + seconds
             while True:
-                leader_gone = self.child.poll() is not None
-                if leader_gone and not proc_session(self.child.pid):
-                    self.reaped = True
+                leader_gone = child.poll() is not None
+                if leader_gone and not proc_session(session_id):
                     return
                 if time.monotonic() >= end:
                     break
                 time.sleep(0.025)
-        # Makes the Popen leader's wait explicit even when another member remains.
         with contextlib.suppress(subprocess.TimeoutExpired):
-            self.child.wait(timeout=0.1)
+            child.wait(timeout=0.1)
         need(False, "CHILD_SESSION_NOT_REAPED")
+
+    def close(self):
+        """Reap the leader and independently require an empty dedicated session."""
+        if not self.reaped:
+            self.reap_owned(self.child)
+            self.reaped = True
 
     def summary(self):
         need(self.reaped, "CHILD_NOT_REAPED")
