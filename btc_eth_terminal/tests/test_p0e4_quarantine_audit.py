@@ -62,7 +62,7 @@ class IndependentQuarantineTests(unittest.TestCase):
         p = self.root / "chunks/chunk_99999_conn_001.jsonl.partial"
         p.write_bytes(b"unsealed")
         try:
-            with self.assertRaisesRegex(ValueError, "REPLAY_PARITY"):
+            with self.assertRaisesRegex(SoakAuditError, "Missing/unlisted chunk"):
                 verify(self.root, self.pin, fixture=True)
         finally:
             p.unlink()
