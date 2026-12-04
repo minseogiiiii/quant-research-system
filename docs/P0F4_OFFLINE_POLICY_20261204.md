@@ -259,3 +259,11 @@ It cannot authorize market access, 30 minutes, 5 hours, research, or orders.
 Next: verify the real uploaded aggregate and build a separate 30m preflight
 contract before any launch. The existing 180s launcher remains independently
 strict. Rollback by reverting this development-branch commit.
+
+Aggregate attempt 47347626792 failed after the joint fixture checks:
+the encoder read the manifest SHA at the top level of the assessor output,
+but the trusted pin is on the nested, independently verified archive
+witness. The failed run produced no aggregate and remains failed. The
+successor resolves only that field path, rejects a missing witness pin,
+and exercises the actual nested encoder shape through ZIP validation.
+No threshold, state parity, duration or authority setting changed.

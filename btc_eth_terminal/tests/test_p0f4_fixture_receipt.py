@@ -9,6 +9,7 @@ from p0f4_fixture_receipt import (
     RECEIPT_NAME,
     SCHEMA,
     TRUE_FLAGS,
+    encode_receipt,
     verify_fixture_zip,
 )
 from p0f4_offline_policy import NS, PolicyRejected
@@ -54,6 +55,58 @@ class ReceiptTests(unittest.TestCase):
         r = verify(wrap(receipt()))
         self.assertTrue(r["synthetic"])
         self.assertFalse(r["live_30m_approved"])
+
+    def test_encoder_consumes_nested_archive_witness_contract(self):
+        # Mirrors assess() and the compound fixture result: manifest pin
+        # lives only on the independently verified nested archive witness.
+        d = receipt()
+        source = {
+            "research_admitted": False,
+            "five_hour_approved": False,
+            "orders_enabled": False,
+            "coverage": {
+                "receiver_ready_span_ns": d["receiver_ready_span_ns"],
+            },
+            "witness": {
+                "source_kind": "SYNTHETIC_TEST_ONLY",
+                "permanent_ingress_denial": True,
+                "manifest_sha256": d["archive_manifest_sha"],
+                "three_replay_parity": True,
+            },
+        }
+        assembled = {
+            "source": source,
+            "segments": {
+                "windows": 7,
+                "matched_receipts": d["matched_receipts"],
+                "live_30m_approved": False,
+                "orders_enabled": False,
+                "fixture_wall_clock_verified": True,
+                "eof_revocation_verified": True,
+            },
+            "archive": {
+                "tap_archive_byte_parity": True,
+                "tap": {
+                    "stream_sha256": d["tap_byte_sha"],
+                    "bytes": d["sealed_line_bytes"],
+                    "messages": d["sealed_messages"],
+                },
+            },
+            "process": {
+                "fixture_process_witness": {
+                    "session_empty_after_wait": True,
+                    "sample_sha256": d["sample_sha"],
+                    "sample_count": d["sample_count"],
+                    "peak_tree_rss_bytes": d["peak_rss_bytes"],
+                }
+            },
+        }
+        raw = encode_receipt(assembled, **IDENTITY)
+        self.assertEqual(json.loads(raw), d)
+        self.assertEqual(verify(wrap(json.loads(raw))), d)
+        source["witness"].pop("manifest_sha256")
+        with self.assertRaisesRegex(KeyError, "manifest_sha256"):
+            encode_receipt(assembled, **IDENTITY)
 
     def test_reject_wrong_identity_and_zip_inventory_before_use(self):
         raw = wrap(receipt())

@@ -124,7 +124,7 @@ def encode_receipt(result, *, source_sha, run_id, run_attempt):
         "receiver_ready_span_ns": source["coverage"]["receiver_ready_span_ns"],
         "sealed_line_bytes": archive["tap"]["bytes"],
         "sealed_messages": archive["tap"]["messages"],
-        "archive_manifest_sha": source["manifest_sha256"],
+        "archive_manifest_sha": source["witness"]["manifest_sha256"],
         "tap_byte_sha": archive["tap"]["stream_sha256"],
         "sample_sha": process["sample_sha256"],
         "sample_count": process["sample_count"],
