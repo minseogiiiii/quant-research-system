@@ -1,5 +1,6 @@
 """Exercise strict producer first-gap shutdown without external market access."""
 
+import hashlib
 import json
 import os
 import subprocess
@@ -87,6 +88,50 @@ class ProducerFixtureTests(unittest.TestCase):
                 result = producer_summary(work)
                 self.assertEqual(result["producer_fault_codes"], ["DUP_SNAPSHOT"])
                 self.assertNotIn("duplicate_snapshot", result)
+
+    def test_duplicate_subtype_requires_the_retained_bytes_not_just_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp).resolve()
+            (work / "inject_fault").touch()
+            self.assertEqual(run_producer(
+                work, Q292_SYNTHETIC_FAULT="within_envelope"
+            ).returncode, 2)
+            (path,) = work.glob("soak_evidence/*/manifest.json")
+            manifest = json.loads(path.read_bytes())
+            conn = manifest["connections"][0]
+            retained = conn["rejected_raw_receipt"]
+            raw_path = path.parent / retained["file"]
+            original = raw_path.read_bytes()
+            self.assertEqual(
+                producer_summary(work)["duplicate_snapshot"]["kind"],
+                "WITHIN_ONE_ENVELOPE",
+            )
+            raw_path.write_bytes(original + b" ")
+            self.assertNotIn("duplicate_snapshot", producer_summary(work))
+            raw_path.unlink()
+            target = work / "outside-proof"
+            target.write_bytes(original)
+            raw_path.symlink_to(target)
+            self.assertNotIn("duplicate_snapshot", producer_summary(work))
+            raw_path.unlink()
+            os.link(target, raw_path)
+            self.assertNotIn("duplicate_snapshot", producer_summary(work))
+            raw_path.unlink()
+            self.assertNotIn("duplicate_snapshot", producer_summary(work))
+            # Repin equal receipt hashes but remove the earlier ETH snapshot.
+            # Hash equality and the claimed event index alone are not evidence.
+            wire = json.loads(original)
+            wire["events"][1]["product_id"] = "BTC-USD"
+            spoof = json.dumps(wire).encode()
+            digest = hashlib.sha256(spoof).hexdigest()
+            retained.update(raw_bytes=len(spoof), retained_bytes=len(spoof),
+                            raw_sha256=digest)
+            conn["duplicate_snapshot_receipt"]["raw_sha256"] = digest
+            raw_path.write_bytes(spoof)
+            path.write_text(json.dumps(manifest))
+            result = producer_summary(work)
+            self.assertEqual(result["producer_fault_codes"], ["DUP_SNAPSHOT"])
+            self.assertNotIn("duplicate_snapshot", result)
 
     def test_oversized_first_snapshot_never_commits(self):
         with tempfile.TemporaryDirectory() as work:

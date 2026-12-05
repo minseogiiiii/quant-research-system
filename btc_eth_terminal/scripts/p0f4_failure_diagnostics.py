@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import stat
@@ -81,6 +82,7 @@ PHASES = {
     "unknown",
 }
 DIAG_MAX_MANIFEST = 1_000_000
+DIAG_MAX_REJECTED = 9_000_000
 
 
 def allowed_codes(value):
@@ -99,7 +101,76 @@ def exception_codes(exc):
     return sorted(out)[:8]
 
 
-def duplicate_snapshot_kind(manifest):
+def read_diagnostic_file(path, limit):
+    if path.resolve(strict=True) != path:
+        raise ValueError("UNSAFE_DIAGNOSTIC_PATH")
+    with os.fdopen(
+        os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb"
+    ) as stream:
+        pre = os.fstat(stream.fileno())
+        if (
+            not stat.S_ISREG(pre.st_mode)
+            or pre.st_nlink != 1
+            or not 0 < pre.st_size <= limit
+        ):
+            raise ValueError("UNSAFE_DIAGNOSTIC_FILE")
+        raw = stream.read(limit + 1)
+        after = os.fstat(stream.fileno())
+        if len(raw) != pre.st_size or (
+            pre.st_size, pre.st_mtime_ns, pre.st_ctime_ns, pre.st_nlink
+        ) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_nlink):
+            raise ValueError("DIAGNOSTIC_FILE_CHANGED")
+    return raw
+
+
+def rejected_snapshot_matches(root, conn, row):
+    receipt = conn["rejected_raw_receipt"]
+    name = receipt["file"]
+    count = receipt["retained_bytes"]
+    if (
+        receipt["schema"] != "p0e_rejected_raw_v1"
+        or receipt["status"] != "RETAINED"
+        or type(receipt["connection_id"]) is not int
+        or receipt["connection_id"] != conn["id"]
+        or type(name) is not str
+        or not re.fullmatch(r"rejected_0_[0-9a-f-]{36}\.txt", name)
+        or type(count) is not int
+        or type(receipt["raw_bytes"]) is not int
+        or not 0 < count == receipt["raw_bytes"] <= DIAG_MAX_REJECTED
+        or receipt["raw_sha256"] != row["raw_sha256"]
+    ):
+        return False
+    raw = read_diagnostic_file(root / name, count)
+    if len(raw) != count or hashlib.sha256(raw).hexdigest() != row["raw_sha256"]:
+        return False
+    wire = strict_json(raw)
+    events = wire["events"]
+    if (
+        wire["channel"] != "l2_data"
+        or type(wire["sequence_num"]) is not int
+        or type(conn["messages"]) is not int
+        or wire["sequence_num"] != row["sequence"]
+        or conn["messages"] != row["sequence"]
+        or type(events) is not list
+        or len(events) != row["event_count"]
+    ):
+        return False
+    index = row["event_index"]
+    selected = events[index]
+    product = row["product"]
+    return (
+        selected["type"] == "snapshot"
+        and selected["product_id"] == product
+        and type(selected["updates"]) is list
+        and len(selected["updates"]) == row["level_count"]
+        and sum(
+            earlier["type"] == "snapshot" and earlier["product_id"] == product
+            for earlier in events[:index]
+        ) == int(not row["already_committed_snapshot"])
+    )
+
+
+def duplicate_snapshot_kind(manifest, root):
     """Return only a same-socket subtype, never raw frames or event identifiers."""
     try:
         if (
@@ -132,9 +203,10 @@ def duplicate_snapshot_kind(manifest):
             or committed is not conn["snapshots"][p]
             or row["prior_updates"] != conn["updates"][p]
             or (not committed and (row["event_index"] == 0 or row["prior_updates"]))
+            or not rejected_snapshot_matches(root, conn, row)
         ):
             return None
-    except (KeyError, TypeError, ValueError):
+    except (IndexError, KeyError, OSError, RecursionError, TypeError, ValueError):
         return None
     return {
         "product": p,
@@ -152,21 +224,10 @@ def producer_summary(work):
         if len(roots) != 1:
             return {"manifest_present": False}
         source = roots[0] / "manifest.json"
-        if source.resolve(strict=True) != source:
-            return {"manifest_present": False}
-        with os.fdopen(
-            os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK),
-            "rb",
-        ) as stream:
-            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
-                return {"manifest_present": False}
-            raw = stream.read(DIAG_MAX_MANIFEST + 1)
-        if not 0 < len(raw) <= DIAG_MAX_MANIFEST:
-            return {"manifest_present": False}
-        result = strict_json(raw)
+        result = strict_json(read_diagnostic_file(source, DIAG_MAX_MANIFEST))
         if not isinstance(result, dict):
             return {"manifest_present": False}
-    except (OSError, ValueError, TypeError):
+    except (OSError, RecursionError, ValueError, TypeError):
         return {"manifest_present": False}
     summary = {
         "manifest_present": True,
@@ -183,7 +244,7 @@ def producer_summary(work):
         else [],
     }
     if "DUP_SNAPSHOT" in summary["producer_fault_codes"]:
-        detail = duplicate_snapshot_kind(result)
+        detail = duplicate_snapshot_kind(result, source.parent)
         if detail is not None:
             summary["duplicate_snapshot"] = detail
     return summary
