@@ -56,6 +56,7 @@ Last reviewed 2026-12-05 (00:22 UTC; isolated F6 paired synthetic verification c
 - Original Q7 and v34.1 matching existing ZIP SHA-256 pins were recovered from authorized local copies. R14 was recovered and verified structurally (outer member hashes, SQLite, and all 451 event-chain links); no underlying trials rerun or imported. GitHub private release transport still historically failed HTTP 401; local recovery is not a credentials repair and full CI qualification remains separate. See `docs/OFFLINE_ARCHIVE_RECOVERY_20261204.md`.
 - Local AF_UNIX restriction: rely on evidence from normal Linux Actions, not a mock proof or bypass.
 - Live evidence produced by the short CI run is aggregate provenance, not archive retention or exchange attestation. Distinguish stable feeds, verified implementation, and strategy performance.
+- Before freezing any future holdout, reconcile the known prior-access venue/product/source-time intervals with authorized manifest hashes. Equivalent or repackaged prior market intervals stay excluded; H4's manifest and native receiver-clock checks alone do not establish market-time disjointness or project-side feature availability. Private records are not published in this repository. No vendor pilot, live access, or holdout is approved by this note.
 
 ## Research registry pointer
 
