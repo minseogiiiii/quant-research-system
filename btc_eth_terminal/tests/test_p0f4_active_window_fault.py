@@ -1,5 +1,6 @@
 """Fault during an already streaming two-product window, never real market data."""
 
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -9,6 +10,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import ProxyHandler, build_opener
 
+from p0e4_quarantine_audit import verify as verify_quarantine
 from p0f2_live_observer import TapRejected
 from p0f4_failure_diagnostics import EntryFailure
 from p0f4_offline_policy import PRODUCTS, PolicyRejected
@@ -20,16 +22,21 @@ REAL_POPEN = subprocess.Popen
 
 
 class InjectingGateway(SegmentedGateway):
-    def __init__(self, work):
+    def __init__(self, work, *, after_windows=0):
         super().__init__()
         self.work = work
+        self.after_windows = after_windows
         self.pins = dict.fromkeys(PRODUCTS, 0)
         self.armed = False
 
     def get(self, opener, route, headers=None):
         code, data = super().get(opener, route, headers)
         parsed = urlsplit(route)
-        if parsed.path == "/api/v36/state" and code == 200:
+        if (
+            parsed.path == "/api/v36/state"
+            and code == 200
+            and len(self.windows) == self.after_windows
+        ):
             (product,) = parse_qs(parsed.query)["product"]
             with self.lock:
                 self.pins[product] += 1
@@ -51,17 +58,23 @@ class TrackedTap(SegmentedTap):
 
 class ActiveWindowFaultTests(unittest.TestCase):
     def test_two_active_sse_peers_lose_source_and_all_handles_are_revoked(self):
+        self.exercise("sequence", 0)
+
+    def test_duplicate_in_seventh_window_does_not_promote_first_six(self):
+        self.exercise("duplicate", 6)
+
+    def exercise(self, fault, after_windows):
         def synthetic_popen(*args, **kwargs):
             env = kwargs["env"]
             if env["SOAK_TEST_FIXTURE"] != "1":
                 raise AssertionError("FAULT_ONLY_IN_SYNTHETIC_FIXTURE")
-            kwargs["env"] = env | {"Q292_SYNTHETIC_FAULT": "sequence"}
+            kwargs["env"] = env | {"Q292_SYNTHETIC_FAULT": fault}
             return REAL_POPEN(*args, **kwargs)
 
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp).resolve() / "work"
             with (
-                InjectingGateway(work) as gateway,
+                InjectingGateway(work, after_windows=after_windows) as gateway,
                 TrackedTap(transport=gateway) as tap,
                 patch("p0f_public_180s.subprocess.Popen", synthetic_popen),
                 patch("v36_live_gateway.LiveHandler.log_message"),
@@ -80,6 +93,7 @@ class ActiveWindowFaultTests(unittest.TestCase):
                 self.assertTrue(gateway.armed)
                 self.assertEqual(gateway.active_peers_at_injection, 2)
                 self.assertFalse(gateway.complete.is_set())
+                self.assertEqual(len(gateway.windows), after_windows)
                 with self.assertRaises(PolicyRejected):
                     gateway.finish()
                 opener = build_opener(ProxyHandler({}))
@@ -104,6 +118,25 @@ class ActiveWindowFaultTests(unittest.TestCase):
                     "receiver_monitor", failure.exception, work
                 ).diagnostic
                 self.assertIn("P0F2_SOURCE_GAP", report["codes"])
+                if fault == "duplicate":
+                    self.assertEqual(report["producer"]["duplicate_snapshot"], {
+                        "kind": "AFTER_COMMITTED_SNAPSHOT",
+                        "product": "ETH-USD",
+                        "network_root_cause_proven": False,
+                    })
+                    (manifest,) = work.glob("soak_evidence/*/manifest.json")
+                    witness = verify_quarantine(
+                        manifest.parent,
+                        hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                        fixture=True,
+                    )
+                    self.assertTrue(witness["three_replay_parity"])
+                    self.assertTrue(witness["permanent_ingress_denial"])
+                    self.assertEqual(witness["epochs"], 1)
+                    self.assertEqual(len(witness["rejected_raw_receipts"]), 1)
+                    self.assertFalse(witness["research_admitted"])
+                    self.assertFalse(witness["orders_enabled"])
+
             self.assertFalse(tap.thread.is_alive())
             self.assertFalse(gateway.runner.is_alive())
         print(
@@ -113,6 +146,8 @@ class ActiveWindowFaultTests(unittest.TestCase):
                     "synthetic": True,
                     "source_gap": True,
                     "active_peers_at_injection": 2,
+                    "completed_windows": after_windows,
+                    "injected_fault": fault,
                     "both_state_and_cursor_revoked": True,
                     "child_reaped": True,
                     "run_qualified": False,

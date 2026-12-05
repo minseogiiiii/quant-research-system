@@ -32,10 +32,33 @@ def verify_segments(windows, *, fixture_schedule=None):
         isinstance(windows, (list, tuple)) and len(windows) == len(WINDOW_SLOTS),
         "SEGMENT_COUNT",
     )
+    matched = verify_segment_prefix(windows, fixture_schedule=fixture_schedule)
+    return {
+        "offline_segment_ledger_pass": True,
+        "windows": len(windows),
+        "planned_observation_seconds": (
+            sum(duration for _, duration in WINDOW_SLOTS)
+            if fixture_schedule is None
+            else None
+        ),
+        "fixture_wall_clock_verified": fixture_schedule is not None,
+        "matched_receipts": matched,
+        "continuous_sse_verified": False,
+        "live_30m_approved": False,
+        "orders_enabled": False,
+    }
+
+
+def verify_segment_prefix(windows, *, fixture_schedule=None):
+    """Check only completed windows; return counts, never a qualification."""
+    need(
+        isinstance(windows, (list, tuple)) and 1 <= len(windows) <= len(WINDOW_SLOTS),
+        "SEGMENT_COUNT",
+    )
     last = {}
     session = None
     matched = dict.fromkeys(sorted(PRODUCTS), 0)
-    scheduled_windows = zip(WINDOW_SLOTS, windows, strict=True)
+    scheduled_windows = zip(WINDOW_SLOTS[:len(windows)], windows, strict=True)
     for i, ((offset, duration), window) in enumerate(scheduled_windows):
         observed_session = window["session_before"]
         need(
@@ -77,7 +100,9 @@ def verify_segments(windows, *, fixture_schedule=None):
                 "SEGMENT_CLOSE",
             )
             # The scheduled end of each cooldown must precede the next slot.
-            drain_bound = WINDOW_SLOTS[i + 1][0] if i + 1 < len(windows) else DURATION
+            drain_bound = (
+                WINDOW_SLOTS[i + 1][0] if i + 1 < len(WINDOW_SLOTS) else DURATION
+            )
             exact_int(
                 window["drained_ns"], closed, drain_bound * NS, "SEGMENT_DRAIN_TIME"
             )
@@ -117,17 +142,4 @@ def verify_segments(windows, *, fixture_schedule=None):
                 )
             last[product] = published[-1]
             matched[product] += len(published)
-    return {
-        "offline_segment_ledger_pass": True,
-        "windows": len(windows),
-        "planned_observation_seconds": (
-            sum(duration for _, duration in WINDOW_SLOTS)
-            if fixture_schedule is None
-            else None
-        ),
-        "fixture_wall_clock_verified": fixture_schedule is not None,
-        "matched_receipts": matched,
-        "continuous_sse_verified": False,
-        "live_30m_approved": False,
-        "orders_enabled": False,
-    }
+    return matched

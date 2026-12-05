@@ -1,0 +1,45 @@
+name: P0-F4 isolated window parity and late duplicate
+on:
+  push:
+    branches: ['development/p0f4-early-window-parity-20261205']
+permissions:
+  contents: read
+jobs:
+  isolated-window:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts:${{ github.workspace }}/btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install ruff==0.15.22
+      - name: Check code and run isolated Linux socket tests
+        run: |
+          set -euo pipefail
+          target="$RUNNER_TEMP/p0f4-window-evidence"
+          mkdir -m 700 "$target"
+          ruff check . | tee "$target/ruff.txt"
+          PY="$(command -v python)"
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
+              test_p0f4_segment_ledger test_p0f4_supervised_gateway \
+              test_p0f4_failure_diagnostics test_p0f4_producer_fixture \
+              test_p0f4_active_window_fault test_p0f4_segmented_fixture
+          ' bash "$(id -un)" "$PY" 2>&1 | tee "$target/tests.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0f4-window-evidence
+          path: ${{ runner.temp }}/p0f4-window-evidence/
+          if-no-files-found: error
+          retention-days: 14

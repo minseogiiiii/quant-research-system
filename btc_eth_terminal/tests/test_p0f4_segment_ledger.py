@@ -1,10 +1,12 @@
 import copy
 import hashlib
 import unittest
+from unittest.mock import patch
 
 from p0f3_http_sse import MAX_STREAM_BYTES
 from p0f4_offline_policy import NS, WINDOW_SLOTS, PolicyRejected
-from p0f4_segment_ledger import verify_segments
+from p0f4_segment_ledger import verify_segment_prefix, verify_segments
+from p0f4_supervised_gateway import SupervisedGateway, SupervisedSchedule
 
 
 def receipts():
@@ -37,6 +39,35 @@ class SegmentLedgerTests(unittest.TestCase):
         self.assertEqual(result["matched_receipts"], {"BTC-USD": 21, "ETH-USD": 21})
         self.assertFalse(result["continuous_sse_verified"])
         self.assertFalse(result["live_30m_approved"])
+
+    def test_prefix_counts_never_qualify_full_run_and_keep_real_cutoff(self):
+        evidence = receipts()[:6]
+        self.assertEqual(
+            verify_segment_prefix(evidence), {"BTC-USD": 18, "ETH-USD": 18}
+        )
+        with self.assertRaisesRegex(PolicyRejected, "SEGMENT_COUNT"):
+            verify_segments(evidence)
+        evidence[-1]["drained_ns"] = WINDOW_SLOTS[6][0] * NS + 1
+        with self.assertRaisesRegex(PolicyRejected, "SEGMENT_DRAIN_TIME"):
+            verify_segment_prefix(evidence)
+
+    def test_supervised_coordinator_stops_after_a_mismatched_window(self):
+        gateway = SupervisedGateway()
+        gateway.schedule = SupervisedSchedule(1, "a" * 32)
+        gateway.ready.set()
+        rows = receipts()
+        for w in rows:
+            for key in ("opened_ns", "closed_ns", "drained_ns"):
+                w[key] += 1
+        btc = rows[1]["products"]["BTC-USD"]["http"]
+        btc[1] = (btc[1][0], "f" * 64)
+        with patch.object(gateway, "take_window", side_effect=rows) as take:
+            gateway.coordinate()
+        self.assertEqual(take.call_count, 2)
+        self.assertEqual(len(gateway.windows), 1)
+        self.assertFalse(gateway.complete.is_set())
+        with self.assertRaisesRegex(PolicyRejected, "SEGMENT_EXACT_PARITY"):
+            gateway.checkpoint()
 
     def test_dropped_row_and_valid_but_changed_digest_fail(self):
         for ingress in ("http", "sse"):

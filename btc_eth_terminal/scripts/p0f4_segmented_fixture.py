@@ -23,7 +23,7 @@ from p0f4_failure_diagnostics import SAFE_CODES
 from p0f4_fixture_schedule import OFFSETS, OPEN_SLOP_NS, WINDOW_SECONDS, FixtureSchedule
 from p0f4_guarded_fixture import GuardedTap
 from p0f4_offline_policy import NS, PRODUCTS, PolicyRejected, need
-from p0f4_segment_ledger import verify_segments
+from p0f4_segment_ledger import verify_segment_prefix, verify_segments
 from p0f4_window_lease import LeaseLedger
 from p0f_public_180s import F4_SEGMENTED_FIXTURE_DURATION, assess, capture
 from v36_live_gateway import server_for_live
@@ -51,6 +51,11 @@ class SegmentedGateway(GatewayWitness):
 
     def verify_windows(self):
         return verify_segments(self.windows, fixture_schedule=self.schedule)
+
+    def verify_progress(self, window):
+        return verify_segment_prefix(
+            [*self.windows, window], fixture_schedule=self.schedule
+        )
 
     def timing_receipt(self):
         return {
@@ -291,7 +296,9 @@ class SegmentedGateway(GatewayWitness):
                 return
             with ThreadPoolExecutor(max_workers=len(PRODUCTS)) as pool:
                 for i in range(len(OFFSETS)):
-                    self.windows.append(self.take_window(pool, i))
+                    window = self.take_window(pool, i)
+                    self.verify_progress(window)
+                    self.windows.append(window)
             self.verify_windows()
             self.complete.set()
         except Exception as exc:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from p0f4_offline_policy import NS, PRODUCTS, need
-from p0f4_segment_ledger import EDGE_SLOP_NS, verify_segments
+from p0f4_segment_ledger import EDGE_SLOP_NS, verify_segment_prefix, verify_segments
 from p0f4_segmented_fixture import SegmentedGateway
 from p0f4_window_lease import LeaseLedger, leases
 
@@ -63,9 +63,9 @@ class SupervisedGateway(SegmentedGateway):
         schedule.check_health(health)
         return schedule, LeaseLedger(now_ns, session)
 
-    def verify_windows(self):
+    def relative_windows(self, windows):
         rel = []
-        for window in self.windows:
+        for window in windows:
             need(
                 window["session_before"] == self.schedule.session,
                 "SUPERVISED_WINDOW_SESSION",
@@ -77,7 +77,13 @@ class SupervisedGateway(SegmentedGateway):
                     for k in ("opened_ns", "closed_ns", "drained_ns")
                 }
             )
-        return verify_segments(rel)
+        return rel
+
+    def verify_progress(self, window):
+        return verify_segment_prefix(self.relative_windows([*self.windows, window]))
+
+    def verify_windows(self):
+        return verify_segments(self.relative_windows(self.windows))
 
     def timing_receipt(self):
         report = self.lease_ledger.seal()
