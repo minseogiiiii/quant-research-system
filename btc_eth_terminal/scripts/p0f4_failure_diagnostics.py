@@ -9,6 +9,7 @@ from pathlib import Path
 
 from independent_soak_replay import strict_json
 from p0f4_offline_policy import PolicyRejected
+from q293_b4_diagnostics import fault_class, validate_duplicate_snapshot
 
 TOKEN = re.compile(r"[A-Z][A-Z0-9_]{2,63}")
 SAFE_CODES = {
@@ -97,6 +98,50 @@ def exception_codes(exc):
     return sorted(out)[:8]
 
 
+def duplicate_snapshot_kind(manifest):
+    """Return only a same-socket subtype, never raw frames or event identifiers."""
+    try:
+        if (
+            manifest["finished"] is not True
+            or manifest["finish_reason"] != "P0F4_FIRST_SOURCE_FAULT"
+            or manifest["orders_enabled"] is not False
+            or type(manifest["total_reconnects"]) is not int
+            or manifest["total_reconnects"] != 0
+            or type(manifest["connections"]) is not list
+            or type(manifest["faults"]) is not list
+        ):
+            return None
+        (conn,) = manifest["connections"]
+        (fault,) = manifest["faults"]
+        if (
+            type(conn["id"]) is not int
+            or conn["id"] != 0
+            or type(fault["connection_id"]) is not int
+            or fault["connection_id"] != conn["id"]
+            or fault_class(fault["reason"]) != "DUP_SNAPSHOT"
+            or conn["integrity_fault"] is not True
+            or conn["state"] != "QUARANTINED"
+        ):
+            return None
+        row = validate_duplicate_snapshot(conn, conn["duplicate_snapshot_receipt"])
+        p = row["product"]
+        committed = row["already_committed_snapshot"]
+        if (
+            row["previous_committed_sequence"] != conn["last_sequence"]
+            or committed is not conn["snapshots"][p]
+            or row["prior_updates"] != conn["updates"][p]
+            or (not committed and (row["event_index"] == 0 or row["prior_updates"]))
+        ):
+            return None
+    except (KeyError, TypeError, ValueError):
+        return None
+    return {
+        "product": p,
+        "kind": "AFTER_COMMITTED_SNAPSHOT" if committed else "WITHIN_ONE_ENVELOPE",
+        "network_root_cause_proven": False,
+    }
+
+
 def producer_summary(work):
     """Read only the bounded manifest and disclose allowlisted classifications."""
     try:
@@ -122,7 +167,7 @@ def producer_summary(work):
             return {"manifest_present": False}
     except (OSError, ValueError, TypeError):
         return {"manifest_present": False}
-    return {
+    summary = {
         "manifest_present": True,
         "finished": result.get("finished") is True,
         "finish_codes": allowed_codes(result.get("finish_reason")),
@@ -136,6 +181,11 @@ def producer_summary(work):
         if isinstance(result.get("faults"), list)
         else [],
     }
+    if "DUP_SNAPSHOT" in summary["producer_fault_codes"]:
+        detail = duplicate_snapshot_kind(result)
+        if detail is not None:
+            summary["duplicate_snapshot"] = detail
+    return summary
 
 
 class EntryFailure(PolicyRejected):

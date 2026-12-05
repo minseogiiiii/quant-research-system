@@ -73,6 +73,35 @@ def fault_class(reason):
     return "UNKNOWN_REDACTED"
 
 
+def validate_duplicate_snapshot(c, r):
+    """Verify and project the existing Q294 collector forensic schema."""
+    if not isinstance(r, dict):
+        raise ValueError("DUP_SNAPSHOT_RECEIPT_SCHEMA")
+    keys = ("connection_id", "sequence", "event_index", "event_count",
+            "level_count", "prior_updates")
+    prev = r.get("previous_committed_sequence")
+    if (r.get("schema") != "q294_dup_snapshot_v1"
+            or not all(type(r.get(k)) is int and 0 <= r[k] < 10**9
+                       for k in keys)
+            or r["connection_id"] != c["id"]
+            or "previous_committed_sequence" not in r
+            or not (prev is None and r["sequence"] == 0
+                    or type(prev) is int and 0 <= prev < 10**9
+                    and r["sequence"] == prev + 1)
+            or not 0 <= r["event_index"] < r["event_count"]
+            or r["product"] not in ("BTC-USD", "ETH-USD")
+            or type(r.get("already_committed_snapshot")) is not bool
+            or r.get("same_socket") is not True
+            or r.get("root_cause_proven") is not False
+            or not isinstance(r.get("raw_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", r["raw_sha256"])):
+        raise ValueError("DUP_SNAPSHOT_RECEIPT_SCHEMA")
+    public_keys = (*keys, "previous_committed_sequence", "product",
+                   "already_committed_snapshot", "same_socket",
+                   "root_cause_proven", "raw_sha256")
+    return {k: r[k] for k in public_keys}
+
+
 def manifest_receipt(path):
     """Read final, quiescent manifest only. Do not trust an arbitrary fault string."""
     path = Path(path)
@@ -104,31 +133,7 @@ def manifest_receipt(path):
             r = c.get("duplicate_snapshot_receipt")
             if r is None:
                 continue
-            if not isinstance(r, dict):
-                raise ValueError("DUP_SNAPSHOT_RECEIPT_SCHEMA")
-            keys = ("connection_id", "sequence", "event_index", "event_count",
-                    "level_count", "prior_updates")
-            prev = r.get("previous_committed_sequence")
-            if (r.get("schema") != "q294_dup_snapshot_v1"
-                    or not all(type(r.get(k)) is int and 0 <= r[k] < 10**9
-                               for k in keys)
-                    or r["connection_id"] != c["id"]
-                    or "previous_committed_sequence" not in r
-                    or not (prev is None and r["sequence"] == 0
-                            or type(prev) is int and 0 <= prev < 10**9
-                            and r["sequence"] == prev + 1)
-                    or not 0 <= r["event_index"] < r["event_count"]
-                    or r["product"] not in ("BTC-USD", "ETH-USD")
-                    or type(r.get("already_committed_snapshot")) is not bool
-                    or r.get("same_socket") is not True
-                    or r.get("root_cause_proven") is not False
-                    or not isinstance(r.get("raw_sha256"), str)
-                    or not re.fullmatch(r"[0-9a-f]{64}", r["raw_sha256"])):
-                raise ValueError("DUP_SNAPSHOT_RECEIPT_SCHEMA")
-            public_keys = (*keys, "previous_committed_sequence", "product",
-                           "already_committed_snapshot", "same_socket",
-                           "root_cause_proven", "raw_sha256")
-            duplicate_snapshots.append({k: r[k] for k in public_keys})
+            duplicate_snapshots.append(validate_duplicate_snapshot(c, r))
         finish = m.get("finish_reason")
         return {"status": "MANIFEST_READ", "manifest_sha256":
                 hashlib.sha256(raw).hexdigest(), "faults": faults,

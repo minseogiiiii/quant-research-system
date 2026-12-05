@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from p0f4_failure_diagnostics import producer_summary
 from p0f_public_180s import COLLECTOR, MOCK
 
 
@@ -54,6 +55,38 @@ class ProducerFixtureTests(unittest.TestCase):
             self.assertGreaterEqual(conn["messages"], 1)
             (fault,) = manifest["faults"]
             self.assertIn("SEQUENCE_GAP", fault["reason"])
+
+    def test_duplicate_snapshot_producer_quarantines_and_exports_only_subtype(self):
+        cases = (
+            ("duplicate", "AFTER_COMMITTED_SNAPSHOT", 2),
+            ("within_envelope", "WITHIN_ONE_ENVELOPE", 0),
+        )
+        for fault, kind, committed_messages in cases:
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp).resolve()
+                (work / "inject_fault").touch()
+                run = run_producer(work, Q292_SYNTHETIC_FAULT=fault)
+                self.assertEqual(run.returncode, 2, run.stderr)
+                (path,) = work.glob("soak_evidence/*/manifest.json")
+                m = json.loads(path.read_bytes())
+                self.assertEqual(m["messages"], committed_messages)
+                self.assertEqual(m["total_reconnects"], 0)
+                self.assertFalse(m["orders_enabled"])
+                self.assertFalse(m["ready_for_research"])
+                result = producer_summary(work)
+                self.assertEqual(result["producer_fault_codes"], ["DUP_SNAPSHOT"])
+                self.assertEqual(result["duplicate_snapshot"], {
+                    "product": "ETH-USD",
+                    "kind": kind,
+                    "network_root_cause_proven": False,
+                })
+                self.assertNotIn("raw_sha256", json.dumps(result))
+                conn = m["connections"][0]
+                conn["duplicate_snapshot_receipt"]["prior_updates"] += 1
+                path.write_text(json.dumps(m))
+                result = producer_summary(work)
+                self.assertEqual(result["producer_fault_codes"], ["DUP_SNAPSHOT"])
+                self.assertNotIn("duplicate_snapshot", result)
 
     def test_oversized_first_snapshot_never_commits(self):
         with tempfile.TemporaryDirectory() as work:

@@ -1,0 +1,37 @@
+name: P0-F4 duplicate snapshot diagnostics (offline only)
+on:
+  push:
+    branches: ['development/p0f4-duplicate-snapshot-diagnostics-20261205']
+permissions:
+  contents: read
+jobs:
+  redacted-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts:${{ github.workspace }}/btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install ruff==0.15.22
+      - name: Check code and exercise fixture-only diagnostics with network disabled
+        run: |
+          set -euo pipefail
+          ruff check .
+          node --check btc_eth_terminal/tests/q292_dual_source_mock.mjs
+          PY="$(command -v python)"
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
+              test_p0f4_failure_diagnostics test_p0f4_producer_fixture \
+              test_q293_b4_diagnostics test_q294_duplicate_snapshot \
+              test_p0e_quarantine_collector
+          ' bash "$(id -un)" "$PY"

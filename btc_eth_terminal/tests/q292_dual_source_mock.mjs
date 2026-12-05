@@ -3,7 +3,7 @@ import fs from 'node:fs';
 if(process.env.SOAK_TEST_FIXTURE!=='1')throw Error('SYNTHETIC_ONLY');
 const products=['BTC-USD','ETH-USD'];
 const fault=process.env.Q292_SYNTHETIC_FAULT??'';
-if(!['','duplicate','sequence','heartbeat','eth_stale'].includes(fault))throw Error('BAD_FIXTURE_FAULT');
+if(!['','duplicate','within_envelope','sequence','heartbeat','eth_stale'].includes(fault))throw Error('BAD_FIXTURE_FAULT');
 let sockets=0;
 const levels=n=>Array.from({length:10},(_,i)=>({
  side:'bid',price_level:String(n-i),new_quantity:String(i+1),event_time:'2026-01-01T00:00:00Z'
@@ -31,9 +31,14 @@ class Fixture {
   if(++this.sent!==3)return;
   setTimeout(()=>{
    if(this.closed)return;
-   this.emit('l2_data',products.map((product_id,i)=>({
+   const initial=products.map((product_id,i)=>({
     product_id,type:'snapshot',updates:levels(100*(i+1))
-   })));
+   }));
+   if(fault==='within_envelope'&&fs.existsSync('inject_fault')){
+    this.emit('l2_data',[...initial,initial[1]]);
+    return;
+   }
+   this.emit('l2_data',initial);
    this.emit('subscriptions',[{subscriptions:{
     level2:products,market_trades:products,heartbeats:['heartbeats']
    }}]);
