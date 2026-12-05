@@ -1,0 +1,42 @@
+name: F6 synthetic paired study evidence
+on:
+  push:
+    branches: ['development/f6-synthetic-study-20261205']
+permissions:
+  contents: read
+jobs:
+  synthetic-study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts:${{ github.workspace }}/btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 ruff==0.15.22
+      - name: Repository lint and isolated synthetic replay
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/f6-synthetic"
+          mkdir -m 700 "$dir"
+          ruff check . 2>&1 | tee "$dir/ruff.txt"
+          PY="$(command -v python)"
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
+              test_f6_synthetic_study test_f6_synthetic_paired_gate \
+              test_f6_synthetic_pair_replay test_f6_timing_placebo \
+              test_u2d_f7_execution_evidence test_f6_liquidity_recovery \
+              test_f7_pnl_attribution test_f7_cost_sensitivity
+          ' bash "$(id -un)" "$PY" 2>&1 | tee "$dir/tests.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f6-synthetic-study-evidence
+          path: ${{ runner.temp }}/f6-synthetic/
+          if-no-files-found: error
+          retention-days: 14

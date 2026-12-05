@@ -51,7 +51,7 @@ def select(decision, signal, *, arm, start, product, day, density):
     return should_trigger(product, day, index, density=density, eligible=True)
 
 
-def run_fixture(packets, *, source_kind, day, product, density):
+def run_fixture(packets, *, source_kind, day, product, density, score=False):
     require(source_kind == "SYNTHETIC_TEST_ONLY", "SOURCE")
     require(
         type(day) is date and product in PRODUCTS and type(density) is FrozenDensity,
@@ -91,6 +91,7 @@ def run_fixture(packets, *, source_kind, day, product, density):
                     policy,
                     return_clock=PRE_PACKET_LEFT_CLOSED,
                     entry_rule=rule,
+                    session_score=score,
                 )
             except ValueError as exc:
                 if str(exc) not in ("U2D_FINAL_GRID_NOT_FLAT", "U2D_MISSING_HELD_MARK"):
@@ -106,6 +107,9 @@ def run_fixture(packets, *, source_kind, day, product, density):
                 and evidence["f7_accounting_parity"],
                 "EXECUTION_COVERAGE",
             )
+            if score and bars["session_score"]["fresh_grid_decisions"] != EPOCH_SECONDS:
+                group[arm] = {"status": "INCONCLUSIVE_STALE_OR_MISSING_GRID"}
+                continue
             grids.add(grid)
             packet_hashes.add(evidence["canonical_packet_stream_sha256"])
             group[arm] = {
@@ -115,9 +119,11 @@ def run_fixture(packets, *, source_kind, day, product, density):
                 "trade_costs_quote": bars["total_quote_costs"],
                 "independent_f7_accounting_verified": True,
             }
+            if score:
+                group[arm]["session_score"] = bars["session_score"]
     require(len(packet_hashes) <= 1 and len(grids) <= 1, "ARM_PARITY")
     complete = all(
-        arm["status"] != "INCONCLUSIVE_UNRESOLVED_OR_UNMARKED"
+        arm["status"] in ("MODELED_ROUNDTRIPS", "NO_TRADE")
         for scenario in results.values()
         for arm in scenario.values()
     )
@@ -125,6 +131,7 @@ def run_fixture(packets, *, source_kind, day, product, density):
         "schema": "f6_synthetic_pair_depth_replay_v1",
         "status": "SYNTHETIC_PAIR_OK" if complete else "SYNTHETIC_PAIR_INCONCLUSIVE",
         "scope_sha256": sha(scope),
+        **({"packet_stream_sha256": next(iter(packet_hashes), None)} if score else {}),
         "same_synthetic_source_and_grid_for_completed_arms": bool(packet_hashes),
         "cash_control_assumes_no_positions": True,
         "arms_use_separate_simulated_capital": True,

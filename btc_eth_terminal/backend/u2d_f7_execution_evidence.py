@@ -6,7 +6,9 @@ model registration, independently authenticated packets or OOS approval.
 from __future__ import annotations
 
 import hashlib
+import math
 from decimal import ROUND_HALF_EVEN, Decimal, localcontext
+from fractions import Fraction
 
 from f6_liquidity_recovery import project
 from f7_pnl_attribution import COSTS, close, summarize
@@ -44,13 +46,23 @@ class BoundedTrace(list):
         super().append(row)
 
 
-def attribute(trace, report, *, return_clock=LEGACY_CLOCK):
+def session_units(initial, final, drawdown):
+    # Exact rational rounding, even if the division has no terminating decimal.
+    scale = SCALE / Fraction(initial)
+    return {
+        "net_units": round((Fraction(final) - Fraction(initial)) * scale),
+        "drawdown_units": math.ceil(Fraction(drawdown) * scale),
+    }
+
+
+def attribute(trace, report, *, return_clock=LEGACY_CLOCK, session_score=False):
     """Independent scalar ledger with mark-to-mid and exact per-fill costs."""
     need(return_clock in (LEGACY_CLOCK, PRE_PACKET_LEFT_CLOSED), "CLOCK_POLICY")
     with localcontext() as ctx:
         ctx.prec = 80
         initial = dec(report["baseline_cash"])
         cash, qty, mid = initial, ZERO, None
+        peak, worst = initial, ZERO
         prior_equity = None
         prior_grid = None
         first_grid = None
@@ -143,6 +155,9 @@ def attribute(trace, report, *, return_clock=LEGACY_CLOCK):
                 mark(price)
                 equity = cash + (qty * price if qty else ZERO)
                 need(equity > 0, "EQUITY")
+                if session_score:
+                    peak = max(peak, equity)
+                    worst = max(worst, peak - equity)
                 if prior_grid is None:
                     need(qty == 0 and equity == initial and fills == 0, "INITIAL")
                     first_grid = t
@@ -194,7 +209,7 @@ def attribute(trace, report, *, return_clock=LEGACY_CLOCK):
             and close(prior_equity, cash),
             "FINAL_RECONCILIATION",
         )
-        return {
+        result = {
             "grid_start_ms": first_grid,
             "grid_end_ms": prior_grid,
             "interval_ms": interval,
@@ -208,10 +223,16 @@ def attribute(trace, report, *, return_clock=LEGACY_CLOCK):
             "final_cash": str(cash),
             "fills": fills,
         }
+        if session_score:
+            result["session_score"] = session_units(initial, cash, worst) | {
+                "fresh_grid_decisions": report["valid_decisions"],
+            }
+        return result
 
 
 def execute(
     factory, product, policy=None, *, return_clock=LEGACY_CLOCK, entry_rule=None,
+    session_score=False,
 ):
     """Run original strategy then original F7 witness on identical packet bytes."""
     hashes = []
@@ -233,7 +254,9 @@ def execute(
 
     trace = BoundedTrace()
     report = project(packets(), product, policy, trace=trace, entry_rule=entry_rule)
-    bars = attribute(trace, report, return_clock=return_clock)
+    bars = attribute(
+        trace, report, return_clock=return_clock, session_score=session_score
+    )
     original, f7 = summarize(packets(), product, policy, entry_rule=entry_rule)
     need(len(hashes) == 2 and hashes[0] == hashes[1], "SOURCE_REPEAT_MISMATCH")
     need(original == report, "STRATEGY_REPORT_PARITY")
