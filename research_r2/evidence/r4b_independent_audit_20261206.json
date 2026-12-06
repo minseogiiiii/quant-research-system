@@ -1,0 +1,25 @@
+{
+  "source_run": 47697797794,
+  "source_artifact": 16007548331,
+  "zip_sha256": "4bdfa505d8219242d5036ef2d3c2e7ddb66c993f11f990a61ab71b57a7cdf6a3",
+  "report_sha256": "b8b17c515c6735010a05b4e01bf9a65744ec9f1b9fc20ea334bfbea5148c77fd",
+  "status": "PASS_DERIVED_NUMERICAL_RECONCILIATION",
+  "checks": {
+    "zip_and_report_sha256": "PASS",
+    "source_receipts": 223,
+    "vendor_receipt_sha_match_to_prior": "PASS",
+    "funding_join_rows": 256,
+    "btc_oi_join_rows": 125,
+    "point_in_time_feature_timestamp_bounds": "PASS under specified assumed lags",
+    "r3_feature_prefix_and_outcome_for_funding_rows": "PASS",
+    "independent_numpy_refit_and_mse_cases": 22,
+    "independent_cost_model_cases": 22,
+    "independent_incremental_mse_cases": 8
+  },
+  "limitations": [
+    "Independent recalculation used derived rows, not original vendor ZIPs; actual historical feature publication not attested",
+    "Confidence intervals not independently recomputed",
+    "2023-24 reused retrospective period; no blind performance or executable alpha"
+  ],
+  "decision": "No strategy promotion. Original paired R4 remains blocked. BTC post-OI absolute-return error improvement is a weak research candidate only; adjusted CI includes zero."
+}
