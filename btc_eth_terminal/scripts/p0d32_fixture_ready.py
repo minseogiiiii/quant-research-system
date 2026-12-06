@@ -3,7 +3,7 @@
 import hashlib
 from pathlib import Path
 
-from independent_soak_replay import strict_json
+from independent_soak_replay import price, strict_json
 from p0d32_offline_policy import FRAME, MESSAGES
 from p0f4_failure_diagnostics import (
     DIAG_MAX_ARCHIVED_PREFIX,
@@ -117,6 +117,15 @@ def has_fixture_ready_prefix(root, manifest_sha, through):
                             snapshots.add(product)
                         elif event["type"] != "update" or product not in snapshots:
                             return False
+                        # A valid hash only proves the bytes; a nonempty list
+                        # alone is not book-level evidence.
+                        for level in event["updates"]:
+                            if type(level) is not dict or level["side"] not in (
+                                "bid", "offer"
+                            ):
+                                return False
+                            price(level["price_level"])
+                            price(level["new_quantity"], zero=event["type"] == "update")
                 elif wire["channel"] not in {
                     "heartbeats", "subscriptions", "market_trades"
                 }:

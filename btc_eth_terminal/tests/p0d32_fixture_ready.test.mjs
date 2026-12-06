@@ -21,9 +21,10 @@ function proof(root,through,pin=sha(read(root))){
   root,pin,String(through)],
  {encoding:'utf8',timeout:3000}).trim()==='1';
 }
-function row(seq,product,type='snapshot'){
+const validLevel={side:'bid',price_level:'100',new_quantity:'1',event_time:UTC};
+function row(seq,product,type='snapshot',updates=[validLevel]){
  const raw_text=JSON.stringify({channel:'l2_data',events:[{product_id:product,type,
-   updates:[{side:'bid',price_level:'100',new_quantity:'1',event_time:UTC}]}],
+   updates}],
    sequence_num:seq,timestamp:UTC});
  return Buffer.from(JSON.stringify({connection_id:0,received_utc:UTC,
   local_monotonic_ns:String(seq+1),raw_text,sha256:sha(raw_text)})+'\n');
@@ -89,4 +90,40 @@ test('an injected fsync failure cannot issue readiness or reopen the writer',asy
  assert.equal(w.state,'failed');
  assert.equal(proof(root,1),false);
  assert.throws(()=>w.submit(2,row(2,'ETH-USD','update')),/D8_NOT_OPEN/);
+});
+
+test('durably sealed malformed levels cannot establish ready evidence',async t=>{
+ const cases=[
+  ['null level',null],
+  ['invalid side',{...validLevel,side:'unknown'}],
+  ['zero price',{...validLevel,price_level:'0'}],
+  ['nonfinite price',{...validLevel,price_level:'NaN'}],
+  ['negative size',{...validLevel,new_quantity:'-1'}],
+  ['zero-only snapshot',{...validLevel,new_quantity:'0'}],
+  ['numeric size rather than text',{...validLevel,new_quantity:1}],
+ ];
+ for(const [label,level] of cases)await t.test(label,async tt=>{
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'d32-bad-level-'));
+  const root=path.join(temp,'archive'),w=new CollectorArchiveWriter({...options,root});
+  tt.after(async()=>{await w.abort();fs.rmSync(temp,{recursive:true,force:true});});
+  await w.ready;
+  await w.submit(0,row(0,'BTC-USD'));
+  await w.submit(1,row(1,'ETH-USD','snapshot',[level]));
+  const barrier=await w.sealFixturePrefix();
+  assert.equal(barrier.sealedThrough,1);
+  assert.equal(JSON.parse(read(root)).messages,2);
+  assert.equal(proof(root,1),false);
+ });
+});
+
+test('a zero-size update can remove a level after a valid synthetic snapshot',async t=>{
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'d32-delete-level-'));
+ const root=path.join(temp,'archive'),w=new CollectorArchiveWriter({...options,root});
+ t.after(async()=>{await w.abort();fs.rmSync(temp,{recursive:true,force:true});});
+ await w.ready;
+ await w.submit(0,row(0,'BTC-USD'));
+ await w.submit(1,row(1,'ETH-USD'));
+ await w.submit(2,row(2,'ETH-USD','update',[{...validLevel,new_quantity:'0'}]));
+ assert.equal((await w.sealFixturePrefix()).sealedThrough,2);
+ assert.equal(proof(root,2),true);
 });
