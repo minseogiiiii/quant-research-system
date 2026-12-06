@@ -1,0 +1,493 @@
+{
+  "scope": "DEVELOPMENT_ONLY",
+  "run_id": 47690580164,
+  "job_id": 146211890091,
+  "source_commit": "cdd20324b912a70ec47f4b1776e77a67855e64c5",
+  "artifact_id": 16003809482,
+  "artifact_api_digest": "sha256:41c0425f98e7003002faac219fcf84af4d63754dc31d9f5595de4d9062405105",
+  "artifact_report_sha256": "9bc791bbfc9b29235579ccb3deca88ccbe44d1792c314db5e1c4c148e80f831a",
+  "note": "Aggregate parsed from completed job log; artifact digest reported by GitHub metadata, artifact bytes not independently downloaded. Raw data temporary only. No validation or holdout access. Not eligible for promotion. Do not retune on observed development results without new preregistered study.",
+  "report": {
+    "study": "R1-VOL-REGIME-v1",
+    "scope": "HISTORICAL_DEVELOPMENT_ONLY",
+    "implementation": "compact independent remote runner; not exact local candidate",
+    "code_sha256": "441002face71c883b8100c1622e7c865d381962ebfe956962402faf8b641523d",
+    "start": "2020-01-01",
+    "end_exclusive": "2023-01-01",
+    "rows_per_product": {
+      "BTC-USD": 1096,
+      "ETH-USD": 1096
+    },
+    "source_receipts": [
+      {
+        "product": "BTC-USD",
+        "start": "2020-01-01",
+        "end_exclusive": "2020-09-07",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2020-01-01T00%3A00%3A00Z&end=2020-09-06T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:08.708384+00:00",
+        "raw_sha256": "c46368d336acef25f78cde7afd6db460ada3afd24035762eda41bf96d4b346c8",
+        "raw_bytes": 14367,
+        "rows": 250,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "BTC-USD",
+        "start": "2020-09-07",
+        "end_exclusive": "2021-05-15",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2020-09-07T00%3A00%3A00Z&end=2021-05-14T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:09.168219+00:00",
+        "raw_sha256": "0b0b3c13723d5765f939f7b945cb75cba452a0d87eee3dbc3bb3bc334f688ce7",
+        "raw_bytes": 15145,
+        "rows": 250,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "BTC-USD",
+        "start": "2021-05-15",
+        "end_exclusive": "2022-01-20",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-05-15T00%3A00%3A00Z&end=2022-01-19T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:09.629200+00:00",
+        "raw_sha256": "6e7a58dac76b76c8cd343479ba65b59248ed829bf1c80a67b65a10fe7b7061eb",
+        "raw_bytes": 15323,
+        "rows": 250,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "BTC-USD",
+        "start": "2022-01-20",
+        "end_exclusive": "2022-09-27",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-01-20T00%3A00%3A00Z&end=2022-09-26T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:10.088229+00:00",
+        "raw_sha256": "e400b4aaa9abc8bb6a93f78fcb1885b6e363c6a18c5c190de5726912f4242db5",
+        "raw_bytes": 15432,
+        "rows": 250,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "BTC-USD",
+        "start": "2022-09-27",
+        "end_exclusive": "2023-01-01",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-09-27T00%3A00%3A00Z&end=2022-12-31T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:10.564789+00:00",
+        "raw_sha256": "e2472639209244715949613592f9cf3e46672c892658b7f1a9ed390f2823da92",
+        "raw_bytes": 5981,
+        "rows": 96,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "ETH-USD",
+        "start": "2020-01-01",
+        "end_exclusive": "2020-09-07",
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2020-01-01T00%3A00%3A00Z&end=2020-09-06T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:11.030655+00:00",
+        "raw_sha256": "4086564e2bdf00d377ec7596dc5b533f0c3fc7b6bd781d29f8e27d36e6af9979",
+        "raw_bytes": 13839,
+        "rows": 250,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "ETH-USD",
+        "start": "2020-09-07",
+        "end_exclusive": "2021-05-15",
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2020-09-07T00%3A00%3A00Z&end=2021-05-14T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:11.521558+00:00",
+        "raw_sha256": "8c119b9a9b87695a4fd6804bf6fe3aaa5eab44e6989d79c821607ea9ee63f68f",
+        "raw_bytes": 14290,
+        "rows": 250,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "ETH-USD",
+        "start": "2021-05-15",
+        "end_exclusive": "2022-01-20",
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-05-15T00%3A00%3A00Z&end=2022-01-19T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:12.013675+00:00",
+        "raw_sha256": "ab58a46d9388bb72c2981a240730c3d212ebf03eee1e63b67433b4689915ec86",
+        "raw_bytes": 14735,
+        "rows": 250,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "ETH-USD",
+        "start": "2022-01-20",
+        "end_exclusive": "2022-09-27",
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-01-20T00%3A00%3A00Z&end=2022-09-26T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:12.522472+00:00",
+        "raw_sha256": "faec7dc419dd09e3f8d97c370180bc954664ec9162496922f585dd304b955d2a",
+        "raw_bytes": 14903,
+        "rows": 250,
+        "pre_start_rows_discarded": 0
+      },
+      {
+        "product": "ETH-USD",
+        "start": "2022-09-27",
+        "end_exclusive": "2023-01-01",
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-09-27T00%3A00%3A00Z&end=2022-12-31T23%3A59%3A59Z&granularity=86400",
+        "retrieved_at_utc": "2026-12-06T19:18:12.976385+00:00",
+        "raw_sha256": "79284324082899a4bf5662dc8ff368da51c36db58877a2c5e97b8a56d6a70176",
+        "raw_bytes": 5739,
+        "rows": 96,
+        "pre_start_rows_discarded": 0
+      }
+    ],
+    "normalized_sha256": {
+      "BTC-USD": "144264d189955df811e22d6f0600f1a1a213cf1a791286359702f53478287c2e",
+      "ETH-USD": "34a4b865a425fd3f5c9a53bd797884267949961e2cf998dc99c7ab84b5ee870b"
+    },
+    "raw_retention": "temporary runner only; no raw public upload",
+    "availability": "assumed historical bar end, not measured",
+    "products": {
+      "BTC-USD": {
+        "threshold": 0.8465974663781147,
+        "development_target_exposure": "0.7970065481758652946679139383",
+        "decision_count": 153,
+        "first_execution_ts": 1580169600,
+        "scenarios": {
+          "base": {
+            "regime": {
+              "net_return": -0.05602910196093262,
+              "annualized_mean": 0.19014350778724187,
+              "annualized_volatility": 0.6328434788698623,
+              "sharpe": 0.3004589825699111,
+              "max_drawdown": 0.7974007164144465,
+              "mean_close_exposure": 0.7970065481758652,
+              "turnover_sum": 20.94854185328954,
+              "trade_count": 21,
+              "cost_usd": 1985.0637557204077,
+              "terminal_equity": "9439.708980390673758934133362617117988218",
+              "liquidation_sensitivity_return": -0.060465765181716244,
+              "calendar_year_return": {
+                "2020": 1.556127293209645,
+                "2021": 0.2376081744556604,
+                "2022": -0.7016040263885021
+              }
+            },
+            "exposure_matched": {
+              "net_return": 0.8607569110819812,
+              "annualized_mean": 0.3907637735465305,
+              "annualized_volatility": 0.5913985661680022,
+              "sharpe": 0.6607452163411635,
+              "max_drawdown": 0.6731121306693291,
+              "mean_close_exposure": 0.7971171329542266,
+              "turnover_sum": 2.7067168689233143,
+              "trade_count": 153,
+              "cost_usd": 285.55250548788996,
+              "terminal_equity": "18607.56911081981155192624829396933684012",
+              "liquidation_sensitivity_return": 0.8538195546570948,
+              "calendar_year_return": {
+                "2020": 1.6716475333607557,
+                "2021": 0.5215678820030669,
+                "2022": -0.5422597035259482
+              }
+            },
+            "buy_hold": {
+              "net_return": 0.8494956471461195,
+              "annualized_mean": 0.49560728377206714,
+              "annualized_volatility": 0.7443798801964698,
+              "sharpe": 0.6657988709222739,
+              "max_drawdown": 0.7667059828725817,
+              "mean_close_exposure": 1,
+              "turnover_sum": 0.9953219866626853,
+              "trade_count": 1,
+              "cost_usd": 46.780133373146214,
+              "terminal_equity": "18494.95647146119442007252204467520126837",
+              "liquidation_sensitivity_return": 0.8408030176045327,
+              "calendar_year_return": {
+                "2020": 2.2435506066367434,
+                "2021": 0.5940363048325521,
+                "2022": -0.6422872444020116
+              }
+            },
+            "cash": {
+              "net_return": 0,
+              "annualized_mean": 0,
+              "annualized_volatility": 0,
+              "sharpe": null,
+              "max_drawdown": 0,
+              "mean_close_exposure": 0,
+              "turnover_sum": 0,
+              "trade_count": 0,
+              "cost_usd": 0,
+              "terminal_equity": "10000.00",
+              "liquidation_sensitivity_return": 0,
+              "calendar_year_return": {
+                "2020": 0,
+                "2021": 0,
+                "2022": 0
+              }
+            },
+            "paired_excess": {
+              "annualized_mean_excess": -0.2006202657592886,
+              "lower_95": -0.5923434824932238,
+              "upper_95": 0.12712940795075384,
+              "days": 1069,
+              "block_days": 14,
+              "replicates": 20000,
+              "interpretation": "IN_SAMPLE_DESCRIPTIVE_ONLY"
+            }
+          },
+          "adverse": {
+            "regime": {
+              "net_return": -0.14472471615403412,
+              "annualized_mean": 0.15651757985078052,
+              "annualized_volatility": 0.6329545174848814,
+              "sharpe": 0.24728092702888252,
+              "max_drawdown": 0.8044910277774304,
+              "mean_close_exposure": 0.7970065481758652,
+              "turnover_sum": 20.89756290865861,
+              "trade_count": 21,
+              "cost_usd": 3776.9046557355746,
+              "terminal_equity": "8552.752838459658788220537265133960932782",
+              "liquidation_sensitivity_return": -0.1527643038221862,
+              "calendar_year_return": {
+                "2020": 1.496838327463931,
+                "2021": 0.19193577504860704,
+                "2022": -0.712615960835553
+              }
+            },
+            "exposure_matched": {
+              "net_return": 0.8372422226697772,
+              "annualized_mean": 0.3863606749198935,
+              "annualized_volatility": 0.5912962589290361,
+              "sharpe": 0.653413021113435,
+              "max_drawdown": 0.6741308619261497,
+              "mean_close_exposure": 0.7971171329542266,
+              "turnover_sum": 2.7039278785134626,
+              "trade_count": 153,
+              "cost_usd": 566.5852304488861,
+              "terminal_equity": "18372.42222669777253958380500944177496161",
+              "liquidation_sensitivity_return": 0.8235428468280405,
+              "calendar_year_return": {
+                "2020": 1.6543993259579355,
+                "2021": 0.5163688660821384,
+                "2022": -0.5435478045839752
+              }
+            },
+            "buy_hold": {
+              "net_return": 0.8408839673942007,
+              "annualized_mean": 0.4939362137357934,
+              "annualized_volatility": 0.7442735896863464,
+              "sharpe": 0.663648718133273,
+              "max_drawdown": 0.7667059828725817,
+              "mean_close_exposure": 1,
+              "turnover_sum": 0.9906875371507826,
+              "trade_count": 1,
+              "cost_usd": 93.12462849217357,
+              "terminal_equity": "18408.83967394200716648193273061737142297",
+              "liquidation_sensitivity_return": 0.8235796581006952,
+              "calendar_year_return": {
+                "2020": 2.228447884374819,
+                "2021": 0.5940363048325521,
+                "2022": -0.6422872444020116
+              }
+            },
+            "cash": {
+              "net_return": 0,
+              "annualized_mean": 0,
+              "annualized_volatility": 0,
+              "sharpe": null,
+              "max_drawdown": 0,
+              "mean_close_exposure": 0,
+              "turnover_sum": 0,
+              "trade_count": 0,
+              "cost_usd": 0,
+              "terminal_equity": "10000.00",
+              "liquidation_sensitivity_return": 0,
+              "calendar_year_return": {
+                "2020": 0,
+                "2021": 0,
+                "2022": 0
+              }
+            },
+            "paired_excess": {
+              "annualized_mean_excess": -0.229843095069113,
+              "lower_95": -0.6243200222724363,
+              "upper_95": 0.10017349591838745,
+              "days": 1069,
+              "block_days": 14,
+              "replicates": 20000,
+              "interpretation": "IN_SAMPLE_DESCRIPTIVE_ONLY"
+            }
+          }
+        }
+      },
+      "ETH-USD": {
+        "threshold": 1.0993987441238735,
+        "development_target_exposure": "0.7970065481758652946679139383",
+        "decision_count": 153,
+        "first_execution_ts": 1580169600,
+        "scenarios": {
+          "base": {
+            "regime": {
+              "net_return": 5.640849337143444,
+              "annualized_mean": 0.9593180929272509,
+              "annualized_volatility": 0.7922622899535454,
+              "sharpe": 1.210859213030953,
+              "max_drawdown": 0.7935036056443401,
+              "mean_close_exposure": 0.7970065481758652,
+              "turnover_sum": 22.943863839952225,
+              "trade_count": 23,
+              "cost_usd": 8682.80081397612,
+              "terminal_equity": "66408.49337143444066663236188782030844568",
+              "liquidation_sensitivity_return": 5.60963734525887,
+              "calendar_year_return": {
+                "2020": 3.9234310302947835,
+                "2021": 3.5845280728486006,
+                "2022": -0.7057874917952559
+              }
+            },
+            "exposure_matched": {
+              "net_return": 4.912609102092154,
+              "annualized_mean": 0.9210780826920957,
+              "annualized_volatility": 0.7849507415481886,
+              "sharpe": 1.1734215077947665,
+              "max_drawdown": 0.7007621894997818,
+              "mean_close_exposure": 0.797478130260538,
+              "turnover_sum": 3.307047848457438,
+              "trade_count": 153,
+              "cost_usd": 843.4987943441871,
+              "terminal_equity": "59126.09102092154044622870669298099133419",
+              "liquidation_sensitivity_return": 4.890582120859393,
+              "calendar_year_return": {
+                "2020": 2.4923887709456376,
+                "2021": 2.857050274885132,
+                "2022": -0.5610639160205759
+              }
+            },
+            "buy_hold": {
+              "net_return": 6.00705975119905,
+              "annualized_mean": 1.1701755240355207,
+              "annualized_volatility": 0.9916514382620332,
+              "sharpe": 1.180027052737773,
+              "max_drawdown": 0.7935036056443401,
+              "mean_close_exposure": 1,
+              "turnover_sum": 0.9953219866626853,
+              "trade_count": 1,
+              "cost_usd": 46.780133373146214,
+              "terminal_equity": "70070.59751199049940600182792659164431589",
+              "liquidation_sensitivity_return": 5.974126570368415,
+              "calendar_year_return": {
+                "2020": 3.3245327476820803,
+                "2021": 3.982986972494479,
+                "2022": -0.6748326894825623
+              }
+            },
+            "cash": {
+              "net_return": 0,
+              "annualized_mean": 0,
+              "annualized_volatility": 0,
+              "sharpe": null,
+              "max_drawdown": 0,
+              "mean_close_exposure": 0,
+              "turnover_sum": 0,
+              "trade_count": 0,
+              "cost_usd": 0,
+              "terminal_equity": "10000.00",
+              "liquidation_sensitivity_return": 0,
+              "calendar_year_return": {
+                "2020": 0,
+                "2021": 0,
+                "2022": 0
+              }
+            },
+            "paired_excess": {
+              "annualized_mean_excess": 0.03824001023515522,
+              "lower_95": -0.42273111016681214,
+              "upper_95": 0.4866231458353432,
+              "days": 1069,
+              "block_days": 14,
+              "replicates": 20000,
+              "interpretation": "IN_SAMPLE_DESCRIPTIVE_ONLY"
+            }
+          },
+          "adverse": {
+            "regime": {
+              "net_return": 4.960577856686703,
+              "annualized_mean": 0.9228181335209776,
+              "annualized_volatility": 0.7928592221385845,
+              "sharpe": 1.163911710621028,
+              "max_drawdown": 0.7935036056443401,
+              "mean_close_exposure": 0.7970065481758652,
+              "turnover_sum": 22.88825044580939,
+              "trade_count": 23,
+              "cost_usd": 16235.168099271577,
+              "terminal_equity": "59605.77856686702981830496143714687713747",
+              "liquidation_sensitivity_return": 4.904548424833848,
+              "calendar_year_return": {
+                "2020": 3.764235541802404,
+                "2021": 3.374029861321561,
+                "2022": -0.7139688074743025
+              }
+            },
+            "exposure_matched": {
+              "net_return": 4.821401492483484,
+              "annualized_mean": 0.9157229434020223,
+              "annualized_volatility": 0.7849023203632308,
+              "sharpe": 1.166671214550941,
+              "max_drawdown": 0.7015575687500785,
+              "mean_close_exposure": 0.797478130260538,
+              "turnover_sum": 3.304881290432901,
+              "trade_count": 153,
+              "cost_usd": 1669.5963755806263,
+              "terminal_equity": "58214.01492483484261930359669664214911206",
+              "liquidation_sensitivity_return": 4.778027104219621,
+              "calendar_year_return": {
+                "2020": 2.4661663719279523,
+                "2021": 2.841646667481753,
+                "2022": -0.5628195528568992
+              }
+            },
+            "buy_hold": {
+              "net_return": 5.9744332593914065,
+              "annualized_mean": 1.168535256170554,
+              "annualized_volatility": 0.9916081891748723,
+              "sharpe": 1.178424370560014,
+              "max_drawdown": 0.7935036056443401,
+              "mean_close_exposure": 1,
+              "turnover_sum": 0.9906875371507826,
+              "trade_count": 1,
+              "cost_usd": 93.12462849217357,
+              "terminal_equity": "69744.33259391406256509811424395346249670",
+              "liquidation_sensitivity_return": 5.908873586753127,
+              "calendar_year_return": {
+                "2020": 3.3043967224055724,
+                "2021": 3.982986972494479,
+                "2022": -0.6748326894825623
+              }
+            },
+            "cash": {
+              "net_return": 0,
+              "annualized_mean": 0,
+              "annualized_volatility": 0,
+              "sharpe": null,
+              "max_drawdown": 0,
+              "mean_close_exposure": 0,
+              "turnover_sum": 0,
+              "trade_count": 0,
+              "cost_usd": 0,
+              "terminal_equity": "10000.00",
+              "liquidation_sensitivity_return": 0,
+              "calendar_year_return": {
+                "2020": 0,
+                "2021": 0,
+                "2022": 0
+              }
+            },
+            "paired_excess": {
+              "annualized_mean_excess": 0.007095190118955376,
+              "lower_95": -0.4554447366436937,
+              "upper_95": 0.4571384276169075,
+              "days": 1069,
+              "block_days": 14,
+              "replicates": 20000,
+              "interpretation": "IN_SAMPLE_DESCRIPTIVE_ONLY"
+            }
+          }
+        }
+      }
+    },
+    "promotion": "NOT_ELIGIBLE_IN_SAMPLE",
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "execution_authorized": false
+  }
+}
