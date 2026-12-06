@@ -1,0 +1,15 @@
+{
+  "status": "FIXED_BEFORE_THIS_RUN_NOT_BLIND",
+  "development": "2020-2022",
+  "validation": "2023-2024",
+  "no_price_access_after": "2024-12-31",
+  "event_primary": "ETH long only after negative 15m reaction, enter +20m exit +60m, same prior-week controls",
+  "event_stop": "do not advance if adverse mean <=0, either year adverse mean <=0, or adverse mean excluding best <=0; passing is not alpha confirmation",
+  "sentiment_primary": "BTC weekly price-only vs price + lagged FNG standardized ridge lambda 0.1, training only; ETH secondary",
+  "sentiment_stop": "do not advance as signal unless lower 95% paired block CI of MSE improvement >0 and net incremental mean positive at both costs; exploratory retrospective",
+  "costs_bps_one_way": [
+    47,
+    94
+  ],
+  "no_orders": true
+}

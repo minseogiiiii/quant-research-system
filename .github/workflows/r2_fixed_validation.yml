@@ -1,0 +1,32 @@
+name: R2 fixed historical validation
+on:
+  push:
+    branches: [research/r2-validation-20261206]
+    paths:
+      - 'research_r2/run_validation.py'
+      - '.github/workflows/r2_fixed_validation.yml'
+permissions:
+  contents: read
+jobs:
+  validation:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R2V: fixed retrospective validation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r2/run_validation.py --self-test
+      - name: Fixed validation no later market prices
+        run: python research_r2/run_validation.py "$RUNNER_TEMP/r2-validation.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-validation-aggregate
+          path: ${{ runner.temp }}/r2-validation.json
+          if-no-files-found: error
+          retention-days: 14
