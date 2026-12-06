@@ -9,6 +9,7 @@ on:
       - 'btc_eth_terminal/scripts/p0d32_native_dry.py'
       - 'btc_eth_terminal/scripts/p0d32_reviewed_evidence.py'
       - 'btc_eth_terminal/scripts/p0d32_fixture_outcome.py'
+      - 'btc_eth_terminal/scripts/p0d32_loopback_close.py'
       - 'btc_eth_terminal/tests/test_p0d32_fixture_outcome.py'
       - 'btc_eth_terminal/tests/test_p0d32_reviewed_evidence.py'
       - 'btc_eth_terminal/scripts/p0d32_native_no_socket.mjs'

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import shutil
@@ -14,15 +13,13 @@ import unittest
 from pathlib import Path
 
 from p0d32_fixture_controller import FixtureController
+from p0d32_fixture_outcome import FixtureTimeline, classify_fixture_outcome
+from p0d32_loopback_close import verified_loopback_close
 from p0d32_offline_policy import NS, RESERVE, RSS
 from p0f4_process_guard import proc_session
 
 CHILD = Path(__file__).resolve().with_name("p0d32_loopback_child.fixture.mjs")
 UTC = "2026-01-01T00:00:00.000Z"
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 class RealClockLoopbackTests(unittest.TestCase):
@@ -35,8 +32,10 @@ class RealClockLoopbackTests(unittest.TestCase):
             server.bind(("127.0.0.1", 0))
             server.listen(1)
             server.settimeout(5)
+            started = time.monotonic_ns()
             ctl = FixtureController(
-                work / "archive", start_ns=time.monotonic_ns(),
+                work / "archive",
+                start_ns=started,
                 free_bytes=shutil.disk_usage(work).free,
             )
             self.assertIsNone(ctl.reason)
@@ -57,23 +56,41 @@ class RealClockLoopbackTests(unittest.TestCase):
                     sock.settimeout(5)
                     for seq in range(26):
                         product = ("BTC-USD", "ETH-USD")[seq % 2]
-                        payload = json.dumps({
-                            "channel": "l2_data", "sequence_num": seq, "timestamp": UTC,
-                            "events": [{
-                                "product_id": product,
-                                "type": "snapshot" if seq < 2 else "update",
-                                "updates": [{"side": "bid", "price_level": "100",
-                                             "new_quantity": "1"}],
-                            }],
-                        }, separators=(",", ":")).encode()
+                        payload = json.dumps(
+                            {
+                                "channel": "l2_data",
+                                "sequence_num": seq,
+                                "timestamp": UTC,
+                                "events": [
+                                    {
+                                        "product_id": product,
+                                        "type": "snapshot" if seq < 2 else "update",
+                                        "updates": [
+                                            {
+                                                "side": "bid",
+                                                "price_level": "100",
+                                                "new_quantity": "1",
+                                            }
+                                        ],
+                                    }
+                                ],
+                            },
+                            separators=(",", ":"),
+                        ).encode()
                         available = shutil.disk_usage(work).free
                         min_free = min(min_free, available)
                         ceiling = len(payload) + 512
-                        self.assertTrue(ctl.admit_fixture_record(
-                            raw=wire_bytes, archived=archive_bytes, messages=seq,
-                            rss=rss, free_bytes=available,
-                            next_raw=len(payload), next_line=ceiling,
-                        ))
+                        self.assertTrue(
+                            ctl.admit_fixture_record(
+                                raw=wire_bytes,
+                                archived=archive_bytes,
+                                messages=seq,
+                                rss=rss,
+                                free_bytes=available,
+                                next_raw=len(payload),
+                                next_line=ceiling,
+                            )
+                        )
                         sock.sendall(payload + b"\n")
                         line = incoming.readline(1024)
                         self.assertTrue(line.endswith(b"\n") and len(line) < 1024)
@@ -92,19 +109,27 @@ class RealClockLoopbackTests(unittest.TestCase):
                         else:
                             self.assertIsNone(ack["pin"])
                         if seq >= 2:
-                            time.sleep(.09)
+                            time.sleep(0.09)
                     elapsed = time.monotonic_ns() - ctl.ready_ns
                     self.assertGreaterEqual(elapsed, 2 * NS)
                     self.assertLess(elapsed, 10 * NS)
-                    self.assertFalse(ctl.admit_fixture_record(
-                        raw=wire_bytes, archived=archive_bytes,
-                        messages=len(wire_lines),
-                        rss=rss, free_bytes=RESERVE, next_raw=1, next_line=2,
-                    ))
+                    intake_fence_ns = time.monotonic_ns()
+                    self.assertFalse(
+                        ctl.admit_fixture_record(
+                            raw=wire_bytes,
+                            archived=archive_bytes,
+                            messages=len(wire_lines),
+                            rss=rss,
+                            free_bytes=RESERVE,
+                            next_raw=1,
+                            next_line=2,
+                        )
+                    )
                     now = time.monotonic_ns()
                     final = ctl.close_fixture(
                         child, escalate_ns=now + NS, hard_ns=now + 3 * NS
                     )
+                    reaped = time.monotonic_ns()
                     self.assertEqual(child.returncode, 0)
                     self.assertEqual(proc_session(child.pid), {})
                     self.assertEqual(sock.recv(1), b"")
@@ -112,29 +137,65 @@ class RealClockLoopbackTests(unittest.TestCase):
                 self.assertFalse(final["qualification_verified"])
                 self.assertLess(rss, RSS)
                 root = work / "archive"
+                sealed = verified_loopback_close(
+                    root, wire_lines, ack_hashes, archive_bytes
+                )
+                self.assertTrue(sealed)
+                values = {
+                    "timeline": FixtureTimeline(
+                        started, ctl.ready_ns, intake_fence_ns, reaped
+                    ),
+                    "first_stop": final["fence_reason"],
+                    "sealed_verified": sealed,
+                    "continuity_verified": False,
+                    "close": final["shutdown_receipt"],
+                }
+                result = classify_fixture_outcome(**values)
+                self.assertEqual(result["outcome"], "DURATION_NOT_REACHED")
+                self.assertIs(result["execution_ready"], False)
+                self.assertIs(result["historical_root_cause_confirmed"], False)
+                forged = [*ack_hashes[:-1], "0" * 64]
+                self.assertFalse(
+                    verified_loopback_close(root, wire_lines, forged, archive_bytes)
+                )
                 manifest = json.loads((root / "manifest.json").read_bytes())
-                self.assertFalse(manifest["ready_for_research"])
-                self.assertEqual(manifest["total_reconnects"], 0)
-                self.assertEqual(manifest["messages"], len(wire_lines))
-                committed, records, read_bytes = [], [], 0
-                for chunk in manifest["chunks"]:
-                    data = (root / chunk["file"]).read_bytes()
-                    self.assertEqual(sha(data), chunk["archive_sha256"])
-                    read_bytes += len(data)
-                    for row in data.splitlines(keepends=True):
-                        records.append(sha(row))
-                        committed.append(json.loads(row)["raw_text"].encode())
-                self.assertEqual(records, ack_hashes)
-                self.assertEqual(committed, wire_lines)
-                self.assertEqual(read_bytes, archive_bytes)
-                print("D32_REAL_CLOCK_LOOPBACK", json.dumps({
-                    "synthetic": True, "ready_span_ns": elapsed,
-                    "accepted_messages": len(wire_lines),
-                    "archive_line_bytes": archive_bytes, "peak_rss_bytes": rss,
-                    "min_free_bytes": min_free, "queue_peak_records": queue_peak,
-                    "first_fault": final["fence_reason"], "child_reaped": True,
-                    "market_observation_verified": False,
-                }, sort_keys=True), flush=True)
+                last_chunk = root / manifest["chunks"][-1]["file"]
+                body = last_chunk.read_bytes()
+                last_chunk.write_bytes(bytes([body[0] ^ 1]) + body[1:])
+                bad_seal = verified_loopback_close(
+                    root, wire_lines, ack_hashes, archive_bytes
+                )
+                self.assertFalse(bad_seal)
+                self.assertEqual(
+                    classify_fixture_outcome(
+                        **(values | {"sealed_verified": bad_seal})
+                    )["outcome"],
+                    "EVIDENCE_UNVERIFIED",
+                )
+                print(
+                    "D32_LOOPBACK_OUTCOME",
+                    json.dumps(result, sort_keys=True),
+                    flush=True,
+                )
+                print(
+                    "D32_REAL_CLOCK_LOOPBACK",
+                    json.dumps(
+                        {
+                            "synthetic": True,
+                            "ready_span_ns": elapsed,
+                            "accepted_messages": len(wire_lines),
+                            "archive_line_bytes": archive_bytes,
+                            "peak_rss_bytes": rss,
+                            "min_free_bytes": min_free,
+                            "queue_peak_records": queue_peak,
+                            "first_fault": final["fence_reason"],
+                            "child_reaped": True,
+                            "market_observation_verified": False,
+                        },
+                        sort_keys=True,
+                    ),
+                    flush=True,
+                )
             finally:
                 if child.poll() is None:
                     child.kill()
