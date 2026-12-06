@@ -63,6 +63,9 @@ class ActiveWindowFaultTests(unittest.TestCase):
     def test_duplicate_in_seventh_window_does_not_promote_first_six(self):
         self.exercise("duplicate", 6)
 
+    def test_repeated_open_in_seventh_window_revokes_without_resubscribing(self):
+        self.exercise("open_twice_late", 6)
+
     def exercise(self, fault, after_windows):
         def synthetic_popen(*args, **kwargs):
             env = kwargs["env"]
@@ -118,6 +121,21 @@ class ActiveWindowFaultTests(unittest.TestCase):
                     "receiver_monitor", failure.exception, work
                 ).diagnostic
                 self.assertIn("P0F2_SOURCE_GAP", report["codes"])
+                if fault == "open_twice_late":
+                    attempts = (work / "synthetic-send-attempts").read_text()
+                    self.assertEqual(
+                        attempts.splitlines(), ["level2", "market_trades", "heartbeats"]
+                    )
+                    self.assertEqual(
+                        report["producer"]["producer_fault_codes"],
+                        ["P0F4_OPEN_CALLBACK_REPEAT"],
+                    )
+                    self.assertNotIn("duplicate_snapshot", report["producer"])
+                    (path,) = work.glob("soak_evidence/*/manifest.json")
+                    manifest = json.loads(path.read_bytes())
+                    self.assertEqual(manifest["total_reconnects"], 0)
+                    self.assertFalse(manifest["ready_for_research"])
+                    self.assertFalse(manifest["orders_enabled"])
                 if fault == "duplicate":
                     self.assertEqual(report["producer"]["duplicate_snapshot"], {
                         "kind": "AFTER_COMMITTED_SNAPSHOT",

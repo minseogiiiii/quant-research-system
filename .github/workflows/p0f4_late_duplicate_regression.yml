@@ -1,7 +1,9 @@
 name: P0-F4 isolated window parity and late duplicate
 on:
   push:
-    branches: ['development/p0f4-early-window-parity-20261205']
+    branches:
+      - 'development/p0f4-early-window-parity-20261205'
+      - 'development/p0d10-duplicate-diagnostic-20261206'
 permissions:
   contents: read
 jobs:
@@ -31,6 +33,8 @@ jobs:
           sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
             ip link set lo up
             test "$(ip -o link show | wc -l)" -eq 1
+            test -z "$(ip -4 route show default)"
+            test -z "$(ip -6 route show default)"
             sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
               test_p0f4_segment_ledger test_p0f4_supervised_gateway \
               test_p0f4_failure_diagnostics test_p0f4_producer_fixture \
