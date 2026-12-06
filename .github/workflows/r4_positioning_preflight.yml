@@ -1,0 +1,30 @@
+name: R4 public positioning sample preflight
+on:
+  push:
+    branches: [research/r4-positioning-source-preflight-20261206]
+    paths:
+      - 'research_r2/r4_positioning_preflight.py'
+      - '.github/workflows/r4_positioning_preflight.yml'
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R4: public positioning metadata samples'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect fixed development archive samples
+        run: python research_r2/r4_positioning_preflight.py "$RUNNER_TEMP/r4-preflight.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r4-positioning-preflight
+          path: ${{ runner.temp }}/r4-preflight.json
+          if-no-files-found: error
+          retention-days: 14
