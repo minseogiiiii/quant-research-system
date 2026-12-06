@@ -133,6 +133,50 @@ class ProducerFixtureTests(unittest.TestCase):
             self.assertEqual(result["producer_fault_codes"], ["DUP_SNAPSHOT"])
             self.assertNotIn("duplicate_snapshot", result)
 
+    def test_after_committed_snapshot_requires_earlier_archived_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp).resolve()
+            (work / "inject_fault").touch()
+            self.assertEqual(run_producer(
+                work, Q292_SYNTHETIC_FAULT="duplicate"
+            ).returncode, 2)
+            (path,) = work.glob("soak_evidence/*/manifest.json")
+            manifest = json.loads(path.read_bytes())
+            self.assertEqual(
+                producer_summary(work)["duplicate_snapshot"]["kind"],
+                "AFTER_COMMITTED_SNAPSHOT",
+            )
+            chunk = manifest["chunks"][0]
+            archive = path.parent / chunk["file"]
+            original = archive.read_bytes()
+            archive.unlink()
+            result = producer_summary(work)
+            self.assertEqual(result["producer_fault_codes"], ["DUP_SNAPSHOT"])
+            self.assertNotIn("duplicate_snapshot", result)
+            # Even internally consistent replacement hashes cannot establish an
+            # earlier ETH snapshot if the archived events contain none.
+            envelopes = [json.loads(line) for line in original.splitlines()]
+            for envelope in envelopes:
+                wire = json.loads(envelope["raw_text"])
+                for event in wire["events"]:
+                    if (
+                        event.get("type") == "snapshot"
+                        and event.get("product_id") == "ETH-USD"
+                    ):
+                        event["product_id"] = "BTC-USD"
+                raw = json.dumps(wire)
+                envelope.update(
+                    raw_text=raw, sha256=hashlib.sha256(raw.encode()).hexdigest()
+                )
+            spoof = "".join(json.dumps(e) + "\n" for e in envelopes).encode()
+            archive.write_bytes(spoof)
+            chunk.update(archived_line_bytes=len(spoof),
+                         archive_sha256=hashlib.sha256(spoof).hexdigest())
+            path.write_text(json.dumps(manifest))
+            result = producer_summary(work)
+            self.assertEqual(result["producer_fault_codes"], ["DUP_SNAPSHOT"])
+            self.assertNotIn("duplicate_snapshot", result)
+
     def test_oversized_first_snapshot_never_commits(self):
         with tempfile.TemporaryDirectory() as work:
             run = run_producer(work, SOAK_RAW_BUDGET_BYTES="1024")

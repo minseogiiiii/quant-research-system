@@ -91,6 +91,8 @@ PHASES = {
 }
 DIAG_MAX_MANIFEST = 1_000_000
 DIAG_MAX_REJECTED = 9_000_000
+DIAG_MAX_ARCHIVED_PREFIX = 32_000_000
+DIAG_MAX_ARCHIVED_CHUNK = 9_000_000
 
 
 def allowed_codes(value):
@@ -178,6 +180,70 @@ def rejected_snapshot_matches(root, conn, row):
     )
 
 
+def earlier_snapshot_matches(manifest, root, conn, row):
+    """Corroborate a prior snapshot in the sealed same-epoch archive prefix."""
+    chunks = manifest["chunks"]
+    if type(chunks) is not list:
+        return False
+    expected = 0
+    remaining = DIAG_MAX_ARCHIVED_PREFIX
+    for index, chunk in enumerate(chunks):
+        size = chunk["archived_line_bytes"]
+        if (
+            type(chunk["connection_id"]) is not int
+            or chunk["connection_id"] != conn["id"]
+            or chunk["file"] != f"chunks/chunk_{index:05d}_conn_000.jsonl"
+            or type(chunk["first_sequence"]) is not int
+            or chunk["first_sequence"] != expected
+            or type(size) is not int
+            or not 0 < size <= min(DIAG_MAX_ARCHIVED_CHUNK, remaining)
+            or type(chunk["last_sequence"]) is not int
+            or not expected <= chunk["last_sequence"] < row["sequence"]
+            or type(chunk["messages"]) is not int
+            or chunk["messages"] != chunk["last_sequence"] - expected + 1
+        ):
+            return False
+        data = read_diagnostic_file(root / chunk["file"], size)
+        if (
+            len(data) != size
+            or hashlib.sha256(data).hexdigest() != chunk["archive_sha256"]
+            or not data.endswith(b"\n")
+            or data.count(b"\n") != chunk["messages"]
+        ):
+            return False
+        remaining -= size
+        start = 0
+        while start < size:
+            end = data.index(b"\n", start)
+            envelope = strict_json(data[start:end])
+            start = end + 1
+            if type(envelope["raw_text"]) is not str:
+                return False
+            raw = envelope["raw_text"].encode("utf-8")
+            if (
+                type(envelope["connection_id"]) is not int
+                or envelope["connection_id"] != conn["id"]
+                or hashlib.sha256(raw).hexdigest() != envelope["sha256"]
+            ):
+                return False
+            wire = strict_json(raw)
+            if (
+                type(wire["sequence_num"]) is not int
+                or wire["sequence_num"] != expected
+                or type(wire["events"]) is not list
+            ):
+                return False
+            expected += 1
+            if wire["channel"] == "l2_data" and any(
+                e["type"] == "snapshot"
+                and e["product_id"] == row["product"]
+                and type(e["updates"]) is list
+                for e in wire["events"]
+            ):
+                return True
+    return False
+
+
 def duplicate_snapshot_kind(manifest, root):
     """Return only a same-socket subtype, never raw frames or event identifiers."""
     try:
@@ -212,6 +278,7 @@ def duplicate_snapshot_kind(manifest, root):
             or row["prior_updates"] != conn["updates"][p]
             or (not committed and (row["event_index"] == 0 or row["prior_updates"]))
             or not rejected_snapshot_matches(root, conn, row)
+            or (committed and not earlier_snapshot_matches(manifest, root, conn, row))
         ):
             return None
     except (IndexError, KeyError, OSError, RecursionError, TypeError, ValueError):
