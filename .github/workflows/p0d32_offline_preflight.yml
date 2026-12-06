@@ -6,6 +6,9 @@ on:
       - '.github/workflows/p0d32_offline_preflight.yml'
       - 'btc_eth_terminal/scripts/p0d32_offline_policy.py'
       - 'btc_eth_terminal/scripts/p0d32_shutdown.py'
+      - 'btc_eth_terminal/scripts/p0d32_fixture_ready.py'
+      - 'btc_eth_terminal/scripts/p0e_quarantine_archive_writer.mjs'
+      - 'btc_eth_terminal/tests/p0d32_fixture_ready.test.mjs'
       - 'btc_eth_terminal/tests/test_p0d32_shutdown.py'
       - 'btc_eth_terminal/tests/test_p0d32_offline_policy.py'
       - 'btc_eth_terminal/tests/p0d32_writer_preflight.test.mjs'
@@ -39,7 +42,7 @@ jobs:
             test -z "$(ip -4 route show default)"
             test -z "$(ip -6 route show default)"
             sudo --preserve-env=PATH,PYTHONPATH,RUNNER_TEMP -u "$1" "$2" -m unittest -v test_p0d32_offline_policy test_p0d32_shutdown
-            sudo --preserve-env=PATH,RUNNER_TEMP -u "$1" "$3" --test btc_eth_terminal/tests/p0d32_writer_preflight.test.mjs
+            sudo --preserve-env=PATH,RUNNER_TEMP -u "$1" "$3" --test btc_eth_terminal/tests/p0d32_writer_preflight.test.mjs btc_eth_terminal/tests/p0d32_fixture_ready.test.mjs btc_eth_terminal/tests/p0e_quarantine_writer.test.mjs
           ' bash "$(id -un)" "$(command -v python)" "$(command -v node)" 2>&1 | tee "$out/tests.txt"
       - uses: actions/upload-artifact@v4
         if: always()

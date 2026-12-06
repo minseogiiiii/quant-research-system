@@ -82,7 +82,7 @@ export class CollectorArchiveWriter {
   const now=performance.now(),first=this.pending.values().next().value;
   if((this.state==='starting'&&now-this.started>=this.config.maxPendingMs)||
      (first&&now-first.started>=this.config.maxPendingMs)||
-     (['closing','rotating'].includes(this.state)&&now-this.closeStarted>=this.config.maxPendingMs)){
+     (['closing','rotating','fixture-sealing'].includes(this.state)&&now-this.closeStarted>=this.config.maxPendingMs)){
    this.fail('D8_PENDING_TIMEOUT');return false;
   }
   return !['failed','closed'].includes(this.state);
@@ -113,7 +113,7 @@ export class CollectorArchiveWriter {
    m.sequence===this.config.fault.sequence){
    this.stalledSequence=m.sequence;return;
   }
-  if(m?.type==='appended'&&['open','closing','rotating'].includes(this.state)){
+  if(m?.type==='appended'&&['open','closing','rotating','fixture-sealing'].includes(this.state)){
    const item=this.pending.get(m.sequence);
    if(!item||m.sequence!==this.appendedThrough+1||m.bytes!==item.bytes||
       m.sha256!==item.sha256||!(m.payload instanceof Uint8Array)||
@@ -130,6 +130,12 @@ export class CollectorArchiveWriter {
    catch{item.reject(Error('D8_OBSERVER_HOOK'));this.fail('D8_OBSERVER_HOOK');return;}
    item.resolve(ack);
    return;
+  }
+  if(m?.type==='fixture-sealed'&&this.state==='fixture-sealing'&&this.barrier&&
+   m.epoch===this.epoch&&this.pending.size===0&&m.sealedThrough===this.next-1&&
+   this.appendedThrough===m.sealedThrough&&m.sealedThrough>this.sealedThrough){
+   this.sealedThrough=m.sealedThrough;this.state='open';
+   const barrier=this.barrier;this.barrier=null;barrier.resolve(this.snapshot());return;
   }
   if(m?.type==='rotated'&&this.state==='rotating'&&this.barrier&&
    m.epoch===this.epoch&&this.pending.size===0&&m.sealedThrough===this.next-1&&
@@ -164,6 +170,16 @@ export class CollectorArchiveWriter {
   this.highWaterBytes=Math.max(this.highWaterBytes,this.pendingBytes);
   this.highWaterRecords=Math.max(this.highWaterRecords,this.pending.size);
   try{this.worker.postMessage({type:'append',sequence,bytes:copy},[copy.buffer]);}
+  catch{this.fail('D8_POST_MESSAGE');}
+  return promise;
+ }
+ sealFixturePrefix(){
+  if(!this.config.synthetic||!this.checkDeadline()||this.state!=='open'||
+     this.next-1<=this.sealedThrough)return Promise.reject(Error('D32_FIXTURE_SEAL_ONLY'));
+  this.state='fixture-sealing';this.closeStarted=performance.now();
+  const promise=new Promise((resolve,reject)=>{this.barrier={resolve,reject};});
+  promise.catch(()=>{});
+  try{this.worker.postMessage({type:'fixture-seal',epoch:this.epoch,through:this.next-1});}
   catch{this.fail('D8_POST_MESSAGE');}
   return promise;
  }
@@ -298,6 +314,13 @@ function writer(o){
    if(failed)return;
    try{
     if(m.type==='append')append(m);
+    else if(m.type==='fixture-seal'){
+     need(o.synthetic&&m.epoch===epoch&&m.through===seq-1&&m.through>sealedThrough,
+      'D8_FIXTURE_SEAL_SCOPE');
+     seal();
+     need(sealedThrough===m.through,'D8_FIXTURE_SEAL_WATERMARK');
+     parentPort.postMessage({type:'fixture-sealed',epoch,sealedThrough});
+    }
     else if(m.type==='rotate'||m.type==='finish'){
      const rotating=m.type==='rotate',summary=m.summary;
      need(summary&&summary.connection?.id===epoch&&
