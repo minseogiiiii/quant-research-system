@@ -9,6 +9,7 @@ on:
       - 'btc_eth_terminal/scripts/p0d32_native_dry.py'
       - 'btc_eth_terminal/scripts/p0d32_native_no_socket.mjs'
       - 'btc_eth_terminal/tests/test_p0d32_native_dry.py'
+      - 'btc_eth_terminal/tests/p0d32_writer_stress.test.mjs'
       - 'btc_eth_terminal/scripts/p0d32_fixture_ready.py'
       - 'btc_eth_terminal/scripts/p0d32_fixture_controller.py'
       - 'btc_eth_terminal/tests/p0d32_controller_child.fixture.mjs'
@@ -51,7 +52,7 @@ jobs:
             test -z "$(ip -4 route show default)"
             test -z "$(ip -6 route show default)"
             sudo --preserve-env=PATH,PYTHONPATH,RUNNER_TEMP -u "$1" "$2" -m unittest -v test_p0d32_offline_policy test_p0d32_shutdown test_p0d32_fixture_controller test_p0d32_real_clock_loopback test_p0d32_native_dry
-            sudo --preserve-env=PATH,RUNNER_TEMP -u "$1" "$3" --test btc_eth_terminal/tests/p0d32_writer_preflight.test.mjs btc_eth_terminal/tests/p0d32_fixture_ready.test.mjs btc_eth_terminal/tests/p0e_quarantine_writer.test.mjs
+            sudo --preserve-env=PATH,RUNNER_TEMP -u "$1" "$3" --test btc_eth_terminal/tests/p0d32_writer_preflight.test.mjs btc_eth_terminal/tests/p0d32_fixture_ready.test.mjs btc_eth_terminal/tests/p0e_quarantine_writer.test.mjs btc_eth_terminal/tests/p0d32_writer_stress.test.mjs
           ' bash "$(id -un)" "$(command -v python)" "$(command -v node)" 2>&1 | tee "$out/tests.txt"
       - uses: actions/upload-artifact@v4
         if: always()
