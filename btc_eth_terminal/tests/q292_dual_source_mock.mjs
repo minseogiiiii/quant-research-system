@@ -3,7 +3,7 @@ import fs from 'node:fs';
 if(process.env.SOAK_TEST_FIXTURE!=='1')throw Error('SYNTHETIC_ONLY');
 const products=['BTC-USD','ETH-USD'];
 const fault=process.env.Q292_SYNTHETIC_FAULT??'';
-if(!['','duplicate','within_envelope','sequence','heartbeat','eth_stale','open_twice','open_twice_late','open_during_send','send_throws'].includes(fault))throw Error('BAD_FIXTURE_FAULT');
+if(!['','duplicate','within_envelope','sequence','heartbeat','eth_stale','open_twice','open_twice_late','open_during_send','send_throws','count_cap'].includes(fault))throw Error('BAD_FIXTURE_FAULT');
 let sockets=0;
 const levels=n=>Array.from({length:10},(_,i)=>({
  side:'bid',price_level:String(n-i),new_quantity:String(i+1),event_time:'2026-01-01T00:00:00Z'
@@ -37,6 +37,21 @@ class Fixture {
     throw Error('FIXTURE_PRIVATE_SEND_ERROR');
   }
   if(++this.sent!==3)return;
+  if(fault==='count_cap'){
+   let attempted=0;
+   const batch=()=>{
+    const through=Math.min(attempted+48,200_001);
+    while(!this.closed&&attempted<through){
+     attempted++;
+     this.emit('heartbeats',[{heartbeat_counter:attempted}]);
+    }
+    if(this.closed||attempted===200_001){
+     fs.writeFileSync('synthetic-count-attempts',String(attempted),{flag:'wx'});
+    }else this.timer=setTimeout(batch,4);
+   };
+   this.timer=setTimeout(batch,4);
+   return;
+  }
   setTimeout(()=>{
    if(this.closed)return;
    const initial=products.map((product_id,i)=>({
