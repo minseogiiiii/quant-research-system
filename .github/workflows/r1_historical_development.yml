@@ -1,0 +1,31 @@
+name: R1 historical development only
+on:
+  push:
+    branches: [research/r1-development-historical-20261206]
+    paths:
+      - 'research_r1/run_development.py'
+      - '.github/workflows/r1_historical_development.yml'
+permissions:
+  contents: read
+jobs:
+  development:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'R1: one-shot development historical study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r1/run_development.py --self-test
+      - name: Fixed 2020-2022 public historical development research
+        run: python research_r1/run_development.py "$RUNNER_TEMP/r1-development-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r1-development-aggregate
+          path: ${{ runner.temp }}/r1-development-report.json
+          if-no-files-found: error
+          retention-days: 14
