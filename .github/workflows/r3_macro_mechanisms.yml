@@ -1,0 +1,34 @@
+name: R3 macro mechanisms fixed validation
+on:
+  push:
+    branches: [research/r3-macro-mechanisms-20261206]
+    paths:
+      - 'research_r2/run_r3.py'
+      - 'research_r2/r3_calendar.json'
+      - 'research_r2/r3_protocol.json'
+      - '.github/workflows/r3_macro_mechanisms.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R3: fixed macro mechanism study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r2/run_r3.py --self-test
+      - name: Macro event mechanism retrospective study
+        run: python research_r2/run_r3.py "$RUNNER_TEMP/r3-mechanisms.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-mechanism-evidence
+          path: ${{ runner.temp }}/r3-mechanisms.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,530 @@
+{
+  "scope": "scheduled events 2021-2024 only",
+  "sources": [
+    "https://www.bls.gov/schedule/2021/",
+    "https://www.bls.gov/schedule/2022/",
+    "https://www.bls.gov/schedule/2023/",
+    "https://www.bls.gov/schedule/2024/",
+    "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  ],
+  "time_local": {
+    "CPI": "08:30",
+    "NFP": "08:30",
+    "FOMC": "14:00"
+  },
+  "limitation": "Scheduled calendar times; not independent dissemination or receipt time verification. NFP means Employment Situation release bundle.",
+  "events": [
+    {
+      "date": "2021-01-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-02-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-03-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-04-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-05-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-06-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-07-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-08-11",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-09-14",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-10-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-11-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-12-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2021-01-08",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-02-05",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-03-05",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-04-02",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-05-07",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-06-04",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-07-02",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-08-06",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-09-03",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-10-08",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-11-05",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-12-03",
+      "kind": "NFP"
+    },
+    {
+      "date": "2021-01-27",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2021-03-17",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2021-04-28",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2021-06-16",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2021-07-28",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2021-09-22",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2021-11-03",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2021-12-15",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2022-01-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-02-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-03-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-04-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-05-11",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-06-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-07-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-08-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-09-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-10-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-11-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-12-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2022-01-07",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-02-04",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-03-04",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-04-01",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-05-06",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-06-03",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-07-08",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-08-05",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-09-02",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-10-07",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-11-04",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-12-02",
+      "kind": "NFP"
+    },
+    {
+      "date": "2022-01-26",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2022-03-16",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2022-05-04",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2022-06-15",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2022-07-27",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2022-09-21",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2022-11-02",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2022-12-14",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2023-01-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-02-14",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-03-14",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-04-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-05-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-06-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-07-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-08-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-09-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-10-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-11-14",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-12-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2023-01-06",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-02-03",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-03-10",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-04-07",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-05-05",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-06-02",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-07-07",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-08-04",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-09-01",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-10-06",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-11-03",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-12-08",
+      "kind": "NFP"
+    },
+    {
+      "date": "2023-02-01",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2023-03-22",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2023-05-03",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2023-06-14",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2023-07-26",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2023-09-20",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2023-11-01",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2023-12-13",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2024-01-11",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-02-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-03-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-04-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-05-15",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-06-12",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-07-11",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-08-14",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-09-11",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-10-10",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-11-13",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-12-11",
+      "kind": "CPI"
+    },
+    {
+      "date": "2024-01-05",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-02-02",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-03-08",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-04-05",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-05-03",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-06-07",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-07-05",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-08-02",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-09-06",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-10-04",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-11-01",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-12-06",
+      "kind": "NFP"
+    },
+    {
+      "date": "2024-01-31",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2024-03-20",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2024-05-01",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2024-06-12",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2024-07-31",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2024-09-18",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2024-11-07",
+      "kind": "FOMC"
+    },
+    {
+      "date": "2024-12-18",
+      "kind": "FOMC"
+    }
+  ]
+}

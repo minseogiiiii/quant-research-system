@@ -1,0 +1,23 @@
+{
+  "status": "frozen before run; retrospective validation, not blind",
+  "train": "2021-2022",
+  "validation": "2023-2024",
+  "primary_asset": "BTC-USD",
+  "secondary_asset": "ETH-USD, correlated",
+  "calendar": "96 new BLS release windows + 32 previously studied FOMC windows",
+  "target": "log price shock 0-15m; recovery 15-25m; entry proxy +30m, exit +120m; gross arithmetic return and absolute return",
+  "features": [
+    "baseline type and signed shock",
+    "M2 normalized absolute shock, prior volatility, relative volume",
+    "M3 recovery ratio",
+    "M4 other asset shock and recovery"
+  ],
+  "models": "nested standardized ridge, fixed lambda 0.1; training only; intercept-only baseline",
+  "risk_test": "mean paired absolute 60m return difference vs deterministic prior same weekday control; additional absolute +30 to +120m forecast MSE",
+  "direction_test": "signed +30 to +120m return forecast MSE",
+  "inference": "month cluster bootstrap; 10000 replicates, six BTC nested forecast comparisons, Bonferroni 99.167% intervals; secondary ETH descriptive",
+  "economics": "long/cash only when predicted gross > cost breakeven; 47/94bps one-way; no cash investment; compare cash and simple shock momentum/reversal; no strategy promotion solely from these data",
+  "stop": "do not advance if forecast improvement CI includes zero, economic advantage insufficient, or either validation year fails; all outcomes recorded",
+  "no_price_after": "2024-12-31",
+  "no_orders": true
+}
