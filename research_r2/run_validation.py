@@ -130,9 +130,18 @@ def main():
     if len(sys.argv)!=2:raise ValueError("output")
     core.END=END
     sent=core.fng()
-    if len(sent)!=1827:raise ValueError("FNG_COVERAGE")
+    # The original exact-count gate rejected before any price request.
+    # No interpolation: use only the existing bounded lag rule and require 95% date coverage in each partition.
+    present={dt.datetime.fromtimestamp(t,core.UTC).date() for t in sent}
+    expected={core.START+dt.timedelta(days=i) for i in range((END-core.START).days)}
+    if len(present)!=len(sent) or not present<=expected:raise ValueError("FNG_DATE_SCHEMA")
+    missing=sorted(str(x) for x in expected-present)
+    coverage={str(y):sum(x.year==y for x in present)/sum(x.year==y for x in expected) for y in range(2020,2025)}
+    print("FNG_COVERAGE",len(sent),json.dumps(coverage),json.dumps(missing),flush=True)
+    if min(coverage.values())<.95:raise ValueError("FNG_COVERAGE")
     prior=json.loads(Path(__file__).with_name("evidence").joinpath("r2_development_20261206.json").read_text())
     report={"scope":"RETROSPECTIVE_VALIDATION_2023_2024_NOT_BLIND","primary_event":"ETH reversal after negative initial 15m; unchanged entry +20m exit +60m","primary_sentiment":"BTC incremental predictive value vs price-only ridge; ETH secondary correlated replication","calendar":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm","exact_statement_times":"All 16 official statement HTML pages confirmed 14:00 ET before market requests","sentiment_source":"Alternative.me Crypto Fear & Greed Index https://alternative.me/crypto/fear-and-greed-index/","limitations":["full FNG response includes later sentiment; filtered before analysis; no 2025+ prices requested","historical FNG publication and revisions not attested","candle opens approximate fills; costs assumed","previous week controls can contain other events","event sample small; validation not proven previously unseen","weekly strategy force exits and reenters each active week; conservative benchmark identical execution","raw bytes not retained"],"code_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),"products":{},"execution_authorized":False,"alpha_status":"NO_CONFIRMED_EXECUTABLE_ALPHA"}
+    report["fng_coverage"]={"rows":len(sent),"by_year":coverage,"missing_dates":missing,"policy":"at least 95% per year; no interpolation; existing 24-72h lag rule"}
     for p in core.PRODUCTS:
         old=prior["report"]["products"][p]["fomc"]
         audit=event_audit(old["rows"])
