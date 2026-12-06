@@ -1,0 +1,16 @@
+{
+  "status": "separate studies fixed before evaluation; original R4 paired gate remains blocked",
+  "reason": "coverage audit only, no prior R4 outcome fit; ETH 2021 metrics 404 and BTC/ETH source sorting or duplicates",
+  "funding": "all 128 each asset subject to unchanged minimum per split and event type, fixed funding settled 60 min before release and max 24h age; compare price-only to + funding and funding*initial shock",
+  "btc_oi": "BTC only; no ETH OI replication claimed; compare funding model to + pre OI and + post OI interaction, all on identical complete cases; retain same original coverage minima",
+  "normalization": "sort valid timestamps, equal OI duplicates collapsed, conflicting timestamp omitted, no interpolation; schema defects remain rejected; exact vendor SHA must match prior receipt",
+  "primary": "BTC six incremental tests (2 funding, 4 OI), Bonferroni .05/6; ETH funding secondary",
+  "train": "2021-22",
+  "validation": "2023-24 reused, not blind",
+  "costs_bps_one_way": [
+    47,
+    94
+  ],
+  "economic_gate": "positive mean both costs, positive incremental mean, positive each year; no promotion from retrospective alone",
+  "no_orders": true
+}

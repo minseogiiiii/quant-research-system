@@ -1,0 +1,46 @@
+name: R4B separate funding and BTC OI
+on:
+  push:
+    branches: [research/r4b-funding-and-btc-oi-20261206]
+    paths:
+      - 'research_r2/run_r4b.py'
+      - 'research_r2/r4b_protocol.json'
+      - '.github/workflows/r4b.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  study:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R4B: separate funding and BTC OI studies'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline normalization and feature smoke
+        run: python research_r2/run_r4b.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-mechanism-evidence
+          path: ${{ runner.temp }}/r3
+          run-id: 47695238015
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: r4-positioning-mechanisms
+          path: ${{ runner.temp }}/r4
+          run-id: 47697481500
+          github-token: ${{ github.token }}
+      - name: Separate fixed historical mechanism studies
+        run: python research_r2/run_r4b.py "$RUNNER_TEMP/r3/r3-mechanisms.json" "$RUNNER_TEMP/r4/r4-study.json" "$RUNNER_TEMP/r4b-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r4b-mechanism-study
+          path: ${{ runner.temp }}/r4b-study.json
+          if-no-files-found: error
+          retention-days: 30
