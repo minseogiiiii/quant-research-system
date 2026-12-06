@@ -9,7 +9,8 @@ permissions:
   contents: read
 jobs:
   development:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'R1: one-shot development historical study'
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R1: one-shot development historical study'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
