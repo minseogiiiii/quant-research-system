@@ -1,0 +1,32 @@
+name: R2 event regime development only
+on:
+  push:
+    branches: [research/r2-event-regime-pilot-20261206]
+    paths:
+      - 'research_r2/run_event_regime.py'
+      - '.github/workflows/r2_event_regime.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R2: fixed event regime development pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r2/run_event_regime.py --self-test
+      - name: Development event regime pilot
+        run: python research_r2/run_event_regime.py "$RUNNER_TEMP/r2-event-regime.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-event-regime-aggregate
+          path: ${{ runner.temp }}/r2-event-regime.json
+          if-no-files-found: error
+          retention-days: 14
