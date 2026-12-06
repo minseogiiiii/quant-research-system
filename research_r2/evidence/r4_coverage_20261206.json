@@ -1,0 +1,544 @@
+{
+  "source_commit": "41279bcfbfdc5e658ac6f7e3fed5db1e2c75a6fb",
+  "run_id": 47697481500,
+  "job_id": 146233670913,
+  "artifact_id": 16007489494,
+  "artifact_api_digest": "sha256:c65bc27863e0a126c2c071f0b1fc7c4eaf40bf3439d0885c6c2904e6bcf4d74b",
+  "artifact_report_sha256": "497898f968c41474f4a798fd19e75526a9c04c0dc6c416ae26e973943c015bc6",
+  "decision": "BLOCKED_COVERAGE: no mechanism model fitted, no strategy results. Preserve frozen gate.",
+  "report": {
+    "scope": "RETROSPECTIVE_NOT_BLIND",
+    "r3_report_sha256": "7cd397c46425b1cdeb6705a4de995760f66afc4a5b2cf93b384d023d83e4b27e",
+    "code_sha256": "b9bfd99278721a0e5527091bdfaa9440ab58bc9c708fd31d4e23ff7efb886c21",
+    "protocol_sha256": "a1f3bc9d30b921b41445ee4ab82f9fc923c69e1f6244fca8ca3c6b82de7e5ec1",
+    "source_files_requested": 350,
+    "source_files_verified": 256,
+    "source_rows_verified": 54840,
+    "paired_events": 71,
+    "coverage": {
+      "train": {
+        "CPI": 13,
+        "NFP": 13,
+        "FOMC": 8
+      },
+      "validation": {
+        "CPI": 14,
+        "NFP": 14,
+        "FOMC": 9
+      }
+    },
+    "missing": {
+      "BTC-USD": [
+        {
+          "date": "2021-01-08",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-01-13",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-01-27",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-02-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-02-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-03-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-03-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-03-17",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-04-02",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-04-13",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-04-28",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-05-07",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-05-12",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-09-22",
+          "kind": "FOMC",
+          "reason": "OI_TIMESTAMP_MISSING"
+        },
+        {
+          "date": "2021-12-15",
+          "kind": "FOMC",
+          "reason": "OI_TIMESTAMP_MISSING"
+        },
+        {
+          "date": "2024-03-08",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-03-12",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-03-20",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-04-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-04-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-05-01",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-05-03",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-05-15",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-06-07",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-06-12",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-06-12",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-07-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-07-11",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-07-31",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-08-02",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-08-14",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-09-06",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-09-11",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-09-18",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-10-04",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-10-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-11-01",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-11-07",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-11-13",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-12-06",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-12-11",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-12-18",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        }
+      ],
+      "ETH-USD": [
+        {
+          "date": "2021-01-08",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-01-13",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-01-27",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-02-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-02-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-03-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-03-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-03-17",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-04-02",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-04-13",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-04-28",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-05-07",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-05-12",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-06-04",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-06-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-06-16",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-07-02",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-07-13",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-07-28",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-08-06",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-08-11",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-09-03",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-09-14",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-09-22",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-10-08",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-10-13",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-11-03",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-11-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-11-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2021-12-15",
+          "kind": "FOMC",
+          "reason": "OI_TIMESTAMP_MISSING"
+        },
+        {
+          "date": "2024-03-08",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-03-12",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-03-20",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-04-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-04-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-05-01",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-05-03",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-05-15",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-06-07",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-06-12",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-06-12",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-07-05",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-07-11",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-07-31",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-08-02",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-08-14",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-09-06",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-09-11",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-09-18",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-10-04",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-10-10",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-11-01",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-11-07",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-11-13",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-12-06",
+          "kind": "NFP",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-12-11",
+          "kind": "CPI",
+          "reason": "MISSING_ARCHIVE"
+        },
+        {
+          "date": "2024-12-18",
+          "kind": "FOMC",
+          "reason": "MISSING_ARCHIVE"
+        }
+      ]
+    },
+    "coverage_pass": false,
+    "products": {},
+    "limitations": [
+      "historical publication times unverified; assumed conservative lag",
+      "Binance USDT perpetual positioning is cross-venue proxy for Coinbase USD spot",
+      "OI decrease not proof of forced liquidation; no direct liquidation feed",
+      "same 2023-24 retrospective validation reused after earlier studies; no blind claims",
+      "raw vendor ZIP not retained; checksum verified and URLs/hashes retained",
+      "47/94 bps assumed spot trading costs, not measured"
+    ],
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA"
+  }
+}
