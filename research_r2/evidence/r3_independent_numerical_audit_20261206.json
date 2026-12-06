@@ -1,0 +1,24 @@
+{
+  "source_run": 47695238015,
+  "source_artifact": 16006104312,
+  "zip_sha256": "fbee0562f236a0c3c00c0548d9f42e295e4ba9393e62ba049aaeb7420ec1530f",
+  "report_sha256": "7cd397c46425b1cdeb6705a4de995760f66afc4a5b2cf93b384d023d83e4b27e",
+  "status": "PASS_DERIVED_NUMERICAL_RECONCILIATION",
+  "checks": {
+    "zip_and_json_digests": "PASS",
+    "unique_product_window_receipts": 508,
+    "normalized_candle_count": 24892,
+    "rows_per_product": 128,
+    "derived_return_equation": "PASS_BOTH",
+    "event_control_absolute_move_ratios": "PASS_BOTH_ALL_PARTITIONS_TYPES",
+    "independent_numpy_ridge_refit_models": 20,
+    "independent_validation_mse_matches": 20,
+    "independent_modeled_strategy_cost_case_matches": 20,
+    "scope": "2021-2024 receipt centers only"
+  },
+  "limitations": [
+    "Independent recomputation from archived derived rows, not original OHLCV raw bytes; no independent confidence interval recomputation or source attestation",
+    "Data source publication and candle-open execution timing unverified",
+    "Retrospective, not blind; no strategy promoted"
+  ]
+}
