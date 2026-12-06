@@ -50,3 +50,17 @@ Draft PR triage, not action on PRs:
 | [#6](https://github.com/minseogiiiii/quant-research-system/pull/6) | Keep original access and runner parity gate; not merge ready. |
 | [#3](https://github.com/minseogiiiii/quant-research-system/pull/3) | Independent exploratory research; no alpha or live authority. |
 
+
+## Native-path preflight follow-up
+
+The approved attempt 47603325257 consumed its one-shot scope but exited
+before a socket opened (214 ms, code 1, no manifest). Independently
+reproduced the writer constructor's rejection: its legacy native
+non-supervised 180-second ceiling still refused the diagnostic receiver's
+560-second configuration (`P0E_REAL_PREFLIGHT_BOUND`). The initial
+synthetic fixture could not detect this native-only mismatch. The new
+writer mode requires the exact fixed diagnostic tuple and specific
+quarantine stop reasons. A new native Node pre-connect fixture opens and
+seals a diagnostic writer using the exact limits in an isolated namespace,
+without creating a WebSocket. The old native preflight and 1800-second
+qualification scopes remain unchanged. No second market launch is armed.

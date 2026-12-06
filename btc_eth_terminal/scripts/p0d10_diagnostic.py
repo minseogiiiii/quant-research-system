@@ -15,6 +15,7 @@ from p0f4_actions_adapter import create_git_lock
 from p0f4_dispatch_contract import LOCK_PREFIX
 from p0f4_failure_diagnostics import (
     DIAG_MAX_MANIFEST,
+    allowed_codes,
     producer_summary,
     read_diagnostic_file,
 )
@@ -107,6 +108,8 @@ def receipt(work):
         return report
     (path,) = work.glob("soak_evidence/*/manifest.json")
     meta = strict_json(read_diagnostic_file(path, DIAG_MAX_MANIFEST))
+    if meta.get("finished") is not True:
+        return report | {"finished": False}
     require(len(meta["connections"]) == 1 and meta["total_reconnects"] == 0,
             "D10_EPOCH_COUNT")
     conn = meta["connections"][0]
@@ -127,7 +130,8 @@ def receipt(work):
     return report
 
 
-def run_producer(work, *, fixture=None):
+def run_producer(work, *, fixture=None, preconnect=False):
+    require(type(preconnect) is bool and not (preconnect and fixture), "D10_TEST_MODE")
     env = {
         "PATH": os.environ["PATH"],
         "P0E_QUARANTINE_CANDIDATE": "1",
@@ -138,6 +142,8 @@ def run_producer(work, *, fixture=None):
         "SOAK_ARCHIVE_BUDGET_BYTES": str(LIMIT),
         "GITHUB_ACTIONS": os.environ.get("GITHUB_ACTIONS", ""),
     }
+    if preconnect:
+        env |= {"GITHUB_ACTIONS": "true", "P0D10_DRY_RUN": "1"}
     args = ["node"]
     if fixture is not None:
         env |= {
@@ -156,13 +162,23 @@ def run_producer(work, *, fixture=None):
         try:
             process = subprocess.run(
                 args, env=env, cwd=work, stdout=log, stderr=log,
-                timeout=25 if fixture is not None else WALL_S, check=False,
+                timeout=25 if fixture is not None or preconnect else WALL_S,
+                check=False,
             )
             result = process.returncode
         except subprocess.TimeoutExpired:
             timed_out, result = True, None
+    safe_startup_codes = []
+    if result == 1 and not timed_out:
+        with (work / "producer.log").open("rb") as output:
+            log = output.read(2048).decode("utf-8", errors="replace")
+        safe_startup_codes = allowed_codes(" ".join(
+            line.strip()[:90] for line in log.splitlines() if line.startswith("Error:")
+        ))
     return receipt(work) | {
         "synthetic_only": fixture is not None,
+        "preconnect_only": preconnect,
+        "safe_startup_codes": safe_startup_codes,
         "elapsed_ms": int((time.monotonic() - started) * 1000),
         "process_timed_out": timed_out,
         "producer_exit_status": result,

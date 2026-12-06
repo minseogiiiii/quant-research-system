@@ -49,6 +49,18 @@ class DiagnosticTests(unittest.TestCase):
             self.assertFalse(report["orders_enabled"])
             self.assertEqual(report["producer"]["duplicate_snapshot"]["kind"], want)
 
+    def test_exact_native_writer_opens_and_seals_without_connecting(self):
+        with tempfile.TemporaryDirectory() as t:
+            r = run_producer(Path(t).resolve(), preconnect=True)
+        self.assertTrue(r["preconnect_only"])
+        self.assertFalse(r["synthetic_only"])
+        self.assertFalse(r["process_timed_out"])
+        self.assertTrue(r["finished"])
+        self.assertEqual(r["observed_messages"], 0)
+        self.assertIsNone(r["open_callbacks"])
+        self.assertEqual(r["producer"]["finish_codes"], ["P0D10_PRECONNECT_ONLY"])
+        self.assertFalse(r["qualification_verified"])
+
     def test_first_normal_dual_snapshot_is_not_rejected(self):
         with tempfile.TemporaryDirectory() as t:
             report = run_producer(Path(t).resolve(), fixture="clean")

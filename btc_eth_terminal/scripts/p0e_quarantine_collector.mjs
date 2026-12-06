@@ -32,6 +32,9 @@ const diagnostic=process.env.P0D10_DIAGNOSTIC;
 const d10Public=diagnostic==='public-v1',d10Fixture=diagnostic==='fixture-v1';
 const f4Strict=f4Fixture||f4Public||d10Public||d10Fixture;
 const d10ByteLimit=120_000_000;
+const d10Dry=process.env.P0D10_DRY_RUN==='1';
+if(process.env.P0D10_DRY_RUN!==undefined&&(!d10Dry||!d10Public))
+ throw Error('P0D10_DRY_SCOPE');
 let f4Scope=null;
 const liveTapPath=process.env.V36_LIVE_TAP_SOCKET;
 const f4FrameBytes=9_000_000,f4Messages=200_000,f4StreamBytes=500_000_000;
@@ -197,7 +200,7 @@ function append(raw,seq,received,monotonic,state){
 }
 writer=new CollectorArchiveWriter({root,synthetic:syntheticFixture,quarantine:true,chunkBytes:chunkTargetBytes,
  maxFrameBytes:frameBytes,rawBudgetBytes,archiveBytes:archiveBudgetBytes,reserveBytes:diskReserveBytes,
- duration:seconds,sampledFromUtc,supervisedThirty:f4Public},
+ duration:seconds,sampledFromUtc,supervisedThirty:f4Public,diagnosticTen:d10Public},
  {onAppend:(bytes,ack)=>{
   const state=states.get(ack.sequence);
   if(!state||state.id!==epoch||state.last_sequence!==(committed?.last_sequence??-1)+1)throw Error('D8_ACK_STATE');
@@ -322,6 +325,7 @@ function connect(){if(stopped||rotating)return;fenced=false;openedMono=null;last
  client.addEventListener('error',e=>{if(!stopped&&ws===client&&c.state!=='QUARANTINED')fail('ERROR:'+String(e.message||e));});
  client.addEventListener('close',e=>{if(!stopped&&ws===client&&c.state!=='QUARANTINED')fail('CLOSE:'+e.code);});}
 await writer.ready;
+if(d10Dry)await finish('P0D10_PRECONNECT_ONLY');
 process.once('SIGTERM',()=>finish('SIGTERM_QUARANTINE'));
 process.once('SIGINT',()=>finish('SIGINT_QUARANTINE'));
 let startupTap=true;

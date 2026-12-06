@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install ruff==0.15.22
-      - run: ruff check . && node --check btc_eth_terminal/scripts/p0e_quarantine_collector.mjs
+      - run: ruff check . && node --check btc_eth_terminal/scripts/p0e_quarantine_collector.mjs && node --check btc_eth_terminal/scripts/p0e_quarantine_archive_writer.mjs
       - name: Test fixed guards and diagnostic profiles offline
         run: |
           set -euo pipefail

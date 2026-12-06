@@ -28,7 +28,7 @@ function options(o){
   maxPendingRecords:o.maxPendingRecords??4096,maxPendingMs:o.maxPendingMs??3000,
   reserveBytes:o.reserveBytes??4*MiB,archiveBytes:o.archiveBytes??512*MiB,
   rawBudgetBytes:o.rawBudgetBytes??256*MiB,fault:o.fault??null,
-  duration:o.duration,sampledFromUtc:o.sampledFromUtc,supervisedThirty:o.supervisedThirty??false};
+  duration:o.duration,sampledFromUtc:o.sampledFromUtc,supervisedThirty:o.supervisedThirty??false,diagnosticTen:o.diagnosticTen??false};
  for(const [key,min,max] of [
   ['chunkBytes',1024,8_000_000],['maxFrameBytes',1024,18_000_000],
   ['maxPendingBytes',1024,64*MiB],['maxPendingRecords',1,8192],
@@ -37,10 +37,14 @@ function options(o){
  ])need(integer(v[key],min,max),'D8_BAD_LIMIT');
  need(v.rawBudgetBytes<=v.archiveBytes&&typeof v.sampledFromUtc==='string'&&
   Number.isFinite(Date.parse(v.sampledFromUtc)),'D8_BAD_LIMIT');
- need(typeof v.supervisedThirty==='boolean','D8_BAD_LIMIT');
+ need(typeof v.supervisedThirty==='boolean'&&typeof v.diagnosticTen==='boolean'&&
+  !(v.diagnosticTen&&v.supervisedThirty),'D8_BAD_LIMIT');
  if(v.supervisedThirty)need(!v.synthetic&&v.duration===1800&&v.fault===null&&
   v.maxFrameBytes===9_000_000&&v.rawBudgetBytes===500_000_000&&v.archiveBytes===500_000_000&&
   v.reserveBytes===4*1024**3&&v.chunkBytes===8_000_000,'P0F4_WRITER_FIXED_SCOPE');
+ else if(v.diagnosticTen)need(!v.synthetic&&v.duration===560&&v.fault===null&&
+  v.maxFrameBytes===9_000_000&&v.rawBudgetBytes===120_000_000&&v.archiveBytes===120_000_000&&
+  v.reserveBytes===4*1024**3&&v.chunkBytes===8_000_000,'P0D10_WRITER_FIXED_SCOPE');
  else if(!v.synthetic)need(v.duration<=180&&v.fault===null,'P0E_REAL_PREFLIGHT_BOUND');
  if(v.fault!==null){
   need(integer(v.fault.sequence,0,1_000_000)&&
@@ -188,6 +192,7 @@ function writer(o){
   subscribed_channels:['level2','market_trades','heartbeats'],producer_release:'v20_multiday_bounded',
   synthetic_fixture:o.synthetic,...(o.synthetic?{synthetic_fixture_never_admit:true}:{}),
   ...(o.supervisedThirty?{p0f4_supervised_duration:1800}:{}),
+  ...(o.diagnosticTen?{p0d10_diagnostic_only:true}:{}),
   production_candidate_never_admit:true,ready_for_research:false,orders_enabled:false,
   strategy_execution_enabled:false,executable_alpha_verified:false,point_in_time_historical_availability_verified:false,
   status:'CAPTURE_INCOMPLETE_OR_INVALID',complete_sequence_per_connection:false,
@@ -324,7 +329,9 @@ function writer(o){
       need(['DURATION_REACHED','SIGTERM_QUARANTINE','SIGINT_QUARANTINE',
        'NONRECOVERABLE_STORAGE_LIMIT','RECONNECT_BUDGET','STARTUP_READY_TIMEOUT_QUARANTINE',
        'NO_WEBSOCKET','DISK_FAILURE'].includes(summary.finish_reason)||
-       ((o.synthetic===true||o.supervisedThirty===true)&&summary.finish_reason==='P0F4_FIRST_SOURCE_FAULT'),'D8_FINISH_REASON');
+       ((o.synthetic||o.supervisedThirty||o.diagnosticTen)&&summary.finish_reason==='P0F4_FIRST_SOURCE_FAULT')||
+       (o.diagnosticTen&&['P0D10_PRECONNECT_ONLY','P0D10_MAX_WALL'].includes(summary.finish_reason)),
+       'D8_FINISH_REASON');
       manifest.finish_reason=summary.finish_reason;manifest.finished_at_utc=new Date().toISOString();
       manifest.total_reconnects=epoch;manifest.finished=true;
       manifest.complete_sequence_per_connection=manifest.connections.every(x=>x.integrity_fault===false);
