@@ -290,6 +290,8 @@ function connect(){if(stopped||rotating)return;fenced=false;openedMono=null;last
    if(!f4Strict)throw err;
    void fail('P0F4_SUBSCRIBE_SEND_FAILED');return;
   }
+  // A synchronous transport callback can fence or replace this socket during send.
+  if(f4Strict&&(stopped||fenced||ws!==client||c.state!=='CONNECTED'))return;
   if(diagnostic!==undefined)c.diagnostic_subscribe_sends++;
  }});
  client.addEventListener('message',ev=>{if(stopped||ws!==client||c.state!=='CONNECTED')return;

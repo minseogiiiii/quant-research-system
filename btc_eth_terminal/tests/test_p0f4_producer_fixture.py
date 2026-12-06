@@ -203,6 +203,32 @@ class ProducerFixtureTests(unittest.TestCase):
                     "producer_fault_codes": [code],
                 })
 
+    def test_open_reentered_during_send_stops_before_next_subscription(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp).resolve()
+            run = run_producer(work, Q292_SYNTHETIC_FAULT="open_during_send")
+            self.assertEqual(run.returncode, 2, run.stderr)
+            (path,) = work.glob("soak_evidence/*/manifest.json")
+            manifest = json.loads(path.read_bytes())
+            (conn,) = manifest["connections"]
+            self.assertEqual(conn["state"], "QUARANTINED")
+            self.assertEqual(manifest["messages"], 0)
+            self.assertEqual(manifest["total_reconnects"], 0)
+            self.assertEqual(manifest["chunks"], [])
+            self.assertFalse(manifest["ready_for_research"])
+            self.assertEqual(
+                (work / "synthetic-send-attempts").read_text().splitlines(), ["level2"]
+            )
+            self.assertEqual(
+                (work / "synthetic-close-attempts").read_text().splitlines(), ["close"]
+            )
+            self.assertEqual(producer_summary(work), {
+                "manifest_present": True,
+                "finished": True,
+                "finish_codes": ["P0F4_FIRST_SOURCE_FAULT"],
+                "producer_fault_codes": ["P0F4_OPEN_CALLBACK_REPEAT"],
+            })
+
     def test_oversized_first_snapshot_never_commits(self):
         with tempfile.TemporaryDirectory() as work:
             run = run_producer(work, SOAK_RAW_BUDGET_BYTES="1024")
