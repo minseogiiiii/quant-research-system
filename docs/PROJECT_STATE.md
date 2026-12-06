@@ -1,6 +1,6 @@
 # Quant Research Terminal | project state
 
-Last reviewed 2026-12-06 (03:30 UTC; D10 native-path blocker reproduced and corrected offline; no market records). This is the durable control record, not a source or trading authorization. Before each work session, reconcile this file with the current remote branch, Actions results, artifacts, and other work. Recorded status never overrides evidence. Status vocabulary: PLANNED, IN_PROGRESS, TESTING, FAILED, BLOCKED, VERIFIED, INTEGRATED, APPROVED.
+Last reviewed 2026-12-06 (03:45 UTC; directly approved corrected D10 diagnostic queued; prior 30-minute cause remains unproven). This is the durable control record, not a source or trading authorization. Before each work session, reconcile this file with the current remote branch, Actions results, artifacts, and other work. Recorded status never overrides evidence. Status vocabulary: PLANNED, IN_PROGRESS, TESTING, FAILED, BLOCKED, VERIFIED, INTEGRATED, APPROVED.
 
 ## Project state and validation ledger
 
@@ -51,6 +51,8 @@ Last reviewed 2026-12-06 (03:30 UTC; D10 native-path blocker reproduced and corr
 | D10-NATIVE-PRECONNECT | VERIFIED (offline only) | [`05910cb2a3c656225262c5bdf7cf909777eea4b2`](https://github.com/minseogiiiii/quant-research-system/commit/05910cb2a3c656225262c5bdf7cf909777eea4b2), tree `e4fab67925e0e52de0d8111ab243d1e0f110ff2a`. Exact separately scoped native writer startup and clean shutdown tested with no connection. 13 local tests and Ruff passed. [Exact Linux 47603519980](https://github.com/minseogiiiii/quant-research-system/actions/runs/47603519980), job 145936893662, PASS 13 tests in 21.152s, native startup/zero inbound messages and graceful preconnect seal, Ruff and Node checks. Observe job 145937114777 skipped; no telemetry or market scope added. Existing 180s/1800s writer guards unchanged. Separate authorization needed for any new scheduled diagnostic scope. |
 
 | F6 operating/research compatibility | VERIFIED (local merge preview only) | Native operation candidate `45eca95d5857b15a496aaa6d2ae3d694415ded72` and synthetic F6 `2c9e72b930b0b884e33ec7f971f98c08e06e7f16` share exact canonical base `2291b1c38bf6e55b116f1d767d9ce132c78fab03` (46 and 3 commits ahead respectively). Non-moving merge tree `47b301a6bb3b2f758d453802ab378ddb691b0c58` had no conflicts, 38 local selected tests and Ruff passed. This is not a published merge or full-suite result. |
+
+| P0-D10/A2 | TESTING (diagnostic only) | Owner directly authorized one corrected attempt (max 10 minutes, no acceptance). Exact stored native preconnect proof at `05910cb2a3c656225262c5bdf7cf909777eea4b2`, Linux run 47603519980, 13 offline tests passed. Separate one-file approval-only commit `5aa9d3c8a67bcb035850a8d0af7725e238b50868` triggered [run 47604845851](https://github.com/minseogiiiii/quant-research-system/actions/runs/47604845851). Results check scheduled for 03:57 UTC. A1 scope remains consumed; no 180s, 30m, 5h or market research admission implied. |
 
 ## Roadmap and task queue
 
