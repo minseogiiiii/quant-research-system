@@ -66,6 +66,49 @@ class ActiveWindowFaultTests(unittest.TestCase):
     def test_repeated_open_in_seventh_window_revokes_without_resubscribing(self):
         self.exercise("open_twice_late", 6)
 
+    def test_heartbeat_only_loss_revokes_both_active_books(self):
+        self.exercise("heartbeat", 0)
+
+    def assert_heartbeat_quarantine(self, work):
+        (path,) = work.glob("soak_evidence/*/manifest.json")
+        data = path.read_bytes()
+        manifest = json.loads(data)
+        self.assertEqual(manifest["finish_reason"], "P0F4_FIRST_SOURCE_FAULT")
+        self.assertEqual(manifest["total_reconnects"], 0)
+        self.assertFalse(manifest["ready_for_research"])
+        self.assertFalse(manifest["orders_enabled"])
+        (connection,) = manifest["connections"]
+        self.assertEqual(connection["state"], "QUARANTINED")
+        self.assertGreater(connection["heartbeat_count"], 0)
+        (fault,) = manifest["faults"]
+        self.assertEqual(fault["reason"], "HEARTBEAT_STALE_FORCE_CLOSE")
+        witness = verify_quarantine(
+            path.parent, hashlib.sha256(data).hexdigest(), fixture=True
+        )
+        self.assertTrue(witness["three_replay_parity"])
+        self.assertEqual(witness["epochs"], 1)
+        last_heartbeat_ns = None
+        last_product_ns = {}
+        for chunk in manifest["chunks"]:
+            with (path.parent / chunk["file"]).open("rb") as rows:
+                for row in rows:
+                    env = json.loads(row)
+                    wire = json.loads(env["raw_text"])
+                    received = int(env["local_monotonic_ns"])
+                    if wire["channel"] == "heartbeats":
+                        last_heartbeat_ns = received
+                    elif wire["channel"] == "l2_data":
+                        for event in wire["events"]:
+                            if event["type"] == "update":
+                                last_product_ns[event["product_id"]] = received
+        self.assertIsNotNone(last_heartbeat_ns)
+        self.assertEqual(set(last_product_ns), set(PRODUCTS))
+        # Both books must have continued for most of the real 4.5s heartbeat
+        # timeout; a simultaneous total feed loss is not this fault.
+        tail_ns = min(last_product_ns.values()) - last_heartbeat_ns
+        self.assertGreaterEqual(tail_ns, 3_500_000_000)
+        return {"heartbeat_fault": fault["reason"], "books_continued_ns": tail_ns}
+
     def exercise(self, fault, after_windows):
         def synthetic_popen(*args, **kwargs):
             env = kwargs["env"]
@@ -96,7 +139,11 @@ class ActiveWindowFaultTests(unittest.TestCase):
                 self.assertTrue(gateway.armed)
                 self.assertEqual(gateway.active_peers_at_injection, 2)
                 self.assertFalse(gateway.complete.is_set())
-                self.assertEqual(len(gateway.windows), after_windows)
+                completed = len(gateway.windows)
+                if fault == "heartbeat":
+                    self.assertLess(completed, 7)
+                else:
+                    self.assertEqual(completed, after_windows)
                 with self.assertRaises(PolicyRejected):
                     gateway.finish()
                 opener = build_opener(ProxyHandler({}))
@@ -121,6 +168,10 @@ class ActiveWindowFaultTests(unittest.TestCase):
                     "receiver_monitor", failure.exception, work
                 ).diagnostic
                 self.assertIn("P0F2_SOURCE_GAP", report["codes"])
+                heartbeat = (
+                    self.assert_heartbeat_quarantine(work)
+                    if fault == "heartbeat" else {}
+                )
                 if fault == "open_twice_late":
                     attempts = (work / "synthetic-send-attempts").read_text()
                     self.assertEqual(
@@ -164,7 +215,8 @@ class ActiveWindowFaultTests(unittest.TestCase):
                     "synthetic": True,
                     "source_gap": True,
                     "active_peers_at_injection": 2,
-                    "completed_windows": after_windows,
+                    "completed_windows": completed,
+                    **heartbeat,
                     "injected_fault": fault,
                     "both_state_and_cursor_revoked": True,
                     "child_reaped": True,
