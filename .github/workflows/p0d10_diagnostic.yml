@@ -1,0 +1,70 @@
+name: P0-D10 single read-only incident diagnostic
+on:
+  push:
+    branches: ['development/p0d10-duplicate-diagnostic-20261206']
+permissions:
+  contents: read
+concurrency:
+  group: p0d10-read-only
+  cancel-in-progress: false
+jobs:
+  fixture:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts:${{ github.workspace }}/btc_eth_terminal/tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.15.22
+      - run: ruff check . && node --check btc_eth_terminal/scripts/p0e_quarantine_collector.mjs
+      - name: Test fixed guards and diagnostic profiles offline
+        run: |
+          set -euo pipefail
+          PY="$(command -v python)"
+          sudo --preserve-env=PATH,PYTHONPATH unshare --net bash -euc '
+            test "$(ip -o link show | wc -l)" -eq 1
+            sudo --preserve-env=PATH,PYTHONPATH -u "$1" "$2" -m unittest -v \
+              test_p0d10_diagnostic test_p0f4_producer_fixture test_p0f4_failure_diagnostics
+          ' bash "$(id -un)" "$PY"
+  observe:
+    needs: fixture
+    if: github.run_attempt == 1 && github.repository == 'minseogiiiii/quant-research-system' && startsWith(github.event.head_commit.message, 'Arm exactly one D10 diagnostic')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    env:
+      PYTHONPATH: ${{ github.workspace }}/btc_eth_terminal/backend:${{ github.workspace }}/btc_eth_terminal/scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Consume one scope and observe public data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          python btc_eth_terminal/scripts/p0d10_diagnostic.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0d10-sanitized-result
+          path: ${{ runner.temp }}/p0d10-result.json
+          if-no-files-found: ignore
+          retention-days: 14

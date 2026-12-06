@@ -28,7 +28,10 @@ const syntheticFixture=process.env.SOAK_TEST_FIXTURE==='1';
 const f4Qualification=process.env.P0F4_QUALIFICATION_MODE;
 const f4Fixture=f4Qualification==='fixture-v1';
 const f4Public=f4Qualification==='supervised-1800-v1';
-const f4Strict=f4Fixture||f4Public;
+const diagnostic=process.env.P0D10_DIAGNOSTIC;
+const d10Public=diagnostic==='public-v1',d10Fixture=diagnostic==='fixture-v1';
+const f4Strict=f4Fixture||f4Public||d10Public||d10Fixture;
+const d10ByteLimit=120_000_000;
 let f4Scope=null;
 const liveTapPath=process.env.V36_LIVE_TAP_SOCKET;
 const f4FrameBytes=9_000_000,f4Messages=200_000,f4StreamBytes=500_000_000;
@@ -41,7 +44,20 @@ const frameBytes=f4Strict?f4FrameBytes:18_000_000;
 if(process.env.P0E_QUARANTINE_CANDIDATE!=='1'||
    !['0','1'].includes(process.env.SOAK_TEST_FIXTURE??'')||faultAfterMessages!==0)
  throw Error('P0E_EXPLICIT_QUARANTINE_MODE_REQUIRED');
-if(f4Public){
+if(diagnostic!==undefined){
+ if(f4Qualification!==undefined||liveTapPath!==undefined||
+    process.env.P0E_REAL_PREFLIGHT!==undefined||
+    (!d10Public&&!d10Fixture)||
+    rawBudgetBytes!==d10ByteLimit||archiveBudgetBytes!==d10ByteLimit||
+    diskReserveBytes!==4*1024**3||
+    (d10Public&&(seconds!==560||syntheticFixture||process.execArgv.length!==0||
+      process.env.NODE_OPTIONS||globalThis.WebSocket?.name!=='WebSocket'||
+      process.env.GITHUB_ACTIONS!=='true'||process.env.V36_TAP_FIXTURE_MODE||
+      process.env.Q292_SYNTHETIC_FAULT))||
+    (d10Fixture&&(seconds!==15||!syntheticFixture||
+      process.env.V36_TAP_FIXTURE_MODE!=='1'||globalThis.WebSocket?.name!=='Fixture')))
+  throw Error('P0D10_DIAGNOSTIC_SCOPE');
+}else if(f4Public){
  const fd=process.env.P0F4_SCOPE_PIPE_FD;
  if(syntheticFixture||process.env.P0E_REAL_PREFLIGHT!==undefined||
     process.execArgv.length!==0||process.env.NODE_OPTIONS||
@@ -148,6 +164,7 @@ let openedMono=null,lastHeartbeatMono=null,lastHeartbeatCounter=null;
 let readyStartUtc=null,readyStartMono=null,rejectedBytes=0;
 const NS_MS=1_000_000n;
 let epoch=0,ordinal=0,rotating=false,backoff=null,finishRequested=null;
+const diagnosticDeadline=d10Public?process.hrtime.bigint()+570n*1_000_000_000n:null;
 const setupDeadline=process.hrtime.bigint()+45n*1_000_000_000n;
 const states=new Map(),faults=[];
 const sampledFromUtc=utc();
@@ -258,9 +275,20 @@ function connect(){if(stopped||rotating)return;fenced=false;openedMono=null;last
  heartbeat_count:0,became_ready:false,integrity_fault:false};
  let client;try{client=new WebSocket(endpoint);ws=client;}catch(e){fail('CONNECT:'+e);return;}
  client.addEventListener('open',()=>{if(stopped||ws!==client)return;c.state='CONNECTED';c.connected_utc=utc();openedMono=process.hrtime.bigint();lastEventMono=openedMono;
- for(const channel of channels)client.send(JSON.stringify({type:'subscribe',channel,product_ids:products}));});
+ if(diagnostic!==undefined){
+  c.diagnostic_open_callbacks=(c.diagnostic_open_callbacks??0)+1;
+  if(c.diagnostic_open_callbacks!==1){void fail('P0D10_OPEN_CALLBACK_REPEAT');return;}
+  c.diagnostic_subscribe_sends=0;c.diagnostic_subscribe_acks=0;
+ }
+ for(const channel of channels){
+  client.send(JSON.stringify({type:'subscribe',channel,product_ids:products}));
+  if(diagnostic!==undefined)c.diagnostic_subscribe_sends++;
+ }});
  client.addEventListener('message',ev=>{if(stopped||ws!==client||c.state!=='CONNECTED')return;
  const received=utc(),mono=process.hrtime.bigint().toString();let raw;
+ if(diagnosticDeadline!==null&&BigInt(mono)>=diagnosticDeadline){
+  void finish('P0D10_MAX_WALL');return;
+ }
  try{if(typeof ev.data!=='string')throw Error('NON_TEXT');raw=ev.data;
  const m=JSON.parse(raw),seq=m.sequence_num;
  if(!Number.isSafeInteger(seq)||seq<0||(c.last_sequence===null?seq!==0:seq!==c.last_sequence+1))throw Error('SEQUENCE_GAP');
@@ -282,6 +310,9 @@ function connect(){if(stopped||rotating)return;fenced=false;openedMono=null;last
  const nextHeartbeatCount=c.heartbeat_count+(m.channel==='heartbeats'?1:0);
  const next={...c,snapshots:pendingSnapshots,updates:pendingUpdates,heartbeat_count:nextHeartbeatCount,
   last_sequence:seq,last_received_utc:received,messages:c.messages+1};
+ if(diagnostic!==undefined&&m.channel==='subscriptions')next.diagnostic_subscribe_acks++;
+ if(diagnostic!==undefined&&m.channel==='l2_data'&&
+    m.events.some(e=>e.type==='snapshot'))next.diagnostic_snapshot_envelopes=(c.diagnostic_snapshot_envelopes??0)+1;
  if(!next.became_ready&&products.every(p=>next.snapshots[p])){
   next.became_ready=true;next.first_ready_utc=received;
  }
@@ -305,7 +336,9 @@ if(tapOpened!==null){
 if(!stopped&&typeof WebSocket!=='function')finish('NO_WEBSOCKET');else if(!stopped){connect();
  timer=setInterval(()=>{if(stopped||rotating||fenced)return;
  const now=process.hrtime.bigint();
- if(readyDeadline!==null&&now>=readyDeadline)finish('DURATION_REACHED');
+ if(diagnostic!==undefined&&process.memoryUsage.rss()>536_870_912)fail('P0D10_RSS_BOUND');
+ else if(diagnosticDeadline!==null&&now>=diagnosticDeadline)finish('P0D10_MAX_WALL');
+ else if(readyDeadline!==null&&now>=readyDeadline)finish('DURATION_REACHED');
  else if(readyDeadline===null&&now>=setupDeadline)finish('STARTUP_READY_TIMEOUT_QUARANTINE');
  else if(c?.state==='CONNECTED'&&now-lastEventMono>12000n*NS_MS)fail('STALE_FEED');
  else if(c?.state==='CONNECTED'&&openedMono!==null&&
