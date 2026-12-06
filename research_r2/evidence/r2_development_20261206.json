@@ -1,0 +1,2803 @@
+{
+  "scope": "DEVELOPMENT_EXPLORATORY_ONLY",
+  "run_id": 47691931001,
+  "job_id": 146216158593,
+  "source_commit": "ba31a64c093570c3bbd36827f94fcf215fd5916f",
+  "artifact_id": 16005581774,
+  "artifact_api_digest": "sha256:43a8abcaad13aecaa122ba1f810bea2ce1564d91de1c624b5d3d53ff6ad02d1a",
+  "artifact_report_sha256": "0cc7ce5988343b742d2d3396ab34210b4b7ebb3f3b62c2751a0eb8b1de4e1465",
+  "note": "Aggregate parsed from completed GitHub job log; artifact digest reported by GitHub API, bytes not independently downloaded. No raw archive retained. No validation or OOS prices queried. All sentiment history endpoint returns later sentiment values; excluded from analysis. Alternative.me attributed in report. No strategy promotion. Event timing based on scheduled 14:00 ET, exact event timestamps must be confirmed before qualification.",
+  "report": {
+    "scope": "2020-2022 DEVELOPMENT EXPLORATORY ONLY",
+    "calendar": "Federal Reserve https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "event_time_assumption": "scheduled statement 14:00 America/New_York; includes press conference in later window; each exact release time not independently verified",
+    "sentiment_source": "Alternative.me Crypto Fear & Greed Index https://alternative.me/crypto/fear-and-greed-index/",
+    "sentiment_rows": 1096,
+    "sentiment_error": null,
+    "sentiment_limitation": "full API response can include post-development sentiment; ignored outside date range, no later prices requested; lagged timestamps not attested historical publication",
+    "control_limitation": "previous same weekday and local time, other news not excluded",
+    "atlas_limitation": "1 and 6 day open-to-open outcomes, 6-day overlaps, no costs, descriptive; not independent",
+    "code_sha256": "01a496d828dd42ea4366cc112bf8dfa72a0fc82473508e458d231ec855e1ba21",
+    "products": {
+      "BTC-USD": {
+        "daily_count": 1096,
+        "atlas": {
+          "all": {
+            "r1": {
+              "n": 1058,
+              "mean": 0.0013415524737840896,
+              "median": 0.0012033663401079808,
+              "positive_fraction": 0.5160680529300568
+            },
+            "r6": {
+              "n": 1058,
+              "mean": 0.0077085359157032345,
+              "median": 0.0056996922139948,
+              "positive_fraction": 0.5349716446124764
+            }
+          },
+          "fear:0-25": {
+            "r1": {
+              "n": 327,
+              "mean": -0.0009485860251987831,
+              "median": -0.0002291704273809092,
+              "positive_fraction": 0.4892966360856269
+            },
+            "r6": {
+              "n": 327,
+              "mean": 0.009130537367694007,
+              "median": 0.010642380702177379,
+              "positive_fraction": 0.5535168195718655
+            }
+          },
+          "fear:26-49": {
+            "r1": {
+              "n": 334,
+              "mean": 0.0008829998137310792,
+              "median": 0.0007913416551373897,
+              "positive_fraction": 0.5119760479041916
+            },
+            "r6": {
+              "n": 334,
+              "mean": -0.012721550952590047,
+              "median": -0.004719442743986724,
+              "positive_fraction": 0.44610778443113774
+            }
+          },
+          "fear:50-74": {
+            "r1": {
+              "n": 211,
+              "mean": 0.001457869355011571,
+              "median": 0.0014578858953366858,
+              "positive_fraction": 0.5308056872037915
+            },
+            "r6": {
+              "n": 211,
+              "mean": 0.011708265454090159,
+              "median": 0.015012693095489471,
+              "positive_fraction": 0.5971563981042654
+            }
+          },
+          "fear:75-100": {
+            "r1": {
+              "n": 186,
+              "mean": 0.006059235353816919,
+              "median": 0.004713225993126624,
+              "positive_fraction": 0.553763440860215
+            },
+            "r6": {
+              "n": 186,
+              "mean": 0.03735752304801147,
+              "median": 0.019885854713828643,
+              "positive_fraction": 0.5913978494623656
+            }
+          },
+          "joint:down/0-25": {
+            "r1": {
+              "n": 216,
+              "mean": -0.0012737418140009494,
+              "median": 0.00010881825999120576,
+              "positive_fraction": 0.5046296296296297
+            },
+            "r6": {
+              "n": 216,
+              "mean": 0.008750889623590174,
+              "median": 0.005375194715995568,
+              "positive_fraction": 0.5277777777777778
+            }
+          },
+          "joint:down/26-49": {
+            "r1": {
+              "n": 79,
+              "mean": -0.001896862314948312,
+              "median": 0.002148850843726624,
+              "positive_fraction": 0.5189873417721519
+            },
+            "r6": {
+              "n": 79,
+              "mean": -0.021067916107568425,
+              "median": -0.00408778505937013,
+              "positive_fraction": 0.46835443037974683
+            }
+          },
+          "joint:down/50-74": {
+            "r1": {
+              "n": 3,
+              "mean": 0.03403986150244768,
+              "median": 0.028192522127966635,
+              "positive_fraction": 1
+            },
+            "r6": {
+              "n": 3,
+              "mean": -0.07016296809861781,
+              "median": 0.015012693095489471,
+              "positive_fraction": 0.6666666666666666
+            }
+          },
+          "joint:sideways/0-25": {
+            "r1": {
+              "n": 94,
+              "mean": -0.00144609743900146,
+              "median": -0.003986227676414544,
+              "positive_fraction": 0.44680851063829785
+            },
+            "r6": {
+              "n": 94,
+              "mean": 0.0007617203388332499,
+              "median": 0.009454388969188043,
+              "positive_fraction": 0.5638297872340425
+            }
+          },
+          "joint:sideways/26-49": {
+            "r1": {
+              "n": 183,
+              "mean": -0.0008954762429282996,
+              "median": -0.00012084478719009972,
+              "positive_fraction": 0.4972677595628415
+            },
+            "r6": {
+              "n": 183,
+              "mean": -0.016294097417502287,
+              "median": -0.006229225515887893,
+              "positive_fraction": 0.4207650273224044
+            }
+          },
+          "joint:sideways/50-74": {
+            "r1": {
+              "n": 76,
+              "mean": -0.0010113997122384033,
+              "median": 0.0028380762470608945,
+              "positive_fraction": 0.5526315789473685
+            },
+            "r6": {
+              "n": 76,
+              "mean": 0.006522435541944771,
+              "median": 0.0015747918687276652,
+              "positive_fraction": 0.5131578947368421
+            }
+          },
+          "joint:sideways/75-100": {
+            "r1": {
+              "n": 19,
+              "mean": 0.0075548882859770225,
+              "median": 0.0013146434532822493,
+              "positive_fraction": 0.5263157894736842
+            },
+            "r6": {
+              "n": 19,
+              "mean": 0.012508852533547615,
+              "median": -0.014838976957252559,
+              "positive_fraction": 0.47368421052631576
+            }
+          },
+          "joint:up/0-25": {
+            "r1": {
+              "n": 17,
+              "mean": 0.00593375063825531,
+              "median": 0.0023919504526630497,
+              "positive_fraction": 0.5294117647058824
+            },
+            "r6": {
+              "n": 17,
+              "mean": 0.06022893227589041,
+              "median": 0.05846691068198062,
+              "positive_fraction": 0.8235294117647058
+            }
+          },
+          "joint:up/26-49": {
+            "r1": {
+              "n": 72,
+              "mean": 0.008453419626708,
+              "median": 0.0031197623790139017,
+              "positive_fraction": 0.5416666666666666
+            },
+            "r6": {
+              "n": 72,
+              "mean": 0.005516488635218728,
+              "median": -0.0027583313191010816,
+              "positive_fraction": 0.4861111111111111
+            }
+          },
+          "joint:up/50-74": {
+            "r1": {
+              "n": 132,
+              "mean": 0.0021390699055319476,
+              "median": 0.000493084706444824,
+              "positive_fraction": 0.5075757575757576
+            },
+            "r6": {
+              "n": 132,
+              "mean": 0.016554756166068746,
+              "median": 0.021269903732320516,
+              "positive_fraction": 0.6439393939393939
+            }
+          },
+          "joint:up/75-100": {
+            "r1": {
+              "n": 167,
+              "mean": 0.005889071247762776,
+              "median": 0.004959519461181339,
+              "positive_fraction": 0.5568862275449101
+            },
+            "r6": {
+              "n": 167,
+              "mean": 0.04018461729816006,
+              "median": 0.025053924367158587,
+              "positive_fraction": 0.6047904191616766
+            }
+          },
+          "trend:down": {
+            "r1": {
+              "n": 298,
+              "mean": -0.0010834254033482507,
+              "median": 0.00018759599698559004,
+              "positive_fraction": 0.5134228187919463
+            },
+            "r6": {
+              "n": 298,
+              "mean": 0.00005146940235475998,
+              "median": 0.0009280392364156009,
+              "positive_fraction": 0.5134228187919463
+            }
+          },
+          "trend:sideways": {
+            "r1": {
+              "n": 372,
+              "mean": -0.0006266903559639013,
+              "median": -0.00013018105198725483,
+              "positive_fraction": 0.49731182795698925
+            },
+            "r6": {
+              "n": 372,
+              "mean": -0.005851733376955337,
+              "median": -0.0023295820356815655,
+              "positive_fraction": 0.478494623655914
+            }
+          },
+          "trend:up": {
+            "r1": {
+              "n": 388,
+              "mean": 0.005091113659484322,
+              "median": 0.0020720771304454377,
+              "positive_fraction": 0.5360824742268041
+            },
+            "r6": {
+              "n": 388,
+              "mean": 0.026590561683349712,
+              "median": 0.02347364679307029,
+              "positive_fraction": 0.6056701030927835
+            }
+          }
+        },
+        "fomc": {
+          "event": {
+            "abs_60": {
+              "n": 16,
+              "mean": 0.01832078303914985,
+              "median": 0.014415794679138394,
+              "positive_fraction": 1
+            },
+            "signed_60": {
+              "n": 16,
+              "mean": 0.00977074413484453,
+              "median": 0.006494497903827834,
+              "positive_fraction": 0.6875
+            },
+            "continuation_fraction": 0.375,
+            "volume_ratio": {
+              "n": 16,
+              "mean": 2.9008056782614995,
+              "median": 2.995768298800133,
+              "positive_fraction": 1
+            },
+            "strategies": {
+              "base": {
+                "momentum_long_cash": {
+                  "n": 16,
+                  "mean": -0.0025110665404907487,
+                  "median": 0,
+                  "positive_fraction": 0.1875
+                },
+                "reversal_long_cash": {
+                  "n": 16,
+                  "mean": 0.001772244695747091,
+                  "median": 0,
+                  "positive_fraction": 0.25
+                },
+                "always_long": {
+                  "n": 16,
+                  "mean": -0.0007388218447436576,
+                  "median": -0.005144913097006654,
+                  "positive_fraction": 0.4375
+                },
+                "cash": {
+                  "n": 16,
+                  "mean": 0,
+                  "median": 0,
+                  "positive_fraction": 0
+                }
+              },
+              "adverse": {
+                "momentum_long_cash": {
+                  "n": 16,
+                  "mean": -0.007165790955982035,
+                  "median": 0,
+                  "positive_fraction": 0.125
+                },
+                "reversal_long_cash": {
+                  "n": 16,
+                  "mean": -0.0029225562562247495,
+                  "median": 0,
+                  "positive_fraction": 0.1875
+                },
+                "always_long": {
+                  "n": 16,
+                  "mean": -0.010088347212206784,
+                  "median": -0.014453213144368371,
+                  "positive_fraction": 0.3125
+                },
+                "cash": {
+                  "n": 16,
+                  "mean": 0,
+                  "median": 0,
+                  "positive_fraction": 0
+                }
+              }
+            }
+          },
+          "control": {
+            "abs_60": {
+              "n": 16,
+              "mean": 0.006111480668247515,
+              "median": 0.00407137734363161,
+              "positive_fraction": 1
+            },
+            "signed_60": {
+              "n": 16,
+              "mean": -0.003839128870586933,
+              "median": -0.0028342280852569623,
+              "positive_fraction": 0.3125
+            },
+            "continuation_fraction": 0.375,
+            "volume_ratio": {
+              "n": 16,
+              "mean": 1.2895551679996031,
+              "median": 1.0779823304833336,
+              "positive_fraction": 1
+            },
+            "strategies": {
+              "base": {
+                "momentum_long_cash": {
+                  "n": 16,
+                  "mean": -0.005227752121525313,
+                  "median": 0,
+                  "positive_fraction": 0
+                },
+                "reversal_long_cash": {
+                  "n": 16,
+                  "mean": -0.006934457873815053,
+                  "median": -0.007977212014934176,
+                  "positive_fraction": 0.0625
+                },
+                "always_long": {
+                  "n": 16,
+                  "mean": -0.012162209995340366,
+                  "median": -0.010148014105855363,
+                  "positive_fraction": 0.0625
+                },
+                "cash": {
+                  "n": 16,
+                  "mean": 0,
+                  "median": 0,
+                  "positive_fraction": 0
+                }
+              },
+              "adverse": {
+                "momentum_long_cash": {
+                  "n": 16,
+                  "mean": -0.008102725891206627,
+                  "median": 0,
+                  "positive_fraction": 0
+                },
+                "reversal_long_cash": {
+                  "n": 16,
+                  "mean": -0.013302127247378413,
+                  "median": -0.017259011832766014,
+                  "positive_fraction": 0
+                },
+                "always_long": {
+                  "n": 16,
+                  "mean": -0.02140485313858504,
+                  "median": -0.019409502948278146,
+                  "positive_fraction": 0
+                },
+                "cash": {
+                  "n": 16,
+                  "mean": 0,
+                  "median": 0,
+                  "positive_fraction": 0
+                }
+              }
+            }
+          },
+          "paired_abs_move_difference": {
+            "n": 16,
+            "mean": 0.012209302370902335,
+            "median": 0.00825564926223632,
+            "positive_fraction": 0.6875
+          },
+          "exploratory_sign_randomization_p": 0.00421142578125,
+          "rows": [
+            {
+              "event": {
+                "date": "2021-01-27",
+                "time_utc": "2021-01-27T19:00:00Z",
+                "pre60": -0.02633341721508864,
+                "shock15": 0.031168740381600335,
+                "post20_60": 0.006687022163205603,
+                "full60": 0.03650412698455385,
+                "volume_ratio": 1.451945750417466,
+                "trend": "up",
+                "fear": 71,
+                "base": {
+                  "momentum_long_cash": -0.0027315684691564535,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.0027315684691564535,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.012062448826162697,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.012062448826162697,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-01-20",
+                "time_utc": "2021-01-20T19:00:00Z",
+                "pre60": 0.01142282465209754,
+                "shock15": -0.004679239931934198,
+                "post20_60": 0.0033600702342473365,
+                "full60": -0.0016880317640385334,
+                "volume_ratio": 0.920823018605124,
+                "trend": "up",
+                "fear": 80,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.006027393347122101,
+                  "always_long": -0.006027393347122101,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.01532743652264179,
+                  "always_long": -0.01532743652264179,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-03-17",
+                "time_utc": "2021-03-17T18:00:00Z",
+                "pre60": 0.004947919539254997,
+                "shock15": 0.016909098793798538,
+                "post20_60": 0.014169290381246036,
+                "full60": 0.037173206069137654,
+                "volume_ratio": 3.1763470739550472,
+                "trend": "up",
+                "fear": 71,
+                "base": {
+                  "momentum_long_cash": 0.004680695447849326,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.004680695447849326,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.004719537297738996,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.004719537297738996,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-03-10",
+                "time_utc": "2021-03-10T19:00:00Z",
+                "pre60": -0.0028047158173283293,
+                "shock15": 0.009951275568429674,
+                "post20_60": -0.00965188882232959,
+                "full60": 0.00032430079251000166,
+                "volume_ratio": 1.3095238200281083,
+                "trend": "up",
+                "fear": 81,
+                "base": {
+                  "momentum_long_cash": -0.018917612167676623,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.018917612167676623,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.028097048808598868,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.028097048808598868,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-04-28",
+                "time_utc": "2021-04-28T18:00:00Z",
+                "pre60": 0.0027399091762392302,
+                "shock15": 0.001506375227686707,
+                "post20_60": -0.0010992711768554875,
+                "full60": 0.0022112932604736457,
+                "volume_ratio": 1.105733866431054,
+                "trend": "sideways",
+                "fear": 50,
+                "base": {
+                  "momentum_long_cash": -0.010445013041031403,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.010445013041031403,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.01970372303129886,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.01970372303129886,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-04-21",
+                "time_utc": "2021-04-21T18:00:00Z",
+                "pre60": -0.003842231442350297,
+                "shock15": -0.0005701148564514202,
+                "post20_60": -0.0014626610036820864,
+                "full60": -0.003811506743178761,
+                "volume_ratio": 1.156501839998683,
+                "trend": "sideways",
+                "fear": 73,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.010805002982944845,
+                  "always_long": -0.010805002982944845,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.020060344749601278,
+                  "always_long": -0.020060344749601278,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-06-16",
+                "time_utc": "2021-06-16T18:00:00Z",
+                "pre60": 0.013140048898617529,
+                "shock15": -0.009367023991832535,
+                "post20_60": 0.0016540564479743392,
+                "full60": -0.011729964267483406,
+                "volume_ratio": 2.8107587445584046,
+                "trend": "down",
+                "fear": 38,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.0077174456229034405,
+                  "always_long": -0.0077174456229034405,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.017001675928905002,
+                  "always_long": -0.017001675928905002,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-06-09",
+                "time_utc": "2021-06-09T18:00:00Z",
+                "pre60": 0.0013231424263031588,
+                "shock15": -0.0009208473217096058,
+                "post20_60": -0.015296892570143439,
+                "full60": -0.018366365450070976,
+                "volume_ratio": 0.5632891830412766,
+                "trend": "down",
+                "fear": 13,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.024509801109847462,
+                  "always_long": -0.024509801109847462,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.03363691478104236,
+                  "always_long": -0.03363691478104236,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-07-28",
+                "time_utc": "2021-07-28T18:00:00Z",
+                "pre60": -0.028595386064499295,
+                "shock15": 0.01045069587936287,
+                "post20_60": 0.020980263176154867,
+                "full60": 0.037976761695146966,
+                "volume_ratio": 1.2340547010465794,
+                "trend": "up",
+                "fear": 32,
+                "base": {
+                  "momentum_long_cash": 0.01142794459960883,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.01142794459960883,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0.001964581634930518,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.001964581634930518,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-07-21",
+                "time_utc": "2021-07-21T18:00:00Z",
+                "pre60": 0.0022934929998021936,
+                "shock15": 0.017209676983443334,
+                "post20_60": -0.02285919774278722,
+                "full60": -0.01238404615507449,
+                "volume_ratio": 3.037926449769006,
+                "trend": "down",
+                "fear": 19,
+                "base": {
+                  "momentum_long_cash": -0.03200135315357433,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.03200135315357433,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.041058372581736724,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.041058372581736724,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-09-22",
+                "time_utc": "2021-09-22T18:00:00Z",
+                "pre60": -0.0044431230428853,
+                "shock15": 0.019070937613887784,
+                "post20_60": -0.01770939204822508,
+                "full60": 0.00023956252269052847,
+                "volume_ratio": 2.552142110936663,
+                "trend": "down",
+                "fear": 27,
+                "base": {
+                  "momentum_long_cash": -0.02689972917845962,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.02689972917845962,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.03600448163559711,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.03600448163559711,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-09-15",
+                "time_utc": "2021-09-15T18:00:00Z",
+                "pre60": -0.0015381444216734375,
+                "shock15": -0.0006259965427490854,
+                "post20_60": 0.0016001827827336612,
+                "full60": 0.0008920190336278999,
+                "volume_ratio": 1.068009251447703,
+                "trend": "sideways",
+                "fear": 30,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.0077708152446950285,
+                  "always_long": -0.0077708152446950285,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.017054546201133447,
+                  "always_long": -0.017054546201133447,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-11-03",
+                "time_utc": "2021-11-03T18:00:00Z",
+                "pre60": 0.005676575620113811,
+                "shock15": -0.00010204915666289782,
+                "post20_60": 0.013089441282360115,
+                "full60": 0.010777702547182022,
+                "volume_ratio": 3.936970292627322,
+                "trend": "up",
+                "fear": 73,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.003610949445937095,
+                  "always_long": 0.003610949445937095,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.005779274287392666,
+                  "always_long": -0.005779274287392666,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-10-27",
+                "time_utc": "2021-10-27T18:00:00Z",
+                "pre60": 0.00045832454877947626,
+                "shock15": -0.0015886395727522373,
+                "post20_60": -0.0026073484015204373,
+                "full60": -0.002866100572778918,
+                "volume_ratio": 1.1655287925063866,
+                "trend": "up",
+                "fear": 76,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.011938980654955023,
+                  "always_long": -0.011938980654955023,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.021183712429706958,
+                  "always_long": -0.021183712429706958,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-12-15",
+                "time_utc": "2021-12-15T19:00:00Z",
+                "pre60": 0.015748374198032877,
+                "shock15": 0.02398818304985828,
+                "post20_60": -0.000657076064865536,
+                "full60": 0.01788929405553219,
+                "volume_ratio": 3.1096643534626716,
+                "trend": "down",
+                "fear": 21,
+                "base": {
+                  "momentum_long_cash": -0.010006955118304628,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.010006955118304628,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.019269763770413895,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.019269763770413895,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-12-08",
+                "time_utc": "2021-12-08T19:00:00Z",
+                "pre60": 0.0058059611763361385,
+                "shock15": -0.0018937197227628655,
+                "post20_60": -0.001764732988956852,
+                "full60": -0.002681913376153977,
+                "volume_ratio": 1.0077326771065152,
+                "trend": "down",
+                "fear": 25,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.011104248774667758,
+                  "always_long": -0.011104248774667758,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.020356790666594682,
+                  "always_long": -0.020356790666594682,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-01-26",
+                "time_utc": "2022-01-26T19:00:00Z",
+                "pre60": -0.0023537067401673273,
+                "shock15": -0.0021918504856317522,
+                "post20_60": -0.0033512215328374007,
+                "full60": -0.010125364792937797,
+                "volume_ratio": 3.2422174207676284,
+                "trend": "down",
+                "fear": 12,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.012675894089412831,
+                  "always_long": -0.012675894089412831,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.021913730979224,
+                  "always_long": -0.021913730979224,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-01-19",
+                "time_utc": "2022-01-19T19:00:00Z",
+                "pre60": -0.004267150809725173,
+                "shock15": -0.005098049112888914,
+                "post20_60": 0.0006878691562481887,
+                "full60": -0.0028023555977350068,
+                "volume_ratio": 1.1690518929881895,
+                "trend": "sideways",
+                "fear": 24,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.008674593240555528,
+                  "always_long": -0.008674593240555528,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.017949868054111917,
+                  "always_long": -0.017949868054111917,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-03-16",
+                "time_utc": "2022-03-16T18:00:00Z",
+                "pre60": 0.002957945930127215,
+                "shock15": -0.016877108154882747,
+                "post20_60": 0.001814747778394743,
+                "full60": -0.012115871029448333,
+                "volume_ratio": 3.260363382953643,
+                "trend": "sideways",
+                "fear": 21,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.007558257724856854,
+                  "always_long": -0.007558257724856854,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.016843977462574045,
+                  "always_long": -0.016843977462574045,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-03-09",
+                "time_utc": "2022-03-09T19:00:00Z",
+                "pre60": -0.0070031001548896965,
+                "shock15": -0.0037004698250445722,
+                "post20_60": 0.009462196754882468,
+                "full60": 0.00433124794408446,
+                "volume_ratio": 1.0306030701202482,
+                "trend": "sideways",
+                "fear": 21,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.000017641515013933073,
+                  "always_long": 0.000017641515013933073,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.009338961655055988,
+                  "always_long": -0.009338961655055988,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-05-04",
+                "time_utc": "2022-05-04T18:00:00Z",
+                "pre60": -0.005711471553003333,
+                "shock15": -0.00006236250735258686,
+                "post20_60": 0.01924619580961462,
+                "full60": 0.016715718328828455,
+                "volume_ratio": 2.165080346773276,
+                "trend": "down",
+                "fear": 27,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.009710101213605604,
+                  "always_long": 0.009710101213605604,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.00026281114424842045,
+                  "always_long": 0.00026281114424842045,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-04-27",
+                "time_utc": "2022-04-27T18:00:00Z",
+                "pre60": -0.002343131372500973,
+                "shock15": 0.001186718874455428,
+                "post20_60": -0.006069850555969536,
+                "full60": -0.00811602177875892,
+                "volume_ratio": 0.6995006208507811,
+                "trend": "down",
+                "fear": 27,
+                "base": {
+                  "momentum_long_cash": -0.015369087546886151,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.015369087546886151,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.024581725738798688,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.024581725738798688,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-06-15",
+                "time_utc": "2022-06-15T18:00:00Z",
+                "pre60": 0.01847372201870434,
+                "shock15": -0.027987083906667265,
+                "post20_60": 0.044810365574730504,
+                "full60": 0.02122906035563399,
+                "volume_ratio": 2.881872244137594,
+                "trend": "down",
+                "fear": 8,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.035035091924484174,
+                  "always_long": 0.035035091924484174,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.025350850146946602,
+                  "always_long": 0.025350850146946602,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-06-08",
+                "time_utc": "2022-06-08T18:00:00Z",
+                "pre60": 0.0016491489955632321,
+                "shock15": -0.0017123174856670254,
+                "post20_60": 0.0003619491741233549,
+                "full60": -0.004874735312216272,
+                "volume_ratio": 1.4672277939422895,
+                "trend": "sideways",
+                "fear": 15,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.008997463906633807,
+                  "always_long": -0.008997463906633807,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.01826971780078601,
+                  "always_long": -0.01826971780078601,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-07-27",
+                "time_utc": "2022-07-27T18:00:00Z",
+                "pre60": 0.0041816236975080745,
+                "shock15": 0.015380347718745968,
+                "post20_60": 0.024419661379485147,
+                "full60": 0.04335642674026974,
+                "volume_ratio": 3.3565859757599292,
+                "trend": "sideways",
+                "fear": 26,
+                "base": {
+                  "momentum_long_cash": 0.014835163701603982,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.014835163701603982,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0.005339921302276451,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.005339921302276451,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-07-20",
+                "time_utc": "2022-07-20T18:00:00Z",
+                "pre60": -0.00738223704869212,
+                "shock15": 0.006294207313832345,
+                "post20_60": -0.0001362735329459852,
+                "full60": 0.010800881860836942,
+                "volume_ratio": 0.9033196921313588,
+                "trend": "up",
+                "fear": 30,
+                "base": {
+                  "momentum_long_cash": -0.009491025228765881,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.009491025228765881,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.018758661146955014,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.018758661146955014,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-09-21",
+                "time_utc": "2022-09-21T18:00:00Z",
+                "pre60": 0.03205436781764548,
+                "shock15": -0.04961066317970253,
+                "post20_60": 0.033854331123039705,
+                "full60": -0.01046139649493616,
+                "volume_ratio": 4.841968623104698,
+                "trend": "down",
+                "fear": 23,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.02418156242337166,
+                  "always_long": 0.02418156242337166,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.014598871022868165,
+                  "always_long": 0.014598871022868165,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-09-14",
+                "time_utc": "2022-09-14T18:00:00Z",
+                "pre60": -0.002049899590169102,
+                "shock15": -0.01609658348075438,
+                "post20_60": 0.0011834906596366324,
+                "full60": -0.016051809945296647,
+                "volume_ratio": 3.14175987220905,
+                "trend": "down",
+                "fear": 34,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.008183608785173324,
+                  "always_long": -0.008183608785173324,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.01746347746439858,
+                  "always_long": -0.01746347746439858,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-11-02",
+                "time_utc": "2022-11-02T18:00:00Z",
+                "pre60": -0.004068893431539045,
+                "shock15": 0.010341006113597118,
+                "post20_60": -0.011791901258047632,
+                "full60": 0.0006590648325059956,
+                "volume_ratio": 5.581900156659177,
+                "trend": "sideways",
+                "fear": 30,
+                "base": {
+                  "momentum_long_cash": -0.021037602589962012,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.021037602589962012,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.030197203671707973,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.030197203671707973,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-10-26",
+                "time_utc": "2022-10-26T18:00:00Z",
+                "pre60": 0.003037004644603991,
+                "shock15": -0.00030393327104216716,
+                "post20_60": -0.0036350423278130872,
+                "full60": -0.005961989615373087,
+                "volume_ratio": 0.9041293037299644,
+                "trend": "sideways",
+                "fear": 20,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.012957059449459907,
+                  "always_long": -0.012957059449459907,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.0221922656329816,
+                  "always_long": -0.0221922656329816,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-12-14",
+                "time_utc": "2022-12-14T19:00:00Z",
+                "pre60": 0.007432811802310368,
+                "shock15": -0.016135544055548068,
+                "post20_60": -0.00693908805659782,
+                "full60": -0.023967714649636873,
+                "volume_ratio": 1.705285808592835,
+                "trend": "sideways",
+                "fear": 27,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.01623019243827195,
+                  "always_long": -0.01623019243827195,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.025434773755563467,
+                  "always_long": -0.025434773755563467,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-12-07",
+                "time_utc": "2022-12-07T19:00:00Z",
+                "pre60": -0.0013079035935811278,
+                "shock15": 0.0014740632786645058,
+                "post20_60": 0.0015051530794882861,
+                "full60": 0.001830364750225355,
+                "volume_ratio": 1.087955409518964,
+                "trend": "down",
+                "fear": 25,
+                "base": {
+                  "momentum_long_cash": -0.00786495584750202,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.00786495584750202,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.017147805983216746,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.017147805983216746,
+                  "cash": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ETH-USD": {
+        "daily_count": 1096,
+        "atlas": {
+          "all": {
+            "r1": {
+              "n": 1058,
+              "mean": 0.0031863735009356408,
+              "median": 0.0029123030969894215,
+              "positive_fraction": 0.5321361058601134
+            },
+            "r6": {
+              "n": 1058,
+              "mean": 0.018342439638100755,
+              "median": 0.01165423040810698,
+              "positive_fraction": 0.5614366729678639
+            }
+          },
+          "fear:0-25": {
+            "r1": {
+              "n": 327,
+              "mean": -0.000940723976750687,
+              "median": -0.00014049409555061398,
+              "positive_fraction": 0.4954128440366973
+            },
+            "r6": {
+              "n": 327,
+              "mean": 0.00941204151344267,
+              "median": 0.010066466393146456,
+              "positive_fraction": 0.5657492354740061
+            }
+          },
+          "fear:26-49": {
+            "r1": {
+              "n": 334,
+              "mean": 0.0016432670872701001,
+              "median": 0.0018758515560585165,
+              "positive_fraction": 0.5269461077844312
+            },
+            "r6": {
+              "n": 334,
+              "mean": -0.008632982808525569,
+              "median": -0.004568071455697209,
+              "positive_fraction": 0.47305389221556887
+            }
+          },
+          "fear:50-74": {
+            "r1": {
+              "n": 211,
+              "mean": 0.00695054723820081,
+              "median": 0.0034615330844831593,
+              "positive_fraction": 0.5545023696682464
+            },
+            "r6": {
+              "n": 211,
+              "mean": 0.04525940496628346,
+              "median": 0.0349237146132817,
+              "positive_fraction": 0.6445497630331753
+            }
+          },
+          "fear:75-100": {
+            "r1": {
+              "n": 186,
+              "mean": 0.00894292059128386,
+              "median": 0.008710946945003628,
+              "positive_fraction": 0.5806451612903226
+            },
+            "r6": {
+              "n": 186,
+              "mean": 0.05194755576546546,
+              "median": 0.02813671735021972,
+              "positive_fraction": 0.6182795698924731
+            }
+          },
+          "joint:down/0-25": {
+            "r1": {
+              "n": 224,
+              "mean": -0.0035452199879473056,
+              "median": -0.00020270834424029882,
+              "positive_fraction": 0.49107142857142855
+            },
+            "r6": {
+              "n": 224,
+              "mean": -0.0006948999539246836,
+              "median": 0.005116650273014001,
+              "positive_fraction": 0.5178571428571429
+            }
+          },
+          "joint:down/26-49": {
+            "r1": {
+              "n": 69,
+              "mean": 0.009162628365607647,
+              "median": 0.008535258062668305,
+              "positive_fraction": 0.6231884057971014
+            },
+            "r6": {
+              "n": 69,
+              "mean": -0.030574694407648734,
+              "median": -0.01697552301836469,
+              "positive_fraction": 0.43478260869565216
+            }
+          },
+          "joint:down/50-74": {
+            "r1": {
+              "n": 7,
+              "mean": 0.0024555041054709387,
+              "median": 0.003185901123282875,
+              "positive_fraction": 0.5714285714285714
+            },
+            "r6": {
+              "n": 7,
+              "mean": 0.06321093992456431,
+              "median": 0.045493225875314014,
+              "positive_fraction": 0.7142857142857143
+            }
+          },
+          "joint:sideways/0-25": {
+            "r1": {
+              "n": 71,
+              "mean": 0.005901235197827952,
+              "median": 0.003749363344603962,
+              "positive_fraction": 0.5352112676056338
+            },
+            "r6": {
+              "n": 71,
+              "mean": 0.026071061338303975,
+              "median": 0.02328075573081434,
+              "positive_fraction": 0.6197183098591549
+            }
+          },
+          "joint:sideways/26-49": {
+            "r1": {
+              "n": 134,
+              "mean": 0.0007284436592129013,
+              "median": 0.0012080266776168802,
+              "positive_fraction": 0.5223880597014925
+            },
+            "r6": {
+              "n": 134,
+              "mean": 0.011674859965038744,
+              "median": -0.0006676721556722054,
+              "positive_fraction": 0.4925373134328358
+            }
+          },
+          "joint:sideways/50-74": {
+            "r1": {
+              "n": 51,
+              "mean": -0.003425849156920869,
+              "median": -0.006188216168025784,
+              "positive_fraction": 0.4117647058823529
+            },
+            "r6": {
+              "n": 51,
+              "mean": 0.038181204813491264,
+              "median": 0.03564529360395885,
+              "positive_fraction": 0.6666666666666666
+            }
+          },
+          "joint:sideways/75-100": {
+            "r1": {
+              "n": 17,
+              "mean": 0.0034447766557540124,
+              "median": 0.010656775702551524,
+              "positive_fraction": 0.7058823529411765
+            },
+            "r6": {
+              "n": 17,
+              "mean": 0.06487081309313344,
+              "median": 0.06962918117148487,
+              "positive_fraction": 0.7058823529411765
+            }
+          },
+          "joint:up/0-25": {
+            "r1": {
+              "n": 32,
+              "mean": 0.0021101511830292873,
+              "median": -0.007218586782020531,
+              "positive_fraction": 0.4375
+            },
+            "r6": {
+              "n": 32,
+              "mean": 0.04319843154860313,
+              "median": 0.07082745685222869,
+              "positive_fraction": 0.78125
+            }
+          },
+          "joint:up/26-49": {
+            "r1": {
+              "n": 131,
+              "mean": -0.0013815389344522364,
+              "median": -0.0015824343985300082,
+              "positive_fraction": 0.48091603053435117
+            },
+            "r6": {
+              "n": 131,
+              "mean": -0.017848805948358543,
+              "median": -0.0027407190731154607,
+              "positive_fraction": 0.4732824427480916
+            }
+          },
+          "joint:up/50-74": {
+            "r1": {
+              "n": 153,
+              "mean": 0.010615001604738815,
+              "median": 0.007189836186118903,
+              "positive_fraction": 0.6013071895424836
+            },
+            "r6": {
+              "n": 153,
+              "mean": 0.04679749296029938,
+              "median": 0.03184540191390739,
+              "positive_fraction": 0.6339869281045751
+            }
+          },
+          "joint:up/75-100": {
+            "r1": {
+              "n": 169,
+              "mean": 0.009495988324443668,
+              "median": 0.008144681927406028,
+              "positive_fraction": 0.5680473372781065
+            },
+            "r6": {
+              "n": 169,
+              "mean": 0.05064758313487164,
+              "median": 0.02213400164119861,
+              "positive_fraction": 0.6094674556213018
+            }
+          },
+          "trend:down": {
+            "r1": {
+              "n": 300,
+              "mean": -0.00048239797111657417,
+              "median": 0.0020074128641487388,
+              "positive_fraction": 0.5233333333333333
+            },
+            "r6": {
+              "n": 300,
+              "mean": -0.0060761164144498055,
+              "median": 0.0005749822997576093,
+              "positive_fraction": 0.5033333333333333
+            }
+          },
+          "trend:sideways": {
+            "r1": {
+              "n": 273,
+              "mean": 0.0014668206795793674,
+              "median": 0.0020616355094129624,
+              "positive_fraction": 0.5164835164835165
+            },
+            "r6": {
+              "n": 273,
+              "mean": 0.023683230250571785,
+              "median": 0.01463770525110375,
+              "positive_fraction": 0.5714285714285714
+            }
+          },
+          "trend:up": {
+            "r1": {
+              "n": 485,
+              "mean": 0.00642362991711281,
+              "median": 0.004658471723727464,
+              "positive_fraction": 0.5463917525773195
+            },
+            "r6": {
+              "n": 485,
+              "mean": 0.03044044165575143,
+              "median": 0.020291790814753963,
+              "positive_fraction": 0.5917525773195876
+            }
+          }
+        },
+        "fomc": {
+          "event": {
+            "abs_60": {
+              "n": 16,
+              "mean": 0.021943257272409346,
+              "median": 0.019155331853000612,
+              "positive_fraction": 1
+            },
+            "signed_60": {
+              "n": 16,
+              "mean": 0.014175263182175983,
+              "median": 0.01133636393308557,
+              "positive_fraction": 0.625
+            },
+            "continuation_fraction": 0.4375,
+            "volume_ratio": {
+              "n": 16,
+              "mean": 3.3732079080492463,
+              "median": 3.3874257606296494,
+              "positive_fraction": 1
+            },
+            "strategies": {
+              "base": {
+                "momentum_long_cash": {
+                  "n": 16,
+                  "mean": -0.005231637914799116,
+                  "median": 0,
+                  "positive_fraction": 0.1875
+                },
+                "reversal_long_cash": {
+                  "n": 16,
+                  "mean": 0.006189877943236034,
+                  "median": 0,
+                  "positive_fraction": 0.1875
+                },
+                "always_long": {
+                  "n": 16,
+                  "mean": 0.0009582400284369186,
+                  "median": -0.002111008666588643,
+                  "positive_fraction": 0.375
+                },
+                "cash": {
+                  "n": 16,
+                  "mean": 0,
+                  "median": 0,
+                  "positive_fraction": 0
+                }
+              },
+              "adverse": {
+                "momentum_long_cash": {
+                  "n": 16,
+                  "mean": -0.011030462236148252,
+                  "median": -0.0037530576157938644,
+                  "positive_fraction": 0.0625
+                },
+                "reversal_long_cash": {
+                  "n": 16,
+                  "mean": 0.002623298442739591,
+                  "median": 0,
+                  "positive_fraction": 0.1875
+                },
+                "always_long": {
+                  "n": 16,
+                  "mean": -0.00840716379340866,
+                  "median": -0.011447695252980228,
+                  "positive_fraction": 0.25
+                },
+                "cash": {
+                  "n": 16,
+                  "mean": 0,
+                  "median": 0,
+                  "positive_fraction": 0
+                }
+              }
+            }
+          },
+          "control": {
+            "abs_60": {
+              "n": 16,
+              "mean": 0.006179208179406516,
+              "median": 0.005044991704991175,
+              "positive_fraction": 1
+            },
+            "signed_60": {
+              "n": 16,
+              "mean": -0.0017610487610746975,
+              "median": -0.0042623144079381725,
+              "positive_fraction": 0.3125
+            },
+            "continuation_fraction": 0.3125,
+            "volume_ratio": {
+              "n": 16,
+              "mean": 1.0381269108596318,
+              "median": 0.9199031365834984,
+              "positive_fraction": 1
+            },
+            "strategies": {
+              "base": {
+                "momentum_long_cash": {
+                  "n": 16,
+                  "mean": -0.008080958089197204,
+                  "median": -0.003553865758723962,
+                  "positive_fraction": 0.0625
+                },
+                "reversal_long_cash": {
+                  "n": 16,
+                  "mean": -0.003653559916277256,
+                  "median": 0,
+                  "positive_fraction": 0.0625
+                },
+                "always_long": {
+                  "n": 16,
+                  "mean": -0.01173451800547446,
+                  "median": -0.012256968157704329,
+                  "positive_fraction": 0.125
+                },
+                "cash": {
+                  "n": 16,
+                  "mean": 0,
+                  "median": 0,
+                  "positive_fraction": 0
+                }
+              },
+              "adverse": {
+                "momentum_long_cash": {
+                  "n": 16,
+                  "mean": -0.013268345540913315,
+                  "median": -0.010116244826293586,
+                  "positive_fraction": 0
+                },
+                "reversal_long_cash": {
+                  "n": 16,
+                  "mean": -0.007712817281438425,
+                  "median": 0,
+                  "positive_fraction": 0
+                },
+                "always_long": {
+                  "n": 16,
+                  "mean": -0.02098116282235174,
+                  "median": -0.021498724702067595,
+                  "positive_fraction": 0
+                },
+                "cash": {
+                  "n": 16,
+                  "mean": 0,
+                  "median": 0,
+                  "positive_fraction": 0
+                }
+              }
+            }
+          },
+          "paired_abs_move_difference": {
+            "n": 16,
+            "mean": 0.01576404909300283,
+            "median": 0.01576110539706843,
+            "positive_fraction": 0.8125
+          },
+          "exploratory_sign_randomization_p": 0.000885009765625,
+          "rows": [
+            {
+              "event": {
+                "date": "2021-01-27",
+                "time_utc": "2021-01-27T19:00:00Z",
+                "pre60": -0.025830962183471362,
+                "shock15": 0.030481039096664553,
+                "post20_60": 0.006063772521452737,
+                "full60": 0.036893805887344255,
+                "volume_ratio": 1.2463801436263977,
+                "trend": "up",
+                "fear": 71,
+                "base": {
+                  "momentum_long_cash": -0.0033489869706360142,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.0033489869706360142,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.012674090489646295,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.012674090489646295,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-01-20",
+                "time_utc": "2021-01-20T19:00:00Z",
+                "pre60": 0.004297699511555786,
+                "shock15": 0.005409834821733295,
+                "post20_60": 0.015070795059793474,
+                "full60": 0.02207941000174496,
+                "volume_ratio": 1.415094561521082,
+                "trend": "up",
+                "fear": 80,
+                "base": {
+                  "momentum_long_cash": 0.0055737656245768985,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.0055737656245768985,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.00383482307684635,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.00383482307684635,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-03-17",
+                "time_utc": "2021-03-17T18:00:00Z",
+                "pre60": 0.0023684873596685474,
+                "shock15": 0.007954507367974095,
+                "post20_60": 0.007638186511029099,
+                "full60": 0.01841714241026038,
+                "volume_ratio": 3.9062327041513525,
+                "trend": "sideways",
+                "fear": 71,
+                "base": {
+                  "momentum_long_cash": -0.0017893032403429876,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.0017893032403429876,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.01112899984364435,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.01112899984364435,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-03-10",
+                "time_utc": "2021-03-10T19:00:00Z",
+                "pre60": -0.006062338530907652,
+                "shock15": 0.007190028380263058,
+                "post20_60": -0.008953294187361904,
+                "full60": -0.0017093275017228127,
+                "volume_ratio": 0.9010556669469237,
+                "trend": "up",
+                "fear": 81,
+                "base": {
+                  "momentum_long_cash": -0.018225553602748357,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.018225553602748357,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.02741146544680073,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.02741146544680073,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-04-28",
+                "time_utc": "2021-04-28T18:00:00Z",
+                "pre60": -0.0010921526807384785,
+                "shock15": 0.00510228498433607,
+                "post20_60": -0.0040778924925889415,
+                "full60": 0.00425558545591076,
+                "volume_ratio": 1.0352247973946387,
+                "trend": "up",
+                "fear": 50,
+                "base": {
+                  "momentum_long_cash": -0.013395766296281142,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.013395766296281142,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.022626867746342927,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.022626867746342927,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-04-21",
+                "time_utc": "2021-04-21T18:00:00Z",
+                "pre60": -0.002167659834004909,
+                "shock15": 0.0013587629887830133,
+                "post20_60": -0.004647435235408115,
+                "full60": -0.0049064146829003175,
+                "volume_ratio": 1.0465933891058357,
+                "trend": "up",
+                "fear": 73,
+                "base": {
+                  "momentum_long_cash": -0.013959980382006298,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.013959980382006298,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.02318580279789506,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.02318580279789506,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-06-16",
+                "time_utc": "2021-06-16T18:00:00Z",
+                "pre60": 0.012794244676367583,
+                "shock15": -0.005067880760594168,
+                "post20_60": 0.006988699036400314,
+                "full60": -0.003217898271564379,
+                "volume_ratio": 2.5895410710593554,
+                "trend": "down",
+                "fear": 38,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.0024327140928342983,
+                  "always_long": -0.0024327140928342983,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.011766390662316106,
+                  "always_long": -0.011766390662316106,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-06-09",
+                "time_utc": "2021-06-09T18:00:00Z",
+                "pre60": -0.0024001753974327578,
+                "shock15": 0.0018545865351620172,
+                "post20_60": -0.01116527149015667,
+                "full60": -0.012118431351380687,
+                "volume_ratio": 0.6909300412926955,
+                "trend": "down",
+                "fear": 13,
+                "base": {
+                  "momentum_long_cash": -0.020416835586894555,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.020416835586894555,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.029582244836684368,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.029582244836684368,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-07-28",
+                "time_utc": "2021-07-28T18:00:00Z",
+                "pre60": -0.024324114624642346,
+                "shock15": 0.008606178953739496,
+                "post20_60": 0.013912671232876761,
+                "full60": 0.02546510035387839,
+                "volume_ratio": 1.1880170344497412,
+                "trend": "up",
+                "fear": 32,
+                "base": {
+                  "momentum_long_cash": 0.004426477235077497,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.004426477235077497,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.004971376933537219,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.004971376933537219,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-07-21",
+                "time_utc": "2021-07-21T18:00:00Z",
+                "pre60": -0.0024210505034167884,
+                "shock15": 0.023509264372824523,
+                "post20_60": -0.024108157690083565,
+                "full60": -0.008152242753421302,
+                "volume_ratio": 1.6448269586481814,
+                "trend": "down",
+                "fear": 19,
+                "base": {
+                  "momentum_long_cash": -0.03323862779828812,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.03323862779828812,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.04228407074281437,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.04228407074281437,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-09-22",
+                "time_utc": "2021-09-22T18:00:00Z",
+                "pre60": -0.008669599240465509,
+                "shock15": 0.02328355834808038,
+                "post20_60": -0.020357689545234425,
+                "full60": -0.0010770219845041007,
+                "volume_ratio": 1.7499437135687965,
+                "trend": "down",
+                "fear": 27,
+                "base": {
+                  "momentum_long_cash": -0.029523249133444618,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.029523249133444618,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.03860345478849736,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.03860345478849736,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-09-15",
+                "time_utc": "2021-09-15T18:00:00Z",
+                "pre60": 0.008607062804216303,
+                "shock15": -0.0010758791287920344,
+                "post20_60": 0.00074600295010252,
+                "full60": 0.000059300424421593334,
+                "volume_ratio": 0.7185282202344098,
+                "trend": "sideways",
+                "fear": 30,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.008617003348027175,
+                  "always_long": -0.008617003348027175,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.017892816997848726,
+                  "always_long": -0.017892816997848726,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-11-03",
+                "time_utc": "2021-11-03T18:00:00Z",
+                "pre60": 0.005620807593392785,
+                "shock15": 0.008113844288011984,
+                "post20_60": 0.01639555336356535,
+                "full60": 0.023286930844472753,
+                "volume_ratio": 3.3222973144734205,
+                "trend": "up",
+                "fear": 73,
+                "base": {
+                  "momentum_long_cash": 0.006886129454321432,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.006886129454321432,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.0025347382980505095,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.0025347382980505095,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-10-27",
+                "time_utc": "2021-10-27T18:00:00Z",
+                "pre60": 0.0023969789020630294,
+                "shock15": -0.0001980173202491553,
+                "post20_60": -0.00672550966557528,
+                "full60": -0.00456943765587603,
+                "volume_ratio": 1.1653489858327148,
+                "trend": "up",
+                "fear": 76,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.01601861229237289,
+                  "always_long": -0.01601861229237289,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.025225173246204546,
+                  "always_long": -0.025225173246204546,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2021-12-15",
+                "time_utc": "2021-12-15T19:00:00Z",
+                "pre60": 0.022146535078309437,
+                "shock15": 0.0363437914875977,
+                "post20_60": 0.009309936527779783,
+                "full60": 0.04219993808017031,
+                "volume_ratio": 3.231026987891328,
+                "trend": "down",
+                "fear": 21,
+                "base": {
+                  "momentum_long_cash": -0.00013319416134238704,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.00013319416134238704,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.009488386046741959,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.009488386046741959,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2021-12-08",
+                "time_utc": "2021-12-08T19:00:00Z",
+                "pre60": 0.005165338795530827,
+                "shock15": -0.0027057051531076404,
+                "post20_60": -0.001839507521946615,
+                "full60": -0.003955191160000315,
+                "volume_ratio": 0.9131932506635302,
+                "trend": "sideways",
+                "fear": 25,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.011178323715132277,
+                  "always_long": -0.011178323715132277,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.020430172529463442,
+                  "always_long": -0.020430172529463442,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-01-26",
+                "time_utc": "2022-01-26T19:00:00Z",
+                "pre60": 0.0037922829928620505,
+                "shock15": 0.009446807531364732,
+                "post20_60": -0.011417558623443291,
+                "full60": -0.012354107616128984,
+                "volume_ratio": 3.723311401571858,
+                "trend": "down",
+                "fear": 12,
+                "base": {
+                  "momentum_long_cash": -0.020666762315032394,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.020666762315032394,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.029829833140858852,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.029829833140858852,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-01-19",
+                "time_utc": "2022-01-19T19:00:00Z",
+                "pre60": -0.004882505781914848,
+                "shock15": -0.00211051175127841,
+                "post20_60": -0.0014646941693046145,
+                "full60": -0.0023942512465408017,
+                "volume_ratio": 1.202800330119597,
+                "trend": "down",
+                "fear": 24,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.010807017126215568,
+                  "always_long": -0.010807017126215568,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.02006234004766516,
+                  "always_long": -0.02006234004766516,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-03-16",
+                "time_utc": "2022-03-16T18:00:00Z",
+                "pre60": 0.0053571494912194595,
+                "shock15": -0.018472738022652146,
+                "post20_60": 0.003597917705128184,
+                "full60": -0.010472442399719228,
+                "volume_ratio": 3.4525542067858788,
+                "trend": "sideways",
+                "fear": 21,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.005791771183523364,
+                  "always_long": -0.005791771183523364,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.0150940189432337,
+                  "always_long": -0.0150940189432337,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-03-09",
+                "time_utc": "2022-03-09T19:00:00Z",
+                "pre60": -0.012126179288238115,
+                "shock15": -0.006161481705450944,
+                "post20_60": 0.012506060945134623,
+                "full60": 0.0009660731339484752,
+                "volume_ratio": 0.9266130225034666,
+                "trend": "down",
+                "fear": 21,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.0030330272307081962,
+                  "always_long": 0.0030330272307081962,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.006351789209183334,
+                  "always_long": -0.006351789209183334,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-05-04",
+                "time_utc": "2022-05-04T18:00:00Z",
+                "pre60": -0.0022572889434837595,
+                "shock15": -0.0011294441170693892,
+                "post20_60": 0.03404267311072662,
+                "full60": 0.029628616325728885,
+                "volume_ratio": 4.976101090904123,
+                "trend": "down",
+                "fear": 27,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.024368142278397897,
+                  "always_long": 0.024368142278397897,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.014783705155028581,
+                  "always_long": 0.014783705155028581,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-04-27",
+                "time_utc": "2022-04-27T18:00:00Z",
+                "pre60": -0.0030882832615047873,
+                "shock15": 0.0008527790153709525,
+                "post20_60": -0.005164809453801267,
+                "full60": -0.00840248384940967,
+                "volume_ratio": 0.7662308192065079,
+                "trend": "down",
+                "fear": 27,
+                "base": {
+                  "momentum_long_cash": -0.014472514033411321,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.014472514033411321,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.023693540959912385,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.023693540959912385,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-06-15",
+                "time_utc": "2022-06-15T18:00:00Z",
+                "pre60": 0.03301672191118166,
+                "shock15": -0.0441402493281442,
+                "post20_60": 0.08607705292055412,
+                "full60": 0.05252608777716872,
+                "volume_ratio": 3.6044546304708653,
+                "trend": "down",
+                "fear": 8,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.07591568704272667,
+                  "always_long": 0.07591568704272667,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.06584894850713385,
+                  "always_long": 0.06584894850713385,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-06-08",
+                "time_utc": "2022-06-08T18:00:00Z",
+                "pre60": 0.0032698670885369374,
+                "shock15": -0.0020932233974625403,
+                "post20_60": 0.0004916860361166009,
+                "full60": -0.005779961689014623,
+                "volume_ratio": 1.3726807732490207,
+                "trend": "down",
+                "fear": 15,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.008868940866182062,
+                  "always_long": -0.008868940866182062,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.018142397278207767,
+                  "always_long": -0.018142397278207767,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-07-27",
+                "time_utc": "2022-07-27T18:00:00Z",
+                "pre60": 0.010168555593715656,
+                "shock15": 0.02519215769930727,
+                "post20_60": 0.022735061525628764,
+                "full60": 0.05439746145179902,
+                "volume_ratio": 3.7800645509085578,
+                "trend": "up",
+                "fear": 26,
+                "base": {
+                  "momentum_long_cash": 0.013166325008916457,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.013166325008916457,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0.0036866969955298146,
+                  "reversal_long_cash": 0,
+                  "always_long": 0.0036866969955298146,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-07-20",
+                "time_utc": "2022-07-20T18:00:00Z",
+                "pre60": -0.008110987050655272,
+                "shock15": 0.008345517357382315,
+                "post20_60": -0.0048011323786328886,
+                "full60": 0.009775253276747664,
+                "volume_ratio": 0.5034558976911211,
+                "trend": "up",
+                "fear": 30,
+                "base": {
+                  "momentum_long_cash": -0.01411223953065921,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.01411223953065921,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.023336637343247202,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.023336637343247202,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-09-21",
+                "time_utc": "2022-09-21T18:00:00Z",
+                "pre60": 0.04192858048303982,
+                "shock15": -0.056443763776371836,
+                "post20_60": 0.033556139692076714,
+                "full60": -0.015128961154209364,
+                "volume_ratio": 7.470874742632361,
+                "trend": "down",
+                "fear": 23,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.023886160879390772,
+                  "always_long": 0.023886160879390772,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": 0.01430623338515069,
+                  "always_long": 0.01430623338515069,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-09-14",
+                "time_utc": "2022-09-14T18:00:00Z",
+                "pre60": 0.002138261637441685,
+                "shock15": -0.009327853271986819,
+                "post20_60": 0.003387632915334615,
+                "full60": -0.006350744906501116,
+                "volume_ratio": 1.7796329583514399,
+                "trend": "down",
+                "fear": 34,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.006000088543214321,
+                  "always_long": -0.006000088543214321,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.015300387194441822,
+                  "always_long": -0.015300387194441822,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-11-02",
+                "time_utc": "2022-11-02T18:00:00Z",
+                "pre60": -0.00648722290836401,
+                "shock15": 0.024061412670848936,
+                "post20_60": -0.030254915338336574,
+                "full60": 0.0018774950499491627,
+                "volume_ratio": 6.635605130187414,
+                "trend": "up",
+                "fear": 30,
+                "base": {
+                  "momentum_long_cash": -0.039327876218021696,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.039327876218021696,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.04831634548658237,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.04831634548658237,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-10-26",
+                "time_utc": "2022-10-26T18:00:00Z",
+                "pre60": 0.00985536842921575,
+                "shock15": 0.0015102743451744782,
+                "post20_60": -0.0040171706817017094,
+                "full60": -0.005183568727082033,
+                "volume_ratio": 0.7714629680457504,
+                "trend": "up",
+                "fear": 20,
+                "base": {
+                  "momentum_long_cash": -0.01333561260027638,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.01333561260027638,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.02256727687467175,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.02256727687467175,
+                  "cash": 0
+                }
+              }
+            },
+            {
+              "event": {
+                "date": "2022-12-14",
+                "time_utc": "2022-12-14T19:00:00Z",
+                "pre60": -0.0008915260078364851,
+                "shock15": -0.011945110977804263,
+                "post20_60": -0.007622749808292362,
+                "full60": -0.019893521295740846,
+                "volume_ratio": 2.059697008711856,
+                "trend": "sideways",
+                "fear": 27,
+                "base": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.016907457832381123,
+                  "always_long": -0.016907457832381123,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": 0,
+                  "reversal_long_cash": -0.02610570235792986,
+                  "always_long": -0.02610570235792986,
+                  "cash": 0
+                }
+              },
+              "prior_week_control": {
+                "date": "2022-12-07",
+                "time_utc": "2022-12-07T19:00:00Z",
+                "pre60": -0.0014217932468882921,
+                "shock15": 0.002465238509791856,
+                "post20_60": 0.0022695289303928945,
+                "full60": 0.002465238509791856,
+                "volume_ratio": 0.7915827303418337,
+                "trend": "down",
+                "fear": 25,
+                "base": {
+                  "momentum_long_cash": -0.007107731517447924,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.007107731517447924,
+                  "cash": 0
+                },
+                "adverse": {
+                  "momentum_long_cash": -0.01639766657574082,
+                  "reversal_long_cash": 0,
+                  "always_long": -0.01639766657574082,
+                  "cash": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "source_receipts": [
+      {
+        "url": "https://api.alternative.me/fng/?limit=0&format=json",
+        "bytes": 304461,
+        "sha256": "1cac9f2f1fbb00bfd1eda84eceff77ebe99cc9c1aafe7ac9e835937ccc3b7d90"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2020-01-01T00%3A00%3A00Z&end=2020-09-06T23%3A59%3A59Z&granularity=86400",
+        "bytes": 14367,
+        "sha256": "c46368d336acef25f78cde7afd6db460ada3afd24035762eda41bf96d4b346c8"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2020-09-07T00%3A00%3A00Z&end=2021-05-14T23%3A59%3A59Z&granularity=86400",
+        "bytes": 15145,
+        "sha256": "0b0b3c13723d5765f939f7b945cb75cba452a0d87eee3dbc3bb3bc334f688ce7"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-05-15T00%3A00%3A00Z&end=2022-01-19T23%3A59%3A59Z&granularity=86400",
+        "bytes": 15323,
+        "sha256": "6e7a58dac76b76c8cd343479ba65b59248ed829bf1c80a67b65a10fe7b7061eb"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-01-20T00%3A00%3A00Z&end=2022-09-26T23%3A59%3A59Z&granularity=86400",
+        "bytes": 15432,
+        "sha256": "e400b4aaa9abc8bb6a93f78fcb1885b6e363c6a18c5c190de5726912f4242db5"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-09-27T00%3A00%3A00Z&end=2022-12-31T23%3A59%3A59Z&granularity=86400",
+        "bytes": 5981,
+        "sha256": "e2472639209244715949613592f9cf3e46672c892658b7f1a9ed390f2823da92"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-01-27T18%3A00%3A00Z&end=2021-01-27T20%3A04%3A59Z&granularity=300",
+        "bytes": 1521,
+        "sha256": "f31fd53ebe3a938bb83f40c18004b654eef1ce91a68460ddd418d45f7aab4988"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-01-20T18%3A00%3A00Z&end=2021-01-20T20%3A04%3A59Z&granularity=300",
+        "bytes": 1491,
+        "sha256": "0a0f6fdd0d1400caafe4c690067fa0c0ae9f7927185436eef4d2743a0d7b497c"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-03-17T17%3A00%3A00Z&end=2021-03-17T19%3A04%3A59Z&granularity=300",
+        "bytes": 1485,
+        "sha256": "38f413ef5ccc9be229916083e3c5d2f7143a832d20c96cb27fdf3513245407da"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-03-10T18%3A00%3A00Z&end=2021-03-10T20%3A04%3A59Z&granularity=300",
+        "bytes": 1501,
+        "sha256": "a154c186b0900da428e955ead3ffc4639504fd1b85617529010de81949e54aa4"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-04-28T17%3A00%3A00Z&end=2021-04-28T19%3A04%3A59Z&granularity=300",
+        "bytes": 1466,
+        "sha256": "b8e2b23686647a7f499feba113bb687ae6756ac0060172dc9fafeddee64d3cf4"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-04-21T17%3A00%3A00Z&end=2021-04-21T19%3A04%3A59Z&granularity=300",
+        "bytes": 1493,
+        "sha256": "4f5cecff9a4d52039c632cc6adca5ce7571e92fa22666e692f8cd5ac8776679d"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-06-16T17%3A00%3A00Z&end=2021-06-16T19%3A04%3A59Z&granularity=300",
+        "bytes": 1490,
+        "sha256": "edb11dfc801bd5eb58bfb6e05a746e624b1099093528afdf1e9a2a44b693e0b8"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-06-09T17%3A00%3A00Z&end=2021-06-09T19%3A04%3A59Z&granularity=300",
+        "bytes": 1474,
+        "sha256": "49aefe3b69168290f167cc1539e82e97a42de1a75cc2ff1dc7dd66b881bb5dae"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-07-28T17%3A00%3A00Z&end=2021-07-28T19%3A04%3A59Z&granularity=300",
+        "bytes": 1487,
+        "sha256": "c1feafc4d48ee90329437fcc70ab960fa5d8f81f5790fa7dbdc3d5a840a59e71"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-07-21T17%3A00%3A00Z&end=2021-07-21T19%3A04%3A59Z&granularity=300",
+        "bytes": 1496,
+        "sha256": "691ee87fd9f0e8bedb17051469776a122770839c41e5f91beb1cb0f511b576d2"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-09-22T17%3A00%3A00Z&end=2021-09-22T19%3A04%3A59Z&granularity=300",
+        "bytes": 1503,
+        "sha256": "4d331b8c37b956c9af41b63ca926974fc1bb8a01953a9f5ee83befb0440459ac"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-09-15T17%3A00%3A00Z&end=2021-09-15T19%3A04%3A59Z&granularity=300",
+        "bytes": 1511,
+        "sha256": "c93a478df0e6e6af6d276d07709cad27eaff3e5f1ad289593fa57086f6f5737c"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-11-03T17%3A00%3A00Z&end=2021-11-03T19%3A04%3A59Z&granularity=300",
+        "bytes": 1500,
+        "sha256": "906fc8a44ad4c8ccc78020d3e4242b253530e476ac80169296b7c936a833db55"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-10-27T17%3A00%3A00Z&end=2021-10-27T19%3A04%3A59Z&granularity=300",
+        "bytes": 1483,
+        "sha256": "b3e9befa0f768baa94d07e352eb1f1a2cb713c9b7963f9c4c15bfcec397f1a27"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-12-15T18%3A00%3A00Z&end=2021-12-15T20%3A04%3A59Z&granularity=300",
+        "bytes": 1488,
+        "sha256": "565bc47caa5ee6044f7cbe57f65aae99f51807084db72313e9e2010c98141421"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2021-12-08T18%3A00%3A00Z&end=2021-12-08T20%3A04%3A59Z&granularity=300",
+        "bytes": 1506,
+        "sha256": "62f95ab36d15c81c5886814e9d73533c95cc3d28599d463967df7dbb9e146cee"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-01-26T18%3A00%3A00Z&end=2022-01-26T20%3A04%3A59Z&granularity=300",
+        "bytes": 1508,
+        "sha256": "bbff2c9b4512c9528bc26c52647462819a03a7ff718ec90314810fa8ee4e633b"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-01-19T18%3A00%3A00Z&end=2022-01-19T20%3A04%3A59Z&granularity=300",
+        "bytes": 1481,
+        "sha256": "9cf101f3a076e0c294347d945f8c3240dc901efe584f28fef2a2f3da2c4fb424"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-03-16T17%3A00%3A00Z&end=2022-03-16T19%3A04%3A59Z&granularity=300",
+        "bytes": 1516,
+        "sha256": "8e9db6e769b1b5e8de91529bc618ed1c3b9c3e52f72ca2c1dd44eec9de37fc02"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-03-09T18%3A00%3A00Z&end=2022-03-09T20%3A04%3A59Z&granularity=300",
+        "bytes": 1514,
+        "sha256": "8a9d6c7a0317e4978b1a947ac731957bf4a23fe14444ed7c1ea2da5b30f033e8"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-05-04T17%3A00%3A00Z&end=2022-05-04T19%3A04%3A59Z&granularity=300",
+        "bytes": 1513,
+        "sha256": "8577a88719c091a606c0b506db7202c6f2e847f5cda8e50eb0168b17bb98e7f0"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-04-27T17%3A00%3A00Z&end=2022-04-27T19%3A04%3A59Z&granularity=300",
+        "bytes": 1525,
+        "sha256": "c37462631cd0488b4467fb692a56fb9137d34001f343e2c777aa21676a0173ef"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-06-15T17%3A00%3A00Z&end=2022-06-15T19%3A04%3A59Z&granularity=300",
+        "bytes": 1508,
+        "sha256": "5b0786f923548b7cce803178fdafb86d5da98707b93be8d20d812a998257ba77"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-06-08T17%3A00%3A00Z&end=2022-06-08T19%3A04%3A59Z&granularity=300",
+        "bytes": 1508,
+        "sha256": "a3f5f98538f3418d752558a4950ad26dbd62ff26dd7da7fb344d616f96baa20f"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-07-27T17%3A00%3A00Z&end=2022-07-27T19%3A04%3A59Z&granularity=300",
+        "bytes": 1508,
+        "sha256": "7d85c84aaf0ae5afd6e9a5e656aa4c4da99560292beb83ab3d928cc920504f0e"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-07-20T17%3A00%3A00Z&end=2022-07-20T19%3A04%3A59Z&granularity=300",
+        "bytes": 1520,
+        "sha256": "fbcd10b931728931ee50942b6320041c639f601a14b57243679f58fb148cb50a"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-09-21T17%3A00%3A00Z&end=2022-09-21T19%3A04%3A59Z&granularity=300",
+        "bytes": 1529,
+        "sha256": "039820b8880418ae5dea93311d32bde5bb532ab919f6463a1ccd4ae799bf3db7"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-09-14T17%3A00%3A00Z&end=2022-09-14T19%3A04%3A59Z&granularity=300",
+        "bytes": 1515,
+        "sha256": "ab3545991b25664c5dc343cd138bf753bdf4a18732c8215a03aee92179387ba4"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-11-02T17%3A00%3A00Z&end=2022-11-02T19%3A04%3A59Z&granularity=300",
+        "bytes": 1526,
+        "sha256": "f11f169e9cbd262b2b358ee05e39e4f955b86e968d98018c427849688ec2b51a"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-10-26T17%3A00%3A00Z&end=2022-10-26T19%3A04%3A59Z&granularity=300",
+        "bytes": 1538,
+        "sha256": "7ee55a11f0a039b55a192bbe73b2531fa539c87fd5b342c8909a2876cb2a97ae"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-12-14T18%3A00%3A00Z&end=2022-12-14T20%3A04%3A59Z&granularity=300",
+        "bytes": 1534,
+        "sha256": "fb29ba947c8ac55e879ad621c1dbfa1df34fa94bff705285bd19142f2ebe0ac5"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2022-12-07T18%3A00%3A00Z&end=2022-12-07T20%3A04%3A59Z&granularity=300",
+        "bytes": 1504,
+        "sha256": "5cd6b04493b5ae306e0f5b0bd6b958b0b24e06f06995e6199f1902c80682efe1"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2020-01-01T00%3A00%3A00Z&end=2020-09-06T23%3A59%3A59Z&granularity=86400",
+        "bytes": 13839,
+        "sha256": "4086564e2bdf00d377ec7596dc5b533f0c3fc7b6bd781d29f8e27d36e6af9979"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2020-09-07T00%3A00%3A00Z&end=2021-05-14T23%3A59%3A59Z&granularity=86400",
+        "bytes": 14290,
+        "sha256": "8c119b9a9b87695a4fd6804bf6fe3aaa5eab44e6989d79c821607ea9ee63f68f"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-05-15T00%3A00%3A00Z&end=2022-01-19T23%3A59%3A59Z&granularity=86400",
+        "bytes": 14735,
+        "sha256": "ab58a46d9388bb72c2981a240730c3d212ebf03eee1e63b67433b4689915ec86"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-01-20T00%3A00%3A00Z&end=2022-09-26T23%3A59%3A59Z&granularity=86400",
+        "bytes": 14903,
+        "sha256": "faec7dc419dd09e3f8d97c370180bc954664ec9162496922f585dd304b955d2a"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-09-27T00%3A00%3A00Z&end=2022-12-31T23%3A59%3A59Z&granularity=86400",
+        "bytes": 5739,
+        "sha256": "79284324082899a4bf5662dc8ff368da51c36db58877a2c5e97b8a56d6a70176"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-01-27T18%3A00%3A00Z&end=2021-01-27T20%3A04%3A59Z&granularity=300",
+        "bytes": 1431,
+        "sha256": "ac1b9d607c445490d3f246f38056474b216ad8b43137fb2b69370d5f3259a2e8"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-01-20T18%3A00%3A00Z&end=2021-01-20T20%3A04%3A59Z&granularity=300",
+        "bytes": 1432,
+        "sha256": "3f07c0fe81726611d8c5e1258dc25944ef0817a5ae6d95b538953f0c388b91ec"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-03-17T17%3A00%3A00Z&end=2021-03-17T19%3A04%3A59Z&granularity=300",
+        "bytes": 1420,
+        "sha256": "5bce3e8786538e7d46808c43dfdaabd7dffb4cfff8848b29aa415564a22ff60a"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-03-10T18%3A00%3A00Z&end=2021-03-10T20%3A04%3A59Z&granularity=300",
+        "bytes": 1402,
+        "sha256": "f6fa41c1ed3801c22b9d44ff10bea3963a28dec9cfca364972d3332eb144d286"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-04-28T17%3A00%3A00Z&end=2021-04-28T19%3A04%3A59Z&granularity=300",
+        "bytes": 1431,
+        "sha256": "18697dc09e1ad7d39379ec9ca791c85d2bb8908017eca6c2f585c406a5c4c7e2"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-04-21T17%3A00%3A00Z&end=2021-04-21T19%3A04%3A59Z&granularity=300",
+        "bytes": 1426,
+        "sha256": "d4680d4767a2cc4a8822f4f927b799776d592d99fbb67ec222e59ae9e063daee"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-06-16T17%3A00%3A00Z&end=2021-06-16T19%3A04%3A59Z&granularity=300",
+        "bytes": 1430,
+        "sha256": "a1ab640a75b9a03e81c7819cab9c8679e3f61c85c80d8da73b88cbdbd8c6580f"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-06-09T17%3A00%3A00Z&end=2021-06-09T19%3A04%3A59Z&granularity=300",
+        "bytes": 1428,
+        "sha256": "180cddee68b1ff46864c5cac40304ffe40e9107594313ac732c07ceeec2508db"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-07-28T17%3A00%3A00Z&end=2021-07-28T19%3A04%3A59Z&granularity=300",
+        "bytes": 1426,
+        "sha256": "a9857cb480dec6ab315b4223bfead2ddc6c41ab8193b40d1b3e497e687f7b8c5"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-07-21T17%3A00%3A00Z&end=2021-07-21T19%3A04%3A59Z&granularity=300",
+        "bytes": 1437,
+        "sha256": "7cd2aa6101f56b5fd76057b537703c1d61c4c66bbdba4da96e73398c9e56669b"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-09-22T17%3A00%3A00Z&end=2021-09-22T19%3A04%3A59Z&granularity=300",
+        "bytes": 1426,
+        "sha256": "41bbf2da22cbc617c356c7efb78321721d4378120753d217719da6b575f02afb"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-09-15T17%3A00%3A00Z&end=2021-09-15T19%3A04%3A59Z&granularity=300",
+        "bytes": 1418,
+        "sha256": "1bd9b2df31077e910d1c3a83ac056413f3413fd77051804de92596eeea43dc27"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-11-03T17%3A00%3A00Z&end=2021-11-03T19%3A04%3A59Z&granularity=300",
+        "bytes": 1425,
+        "sha256": "07645b0e39a10b6c3c66d64b34ac99c7d048aea818837acef0a8558700bf071f"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-10-27T17%3A00%3A00Z&end=2021-10-27T19%3A04%3A59Z&granularity=300",
+        "bytes": 1441,
+        "sha256": "96d02052949413b0bfa17578256b956e35c239e91afaf9ffc01ed8fbb37cd0eb"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-12-15T18%3A00%3A00Z&end=2021-12-15T20%3A04%3A59Z&granularity=300",
+        "bytes": 1427,
+        "sha256": "309ec290d9392acb2891128eb3155aba6884710ddd413ae62b3265e09d94e8de"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2021-12-08T18%3A00%3A00Z&end=2021-12-08T20%3A04%3A59Z&granularity=300",
+        "bytes": 1442,
+        "sha256": "d435215a925a03d0308ae2c66b7f1a8d25dfa10219c7bd16304fa0b1e8e06d5f"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-01-26T18%3A00%3A00Z&end=2022-01-26T20%3A04%3A59Z&granularity=300",
+        "bytes": 1439,
+        "sha256": "13bbff9ef1be4135c258e87aea3d7ac0302bc00d4cd731b08d9d83ca27a3b163"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-01-19T18%3A00%3A00Z&end=2022-01-19T20%3A04%3A59Z&granularity=300",
+        "bytes": 1434,
+        "sha256": "571710840ec05fd7c2a283643b284716c63af929fa068a94eaaf090c7e1ee1dd"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-03-16T17%3A00%3A00Z&end=2022-03-16T19%3A04%3A59Z&granularity=300",
+        "bytes": 1437,
+        "sha256": "3fae672f1823d93defe58b12dbd0e145f70993e4d4d4e153b98a53c0e0cd2891"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-03-09T18%3A00%3A00Z&end=2022-03-09T20%3A04%3A59Z&granularity=300",
+        "bytes": 1431,
+        "sha256": "d94b01370878135285d669117d770bf7b4c517e4c93cc4a254b91e0fe57a8b58"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-05-04T17%3A00%3A00Z&end=2022-05-04T19%3A04%3A59Z&granularity=300",
+        "bytes": 1438,
+        "sha256": "4f2b966339771edd6f4c21e3ee4486e43743d51ed5508efe9b86ffcb0ee2a569"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-04-27T17%3A00%3A00Z&end=2022-04-27T19%3A04%3A59Z&granularity=300",
+        "bytes": 1440,
+        "sha256": "9dc19526f9466834516ebbd93fa78c45db164aa26f84819758bffd7e38d0545b"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-06-15T17%3A00%3A00Z&end=2022-06-15T19%3A04%3A59Z&granularity=300",
+        "bytes": 1447,
+        "sha256": "5fba74e7b04c7a1d1a8d5261a3e172a78aace85fcb153d597473fbf75e67e247"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-06-08T17%3A00%3A00Z&end=2022-06-08T19%3A04%3A59Z&granularity=300",
+        "bytes": 1433,
+        "sha256": "c0c80b33782e92bdf02268538c74bbf9e76d9a141841f22fb9c08a6a852f21d2"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-07-27T17%3A00%3A00Z&end=2022-07-27T19%3A04%3A59Z&granularity=300",
+        "bytes": 1452,
+        "sha256": "ff3f7de6906f8fb3632fc3ffc3cd16c7d8822437678b4d1bf3c14be13d71d5e0"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-07-20T17%3A00%3A00Z&end=2022-07-20T19%3A04%3A59Z&granularity=300",
+        "bytes": 1433,
+        "sha256": "28a79466c5bec330cc7ac635a00701f2f5451e0993e2cec0a9bade8e05a78f22"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-09-21T17%3A00%3A00Z&end=2022-09-21T19%3A04%3A59Z&granularity=300",
+        "bytes": 1451,
+        "sha256": "87f3aba8c8ee21a25abb3c9508d256b040b98abce8ccca26ed4b819876124c9c"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-09-14T17%3A00%3A00Z&end=2022-09-14T19%3A04%3A59Z&granularity=300",
+        "bytes": 1448,
+        "sha256": "4de7b12745d23ee1bf52435d91a618252a1b6552cef6374cfe2ec33fca1b0d6b"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-11-02T17%3A00%3A00Z&end=2022-11-02T19%3A04%3A59Z&granularity=300",
+        "bytes": 1466,
+        "sha256": "075344a3a7360828fcc271cd36cfafb5cea959ee88372157ac052ae98f879eaf"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-10-26T17%3A00%3A00Z&end=2022-10-26T19%3A04%3A59Z&granularity=300",
+        "bytes": 1453,
+        "sha256": "0f4e179886010c25475ffce223e5efcbe5b458a1ad2e3a5710e6a4fbed357711"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-12-14T18%3A00%3A00Z&end=2022-12-14T20%3A04%3A59Z&granularity=300",
+        "bytes": 1446,
+        "sha256": "fe39711cb369464d3d0c3924459fc658af1bf372d92e221405ff4a7c14235a31"
+      },
+      {
+        "url": "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2022-12-07T18%3A00%3A00Z&end=2022-12-07T20%3A04%3A59Z&granularity=300",
+        "bytes": 1449,
+        "sha256": "3c92aa11a264da5c10cfac32d855ca29452512ade4bb1b987a59bacc0516c327"
+      }
+    ]
+  }
+}
