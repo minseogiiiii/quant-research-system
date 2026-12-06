@@ -1,0 +1,213 @@
+{
+  "source_commit": "26a8f48af4262a5fef00da77da857a5306c27fda",
+  "run_id": 47695452102,
+  "job_id": 146227259056,
+  "artifact_id": 16007171580,
+  "artifact_api_digest": "sha256:b765132bc866cdcd5e3c72e266ad78741429b172acb919085df396b170349473",
+  "note": "Sample metadata extracted from job log. No publication-time attestation, no strategy results, no permission for live orders. Funding interval integer truncation makes millisecond jitter appear as 28799s.",
+  "report": {
+    "scope": "DEVELOPMENT_SAMPLE_METADATA_ONLY",
+    "source": "https://data.binance.vision/data/futures/um/",
+    "samples": [
+      {
+        "symbol": "BTCUSDT",
+        "kind": "fundingRate",
+        "development_date": "2022-06-15",
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-06.zip",
+        "sha256": "0cd0708f8903829eb46f98cf60f4b2516c986e1ccddf6620a5912b48e16baf93",
+        "official_checksum_verified": true,
+        "rows": 90,
+        "header": [
+          "calc_time",
+          "funding_interval_hours",
+          "last_funding_rate"
+        ],
+        "first_timestamp_utc": "2022-06-01T00:00:00+00:00",
+        "last_timestamp_utc": "2022-06-30T16:00:00+00:00",
+        "observed_intervals_seconds": [
+          28799,
+          28800
+        ],
+        "publication_time": "UNATTESTED",
+        "status": "SCHEMA_AND_INTEGRITY_ONLY"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "metrics",
+        "development_date": "2022-06-15",
+        "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2022-06-15.zip",
+        "sha256": "353469fec437fb027e8b538f35f404cad2a4d5fb9754a341e786b47b897e3c2a",
+        "official_checksum_verified": true,
+        "rows": 288,
+        "header": [
+          "create_time",
+          "symbol",
+          "sum_open_interest",
+          "sum_open_interest_value",
+          "count_toptrader_long_short_ratio",
+          "sum_toptrader_long_short_ratio",
+          "count_long_short_ratio",
+          "sum_taker_long_short_vol_ratio"
+        ],
+        "first_timestamp_utc": "2022-06-15T00:00:00+00:00",
+        "last_timestamp_utc": "2022-06-15T23:55:00+00:00",
+        "observed_intervals_seconds": [
+          300
+        ],
+        "publication_time": "UNATTESTED",
+        "status": "SCHEMA_AND_INTEGRITY_ONLY"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "fundingRate",
+        "development_date": "2022-09-13",
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-09.zip",
+        "sha256": "d62cd4e13009de37add446dc4f63ead4c56dcc4955a1e60f6726bcadc5a68fa9",
+        "official_checksum_verified": true,
+        "rows": 90,
+        "header": [
+          "calc_time",
+          "funding_interval_hours",
+          "last_funding_rate"
+        ],
+        "first_timestamp_utc": "2022-09-01T00:00:00.012000+00:00",
+        "last_timestamp_utc": "2022-09-30T16:00:00.007000+00:00",
+        "observed_intervals_seconds": [
+          28799,
+          28800
+        ],
+        "publication_time": "UNATTESTED",
+        "status": "SCHEMA_AND_INTEGRITY_ONLY"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "metrics",
+        "development_date": "2022-09-13",
+        "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2022-09-13.zip",
+        "sha256": "b9e5a9584da0309b3d221fa58f40a7121c3f37d518525b04530922864f7054a6",
+        "official_checksum_verified": true,
+        "rows": 288,
+        "header": [
+          "create_time",
+          "symbol",
+          "sum_open_interest",
+          "sum_open_interest_value",
+          "count_toptrader_long_short_ratio",
+          "sum_toptrader_long_short_ratio",
+          "count_long_short_ratio",
+          "sum_taker_long_short_vol_ratio"
+        ],
+        "first_timestamp_utc": "2022-09-13T00:00:00+00:00",
+        "last_timestamp_utc": "2022-09-13T23:55:00+00:00",
+        "observed_intervals_seconds": [
+          300
+        ],
+        "publication_time": "UNATTESTED",
+        "status": "SCHEMA_AND_INTEGRITY_ONLY"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "fundingRate",
+        "development_date": "2022-06-15",
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-06.zip",
+        "sha256": "f6f3a69b656b91500b41501a230e663ccc3c1a65f46273595b00682d8f6fabb1",
+        "official_checksum_verified": true,
+        "rows": 90,
+        "header": [
+          "calc_time",
+          "funding_interval_hours",
+          "last_funding_rate"
+        ],
+        "first_timestamp_utc": "2022-06-01T00:00:00+00:00",
+        "last_timestamp_utc": "2022-06-30T16:00:00+00:00",
+        "observed_intervals_seconds": [
+          28799,
+          28800
+        ],
+        "publication_time": "UNATTESTED",
+        "status": "SCHEMA_AND_INTEGRITY_ONLY"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "metrics",
+        "development_date": "2022-06-15",
+        "url": "https://data.binance.vision/data/futures/um/daily/metrics/ETHUSDT/ETHUSDT-metrics-2022-06-15.zip",
+        "sha256": "7aff203a40100a701f653326c17ef52046dbbcb02bf9afad275fe6defd3309ad",
+        "official_checksum_verified": true,
+        "rows": 288,
+        "header": [
+          "create_time",
+          "symbol",
+          "sum_open_interest",
+          "sum_open_interest_value",
+          "count_toptrader_long_short_ratio",
+          "sum_toptrader_long_short_ratio",
+          "count_long_short_ratio",
+          "sum_taker_long_short_vol_ratio"
+        ],
+        "first_timestamp_utc": "2022-06-15T00:00:00+00:00",
+        "last_timestamp_utc": "2022-06-15T23:55:00+00:00",
+        "observed_intervals_seconds": [
+          300
+        ],
+        "publication_time": "UNATTESTED",
+        "status": "SCHEMA_AND_INTEGRITY_ONLY"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "fundingRate",
+        "development_date": "2022-09-13",
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-09.zip",
+        "sha256": "816e4de946d9f854cc457c86ca396b9cb49b46e80cf44941b59b9ad2124f2ef8",
+        "official_checksum_verified": true,
+        "rows": 90,
+        "header": [
+          "calc_time",
+          "funding_interval_hours",
+          "last_funding_rate"
+        ],
+        "first_timestamp_utc": "2022-09-01T00:00:00.012000+00:00",
+        "last_timestamp_utc": "2022-09-30T16:00:00.007000+00:00",
+        "observed_intervals_seconds": [
+          28799,
+          28800
+        ],
+        "publication_time": "UNATTESTED",
+        "status": "SCHEMA_AND_INTEGRITY_ONLY"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "metrics",
+        "development_date": "2022-09-13",
+        "url": "https://data.binance.vision/data/futures/um/daily/metrics/ETHUSDT/ETHUSDT-metrics-2022-09-13.zip",
+        "sha256": "ad582ee20b2b2d882c60f3d813d2408cc95bd172b6d515c5b9afeb6b17e0f6d4",
+        "official_checksum_verified": true,
+        "rows": 288,
+        "header": [
+          "create_time",
+          "symbol",
+          "sum_open_interest",
+          "sum_open_interest_value",
+          "count_toptrader_long_short_ratio",
+          "sum_toptrader_long_short_ratio",
+          "count_long_short_ratio",
+          "sum_taker_long_short_vol_ratio"
+        ],
+        "first_timestamp_utc": "2022-09-13T00:00:00+00:00",
+        "last_timestamp_utc": "2022-09-13T23:55:00+00:00",
+        "observed_intervals_seconds": [
+          300
+        ],
+        "publication_time": "UNATTESTED",
+        "status": "SCHEMA_AND_INTEGRITY_ONLY"
+      }
+    ],
+    "qualified_for_research": false,
+    "limitations": [
+      "cross-venue Binance USDT perpetual vs Coinbase USD spot",
+      "observational timestamp convention and historical feature availability not attested",
+      "no market outcome evaluated"
+    ],
+    "execution_authorized": false
+  }
+}
