@@ -1,0 +1,13 @@
+{
+  "status": "fixed before run; retrospective not blind",
+  "primary": "BTC, ETH correlated replication",
+  "source_r3_sha256": "7cd397c46425b1cdeb6705a4de995760f66afc4a5b2cf93b384d023d83e4b27e",
+  "period": "2021-22 development, 2023-24 validation; no 2025+ prices or positioning",
+  "feature_time": "funding settled at least 60m before event and at most 24h old; OI -75,-15,+5 minutes; +25 decision, +30 entry; +120 exit",
+  "features": "baseline R3 x[:6]; + funding, pre OI log change, funding*initial shock; + post OI log change and post OI change*initial shock",
+  "coverage": "complete paired assets only; >=52/64 each partition, >=18 CPI and NFP and >=12 FOMC each; no imputation; bad hash fails",
+  "model": "R3 fixed ridge lambda 0.1, train scaling only, intercept reference",
+  "tests": "four primary BTC nested forecast comparisons Bonferroni .05/4, monthly cluster bootstrap; ETH descriptive; separate direction and absolute-return targets",
+  "economic": "47/94 bps one way, long/cash, require positive net at both costs and positive incremental mean vs price-only, positive each validation year, no promotion solely retrospective",
+  "no_orders": true
+}

@@ -1,0 +1,40 @@
+name: R4 crowding and unwinding study
+on:
+  push:
+    branches: [research/r4-crowding-unwinding-20261206]
+    paths:
+      - 'research_r2/run_r4.py'
+      - 'research_r2/r4_protocol.json'
+      - '.github/workflows/r4_crowding.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  study:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R4: fixed positioning mechanism study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r2/run_r4.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-mechanism-evidence
+          path: ${{ runner.temp }}/r3-input
+          run-id: 47695238015
+          github-token: ${{ github.token }}
+      - name: Fixed historical positioning mechanisms
+        run: python research_r2/run_r4.py "$RUNNER_TEMP/r3-input/r3-mechanisms.json" "$RUNNER_TEMP/r4-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r4-positioning-mechanisms
+          path: ${{ runner.temp }}/r4-study.json
+          if-no-files-found: error
+          retention-days: 30
