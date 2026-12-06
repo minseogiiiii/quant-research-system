@@ -177,6 +177,32 @@ class ProducerFixtureTests(unittest.TestCase):
             self.assertEqual(result["producer_fault_codes"], ["DUP_SNAPSHOT"])
             self.assertNotIn("duplicate_snapshot", result)
 
+    def test_transport_callback_faults_stop_without_resending(self):
+        cases = (
+            ("open_twice", "P0F4_OPEN_CALLBACK_REPEAT", 3),
+            ("send_throws", "P0F4_SUBSCRIBE_SEND_FAILED", 2),
+        )
+        for fault, code, sends in cases:
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp).resolve()
+                run = run_producer(work, Q292_SYNTHETIC_FAULT=fault)
+                self.assertEqual(run.returncode, 2, run.stderr)
+                (path,) = work.glob("soak_evidence/*/manifest.json")
+                manifest = json.loads(path.read_bytes())
+                self.assertEqual(manifest["total_reconnects"], 0)
+                self.assertFalse(manifest["ready_for_research"])
+                self.assertEqual(manifest["messages"], int(fault == "open_twice"))
+                attempts = (work / "synthetic-send-attempts").read_text().splitlines()
+                self.assertEqual(
+                    attempts, ["level2", "market_trades", "heartbeats"][:sends]
+                )
+                self.assertEqual(producer_summary(work), {
+                    "manifest_present": True,
+                    "finished": True,
+                    "finish_codes": ["P0F4_FIRST_SOURCE_FAULT"],
+                    "producer_fault_codes": [code],
+                })
+
     def test_oversized_first_snapshot_never_commits(self):
         with tempfile.TemporaryDirectory() as work:
             run = run_producer(work, SOAK_RAW_BUDGET_BYTES="1024")

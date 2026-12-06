@@ -277,14 +277,19 @@ function connect(){if(stopped||rotating)return;fenced=false;openedMono=null;last
  last_sequence:null,snapshots:{'BTC-USD':false,'ETH-USD':false},updates:{'BTC-USD':0,'ETH-USD':0},
  heartbeat_count:0,became_ready:false,integrity_fault:false};
  let client;try{client=new WebSocket(endpoint);ws=client;}catch(e){fail('CONNECT:'+e);return;}
- client.addEventListener('open',()=>{if(stopped||ws!==client)return;c.state='CONNECTED';c.connected_utc=utc();openedMono=process.hrtime.bigint();lastEventMono=openedMono;
- if(diagnostic!==undefined){
-  c.diagnostic_open_callbacks=(c.diagnostic_open_callbacks??0)+1;
-  if(c.diagnostic_open_callbacks!==1){void fail('P0D10_OPEN_CALLBACK_REPEAT');return;}
-  c.diagnostic_subscribe_sends=0;c.diagnostic_subscribe_acks=0;
+ client.addEventListener('open',()=>{if(stopped||ws!==client)return;
+ if(diagnostic!==undefined)c.diagnostic_open_callbacks=(c.diagnostic_open_callbacks??0)+1;
+ if(f4Strict&&c.state!=='CONNECTING'){
+  void fail(diagnostic===undefined?'P0F4_OPEN_CALLBACK_REPEAT':'P0D10_OPEN_CALLBACK_REPEAT');return;
  }
+ c.state='CONNECTED';c.connected_utc=utc();openedMono=process.hrtime.bigint();lastEventMono=openedMono;
+ if(diagnostic!==undefined){c.diagnostic_subscribe_sends=0;c.diagnostic_subscribe_acks=0;}
  for(const channel of channels){
-  client.send(JSON.stringify({type:'subscribe',channel,product_ids:products}));
+  try{client.send(JSON.stringify({type:'subscribe',channel,product_ids:products}));}
+  catch(err){
+   if(!f4Strict)throw err;
+   void fail('P0F4_SUBSCRIBE_SEND_FAILED');return;
+  }
   if(diagnostic!==undefined)c.diagnostic_subscribe_sends++;
  }});
  client.addEventListener('message',ev=>{if(stopped||ws!==client||c.state!=='CONNECTED')return;

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 if(process.env.SOAK_TEST_FIXTURE!=='1')throw Error('SYNTHETIC_ONLY');
 const products=['BTC-USD','ETH-USD'];
 const fault=process.env.Q292_SYNTHETIC_FAULT??'';
-if(!['','duplicate','within_envelope','sequence','heartbeat','eth_stale'].includes(fault))throw Error('BAD_FIXTURE_FAULT');
+if(!['','duplicate','within_envelope','sequence','heartbeat','eth_stale','open_twice','send_throws'].includes(fault))throw Error('BAD_FIXTURE_FAULT');
 let sockets=0;
 const levels=n=>Array.from({length:10},(_,i)=>({
  side:'bid',price_level:String(n-i),new_quantity:String(i+1),event_time:'2026-01-01T00:00:00Z'
@@ -28,6 +28,11 @@ class Fixture {
   const m=JSON.parse(raw);
   if(m.type!=='subscribe'||!['level2','market_trades','heartbeats'].includes(m.channel))
    throw Error('UNSAFE_SUBSCRIBE');
+  if(fault==='open_twice'||fault==='send_throws'){
+   fs.appendFileSync('synthetic-send-attempts',m.channel+'\n');
+   if(fault==='send_throws'&&m.channel==='market_trades')
+    throw Error('FIXTURE_PRIVATE_SEND_ERROR');
+  }
   if(++this.sent!==3)return;
   setTimeout(()=>{
    if(this.closed)return;
@@ -39,6 +44,7 @@ class Fixture {
     return;
    }
    this.emit('l2_data',initial);
+   if(fault==='open_twice')this.fire('open',{});
    this.emit('subscriptions',[{subscriptions:{
     level2:products,market_trades:products,heartbeats:['heartbeats']
    }}]);
