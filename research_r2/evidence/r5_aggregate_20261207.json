@@ -1,0 +1,971 @@
+{
+  "source_commit": "130528b5be18137752b682e0aa0ebd041db1f673",
+  "run_id": 47847086473,
+  "job_id": 146725617472,
+  "artifact_id": 16071139416,
+  "artifact_api_digest": "sha256:b18292620cd3cd3f6aab05d1936e5bc8d977d93dcfd4172cd062220b4b8c05e2",
+  "artifact_report_sha256": "266d072dcd78faba37f4916f4c1b86d31a0f577a823ab89b9b020bc0b28bff2e",
+  "decision": "NO_PROMOTION: initial macro/crypto associations replicate descriptively; BTC direction MSE improves modestly but adjusted intervals include zero, ETH worsens; both years/cost economic gate fails. Risk estimates do not beat intercept. Historical publication time unattested.",
+  "report": {
+    "scope": "RETROSPECTIVE_NOT_BLIND",
+    "code_sha256": "b4ace9fc2060d0255d53dc5d4da9c2ea28eaaa91d3ff1c3a2f359d70e9573ab5",
+    "protocol_sha256": "d645d250341270689461cf6709db638ab13c0e4e72da5c2ffe1410e010ae5fb4",
+    "r3_input_sha256": "7cd397c46425b1cdeb6705a4de995760f66afc4a5b2cf93b384d023d83e4b27e",
+    "macro_receipt": {
+      "url": "https://www.frbsf.org/wp-content/uploads/USMPD.xlsx?2026-12-04=",
+      "resolved_url": "https://www.frbsf.org/wp-content/uploads/USMPD.xlsx?2026-12-04=",
+      "sha256": "2b91297c42cf692dd74f65eabf7ee97f81d452676e23fa02edb222bfa60f0d0a",
+      "bytes": 199373,
+      "sheet": "Statements",
+      "columns": [
+        "Date",
+        "UST2Y",
+        "SP500"
+      ],
+      "matched_dates": 47,
+      "missing": {},
+      "retrieved_at": "2026-12-07T14:52:34.357537+00:00"
+    },
+    "macro_train_n": 31,
+    "macro_validation_n": 16,
+    "coverage_pass": true,
+    "products": {
+      "BTC-USD": {
+        "train_n": 31,
+        "validation_n": 16,
+        "targets": {
+          "return": {
+            "models": {
+              "intercept": {
+                "mean": [],
+                "sd": [],
+                "coef": [],
+                "intercept": 0.006515550018107591
+              },
+              "price": {
+                "mean": [
+                  0.000011174815253833807,
+                  -5.709878713546191,
+                  0.9601302527512269,
+                  0.581891395104938
+                ],
+                "sd": [
+                  0.014942608772943723,
+                  0.6789074309495132,
+                  0.6489688347828146,
+                  0.7564917331636036
+                ],
+                "coef": [
+                  0.002651460055532228,
+                  0.006477715339458643,
+                  0.0014819451868477358,
+                  -0.0021392632839265804
+                ],
+                "intercept": 0.006515550018107591
+              },
+              "rate": {
+                "mean": [
+                  0.000011174815253833807,
+                  -5.709878713546191,
+                  0.9601302527512269,
+                  0.581891395104938,
+                  0.002943548387096764
+                ],
+                "sd": [
+                  0.014942608772943723,
+                  0.6789074309495132,
+                  0.6489688347828146,
+                  0.7564917331636036,
+                  0.04382058257245382
+                ],
+                "coef": [
+                  0.0043418937164906935,
+                  0.005210548082094981,
+                  0.0007055740447077613,
+                  -0.002617930140056352,
+                  0.0042851491090002
+                ],
+                "intercept": 0.006515550018107591
+              },
+              "rate_equity": {
+                "mean": [
+                  0.000011174815253833807,
+                  -5.709878713546191,
+                  0.9601302527512269,
+                  0.581891395104938,
+                  0.002943548387096764,
+                  0.014964570737381252,
+                  0.00026774193548387434
+                ],
+                "sd": [
+                  0.014942608772943723,
+                  0.6789074309495132,
+                  0.6489688347828146,
+                  0.7564917331636036,
+                  0.04382058257245382,
+                  0.4932472911606695,
+                  0.010529494672799653
+                ],
+                "coef": [
+                  0.0036637501175367463,
+                  0.005813031551221913,
+                  0.0013804967009819048,
+                  -0.00332940159050589,
+                  0.00820878620955569,
+                  0.0052744817156568785,
+                  -0.003920671603660595
+                ],
+                "intercept": 0.006515550018107591
+              }
+            },
+            "mse": {
+              "intercept": 0.0006188778570885295,
+              "price": 0.0005124389250866354,
+              "rate": 0.0005012134577996529,
+              "rate_equity": 0.0004900135594668566
+            },
+            "increments": {
+              "rate": {
+                "vs": "price",
+                "relative_mse_improvement": 0.0219059613496079,
+                "ci_bonferroni": [
+                  -0.0001529205053793826,
+                  0.00024338766551196367
+                ]
+              },
+              "rate_equity": {
+                "vs": "rate",
+                "relative_mse_improvement": 0.022345565863223813,
+                "ci_bonferroni": [
+                  -0.00010010606623752257,
+                  0.00013883792232340976
+                ]
+              }
+            },
+            "economics": {
+              "base": {
+                "intercept": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "price": {
+                  "mean_per_event": -0.0009806144890181848,
+                  "mean_per_trade": -0.007844915912145478,
+                  "trades": 2,
+                  "winning_trades": 1,
+                  "ci95_month_cluster": [
+                    -0.00521313556121885,
+                    0.0022712920941642956
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": -0.0019612289780363695
+                  }
+                },
+                "rate": {
+                  "mean_per_event": -0.0009806144890181848,
+                  "mean_per_trade": -0.007844915912145478,
+                  "trades": 2,
+                  "winning_trades": 1,
+                  "ci95_month_cluster": [
+                    -0.00521313556121885,
+                    0.0022712920941642956
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": -0.0019612289780363695
+                  },
+                  "increment_vs_price": 0,
+                  "increment_ci95": [
+                    0,
+                    0
+                  ]
+                },
+                "rate_equity": {
+                  "mean_per_event": 0.00015839342125504446,
+                  "mean_per_trade": 0.0012671473700403557,
+                  "trades": 2,
+                  "winning_trades": 1,
+                  "ci95_month_cluster": [
+                    -0.0017961118303991622,
+                    0.0022712920941642956
+                  ],
+                  "year_mean": {
+                    "2023": -0.0011974078869327748,
+                    "2024": 0.0015141947294428637
+                  },
+                  "increment_vs_price": 0.0011390079102732292,
+                  "increment_ci95": [
+                    -0.0017961118303991622,
+                    0.00521313556121885
+                  ]
+                },
+                "cash": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "always": {
+                  "mean_per_event": -0.017072935412699594,
+                  "mean_per_trade": -0.017072935412699594,
+                  "trades": 16,
+                  "winning_trades": 3,
+                  "ci95_month_cluster": [
+                    -0.027615091129629073,
+                    -0.007744237235312722
+                  ],
+                  "year_mean": {
+                    "2023": -0.014375994514376461,
+                    "2024": -0.019769876311022727
+                  }
+                }
+              },
+              "adverse": {
+                "intercept": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "price": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "rate": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "increment_vs_price": 0,
+                  "increment_ci95": [
+                    0,
+                    0
+                  ]
+                },
+                "rate_equity": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "increment_vs_price": 0,
+                  "increment_ci95": [
+                    0,
+                    0
+                  ]
+                },
+                "cash": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "always": {
+                  "mean_per_event": -0.026269631657509784,
+                  "mean_per_trade": -0.026269631657509784,
+                  "trades": 16,
+                  "winning_trades": 2,
+                  "ci95_month_cluster": [
+                    -0.036713150346945486,
+                    -0.017028216867250874
+                  ],
+                  "year_mean": {
+                    "2023": -0.023597924519783597,
+                    "2024": -0.02894133879523597
+                  }
+                }
+              }
+            }
+          },
+          "abs_return": {
+            "models": {
+              "intercept": {
+                "mean": [],
+                "sd": [],
+                "coef": [],
+                "intercept": 0.012631075108761065
+              },
+              "price": {
+                "mean": [
+                  0.000011174815253833807,
+                  -5.709878713546191,
+                  0.9601302527512269,
+                  0.581891395104938
+                ],
+                "sd": [
+                  0.014942608772943723,
+                  0.6789074309495132,
+                  0.6489688347828146,
+                  0.7564917331636036
+                ],
+                "coef": [
+                  0.003757848770462819,
+                  0.006463587360043904,
+                  0.00147088268162478,
+                  0.0030626439028375004
+                ],
+                "intercept": 0.012631075108761065
+              },
+              "rate": {
+                "mean": [
+                  0.000011174815253833807,
+                  -5.709878713546191,
+                  0.9601302527512269,
+                  0.581891395104938,
+                  0.002943548387096764
+                ],
+                "sd": [
+                  0.014942608772943723,
+                  0.6789074309495132,
+                  0.6489688347828146,
+                  0.7564917331636036,
+                  0.04382058257245382
+                ],
+                "coef": [
+                  0.0034801636488617097,
+                  0.006671743114437994,
+                  0.001598416059592712,
+                  0.0031412738232068404,
+                  -0.0007039153200113909
+                ],
+                "intercept": 0.012631075108761065
+              },
+              "rate_equity": {
+                "mean": [
+                  0.000011174815253833807,
+                  -5.709878713546191,
+                  0.9601302527512269,
+                  0.581891395104938,
+                  0.002943548387096764,
+                  0.014964570737381252,
+                  0.00026774193548387434
+                ],
+                "sd": [
+                  0.014942608772943723,
+                  0.6789074309495132,
+                  0.6489688347828146,
+                  0.7564917331636036,
+                  0.04382058257245382,
+                  0.4932472911606695,
+                  0.010529494672799653
+                ],
+                "coef": [
+                  0.003352132751094808,
+                  0.006899160151583986,
+                  0.002007896991054484,
+                  0.002759333694119128,
+                  0.0013764769458110221,
+                  0.0024726909975036054,
+                  -0.00251113072756155
+                ],
+                "intercept": 0.012631075108761065
+              }
+            },
+            "mse": {
+              "intercept": 0.00023347335865178586,
+              "price": 0.0002440406028055914,
+              "rate": 0.00024101507697680288,
+              "rate_equity": 0.0002721044708963287
+            },
+            "increments": {
+              "rate": {
+                "vs": "price",
+                "relative_mse_improvement": 0.012397632992239125,
+                "ci_bonferroni": [
+                  -0.0000153016832485069,
+                  0.00003449919712658271
+                ]
+              },
+              "rate_equity": {
+                "vs": "rate",
+                "relative_mse_improvement": -0.1289935646744545,
+                "ci_bonferroni": [
+                  -0.00009243158517296729,
+                  0.000011972487039422798
+                ]
+              }
+            }
+          }
+        },
+        "descriptive": {
+          "development": {
+            "correlation_rate_initial_shock": -0.5012813039476691,
+            "correlation_equity_initial_shock": 0.6229059792085168,
+            "groups": {
+              "same_sign": {
+                "n": 10,
+                "mean_initial_log_return": 0.009399741412949388,
+                "mean_post_return": 0.011591563234842029
+              },
+              "opposite_sign": {
+                "n": 21,
+                "mean_initial_log_return": -0.004459571183648811,
+                "mean_post_return": 0.0040984008672816695
+              },
+              "zero": {
+                "n": 0,
+                "mean_initial_log_return": null,
+                "mean_post_return": null
+              }
+            }
+          },
+          "validation": {
+            "correlation_rate_initial_shock": -0.5226490687148396,
+            "correlation_equity_initial_shock": 0.6093719550710442,
+            "groups": {
+              "same_sign": {
+                "n": 5,
+                "mean_initial_log_return": -0.00238745627794423,
+                "mean_post_return": -0.0013621723013586885
+              },
+              "opposite_sign": {
+                "n": 10,
+                "mean_initial_log_return": 0.00046539043188332293,
+                "mean_post_return": -0.011071995597381878
+              },
+              "zero": {
+                "n": 1,
+                "mean_initial_log_return": 0.0013692333769149236,
+                "mean_post_return": -0.007105826090400669
+              }
+            }
+          }
+        }
+      },
+      "ETH-USD": {
+        "train_n": 31,
+        "validation_n": 16,
+        "targets": {
+          "return": {
+            "models": {
+              "intercept": {
+                "mean": [],
+                "sd": [],
+                "coef": [],
+                "intercept": 0.004401429002988527
+              },
+              "price": {
+                "mean": [
+                  0.0007174707963450999,
+                  -5.537829413673289,
+                  1.0023328574830324,
+                  0.6774277222870168
+                ],
+                "sd": [
+                  0.018634099664991195,
+                  0.6404227432609472,
+                  0.5617428246865809,
+                  0.7189306895461085
+                ],
+                "coef": [
+                  -0.0027854044765313044,
+                  0.005324153928774344,
+                  -0.0002397321694663376,
+                  0.00002463191305356156
+                ],
+                "intercept": 0.004401429002988527
+              },
+              "rate": {
+                "mean": [
+                  0.0007174707963450999,
+                  -5.537829413673289,
+                  1.0023328574830324,
+                  0.6774277222870168,
+                  0.002943548387096764
+                ],
+                "sd": [
+                  0.018634099664991195,
+                  0.6404227432609472,
+                  0.5617428246865809,
+                  0.7189306895461085,
+                  0.04382058257245382
+                ],
+                "coef": [
+                  -0.0005800658745274815,
+                  0.0034684621229965117,
+                  -0.0011133620297219672,
+                  0.00012167140313320207,
+                  0.00564502495683759
+                ],
+                "intercept": 0.004401429002988527
+              },
+              "rate_equity": {
+                "mean": [
+                  0.0007174707963450999,
+                  -5.537829413673289,
+                  1.0023328574830324,
+                  0.6774277222870168,
+                  0.002943548387096764,
+                  0.014964570737381252,
+                  0.00026774193548387434
+                ],
+                "sd": [
+                  0.018634099664991195,
+                  0.6404227432609472,
+                  0.5617428246865809,
+                  0.7189306895461085,
+                  0.04382058257245382,
+                  0.4932472911606695,
+                  0.010529494672799653
+                ],
+                "coef": [
+                  -0.0018180989206725768,
+                  0.004865703804991898,
+                  -0.0003414361010897174,
+                  -0.001293382241760775,
+                  0.012922378161532296,
+                  0.010470505169790752,
+                  -0.005447409994625816
+                ],
+                "intercept": 0.004401429002988527
+              }
+            },
+            "mse": {
+              "intercept": 0.0004260287212596532,
+              "price": 0.00039088967487783456,
+              "rate": 0.00046528866815322546,
+              "rate_equity": 0.0004881356122608571
+            },
+            "increments": {
+              "rate": {
+                "vs": "price",
+                "relative_mse_improvement": -0.19033245966049875,
+                "ci_bonferroni": [
+                  -0.0003100052003362613,
+                  0.00014586446855266102
+                ]
+              },
+              "rate_equity": {
+                "vs": "rate",
+                "relative_mse_improvement": -0.04910273056576537,
+                "ci_bonferroni": [
+                  -0.00021082488486361635,
+                  0.00015285708792165927
+                ]
+              }
+            },
+            "economics": {
+              "base": {
+                "intercept": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "price": {
+                  "mean_per_event": 0.00045349087357325624,
+                  "mean_per_trade": 0.0072558539771721,
+                  "trades": 1,
+                  "winning_trades": 1,
+                  "ci95_month_cluster": [
+                    0,
+                    0.0013604726207197687
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0.0009069817471465125
+                  }
+                },
+                "rate": {
+                  "mean_per_event": -0.0037038562349621176,
+                  "mean_per_trade": -0.02963084987969694,
+                  "trades": 2,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    -0.010417005884217463,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": -0.0013891256413377795,
+                    "2024": -0.006018586828586456
+                  },
+                  "increment_vs_price": -0.004157347108535374,
+                  "increment_ci95": [
+                    -0.01087049675779072,
+                    0
+                  ]
+                },
+                "rate_equity": {
+                  "mean_per_event": -0.0037038562349621176,
+                  "mean_per_trade": -0.02963084987969694,
+                  "trades": 2,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    -0.010417005884217463,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": -0.0013891256413377795,
+                    "2024": -0.006018586828586456
+                  },
+                  "increment_vs_price": -0.004157347108535374,
+                  "increment_ci95": [
+                    -0.01087049675779072,
+                    0
+                  ]
+                },
+                "cash": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "always": {
+                  "mean_per_event": -0.013596058966209426,
+                  "mean_per_trade": -0.013596058966209426,
+                  "trades": 16,
+                  "winning_trades": 4,
+                  "ci95_month_cluster": [
+                    -0.02261978183786425,
+                    -0.00468170039342411
+                  ],
+                  "year_mean": {
+                    "2023": -0.009114619412808167,
+                    "2024": -0.018077498519610685
+                  }
+                }
+              },
+              "adverse": {
+                "intercept": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "price": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "rate": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "increment_vs_price": 0,
+                  "increment_ci95": [
+                    0,
+                    0
+                  ]
+                },
+                "rate_equity": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "increment_vs_price": 0,
+                  "increment_ci95": [
+                    0,
+                    0
+                  ]
+                },
+                "cash": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  }
+                },
+                "always": {
+                  "mean_per_event": -0.022825286390301465,
+                  "mean_per_trade": -0.022825286390301465,
+                  "trades": 16,
+                  "winning_trades": 1,
+                  "ci95_month_cluster": [
+                    -0.03176457935740098,
+                    -0.013994334461777821
+                  ],
+                  "year_mean": {
+                    "2023": -0.018385777148717766,
+                    "2024": -0.027264795631885164
+                  }
+                }
+              }
+            }
+          },
+          "abs_return": {
+            "models": {
+              "intercept": {
+                "mean": [],
+                "sd": [],
+                "coef": [],
+                "intercept": 0.015227736903350008
+              },
+              "price": {
+                "mean": [
+                  0.0007174707963450999,
+                  -5.537829413673289,
+                  1.0023328574830324,
+                  0.6774277222870168
+                ],
+                "sd": [
+                  0.018634099664991195,
+                  0.6404227432609472,
+                  0.5617428246865809,
+                  0.7189306895461085
+                ],
+                "coef": [
+                  0.0015636308660862542,
+                  0.007132738938612517,
+                  0.003087890993157489,
+                  0.004711477622321519
+                ],
+                "intercept": 0.015227736903350008
+              },
+              "rate": {
+                "mean": [
+                  0.0007174707963450999,
+                  -5.537829413673289,
+                  1.0023328574830324,
+                  0.6774277222870168,
+                  0.002943548387096764
+                ],
+                "sd": [
+                  0.018634099664991195,
+                  0.6404227432609472,
+                  0.5617428246865809,
+                  0.7189306895461085,
+                  0.04382058257245382
+                ],
+                "coef": [
+                  0.0002393928103275691,
+                  0.008247024838627022,
+                  0.0036124788757377264,
+                  0.004653208390758568,
+                  -0.0033896640029606245
+                ],
+                "intercept": 0.015227736903350008
+              },
+              "rate_equity": {
+                "mean": [
+                  0.0007174707963450999,
+                  -5.537829413673289,
+                  1.0023328574830324,
+                  0.6774277222870168,
+                  0.002943548387096764,
+                  0.014964570737381252,
+                  0.00026774193548387434
+                ],
+                "sd": [
+                  0.018634099664991195,
+                  0.6404227432609472,
+                  0.5617428246865809,
+                  0.7189306895461085,
+                  0.04382058257245382,
+                  0.4932472911606695,
+                  0.010529494672799653
+                ],
+                "coef": [
+                  -0.0002425792314265944,
+                  0.008953328759971147,
+                  0.004297054414007663,
+                  0.0036677776731783205,
+                  0.0008853964598644552,
+                  0.005777574147266088,
+                  -0.0037512747447861704
+                ],
+                "intercept": 0.015227736903350008
+              }
+            },
+            "mse": {
+              "intercept": 0.00013643046698608134,
+              "price": 0.00015592773801481158,
+              "rate": 0.0001867161109151084,
+              "rate_equity": 0.00020993711621823894
+            },
+            "increments": {
+              "rate": {
+                "vs": "price",
+                "relative_mse_improvement": -0.19745282842089473,
+                "ci_bonferroni": [
+                  -0.00010828415199337484,
+                  0.00004816784401828212
+                ]
+              },
+              "rate_equity": {
+                "vs": "rate",
+                "relative_mse_improvement": -0.12436530082660151,
+                "ci_bonferroni": [
+                  -0.00010709159308492989,
+                  0.00005286412749438071
+                ]
+              }
+            }
+          }
+        },
+        "descriptive": {
+          "development": {
+            "correlation_rate_initial_shock": -0.47768816361924216,
+            "correlation_equity_initial_shock": 0.5693955632626114,
+            "groups": {
+              "same_sign": {
+                "n": 10,
+                "mean_initial_log_return": 0.014029990025830896,
+                "mean_post_return": 0.007861015012434469
+              },
+              "opposite_sign": {
+                "n": 21,
+                "mean_initial_log_return": -0.005621824074838612,
+                "mean_post_return": 0.002754007093728554
+              },
+              "zero": {
+                "n": 0,
+                "mean_initial_log_return": null,
+                "mean_post_return": null
+              }
+            }
+          },
+          "validation": {
+            "correlation_rate_initial_shock": -0.5119024975893676,
+            "correlation_equity_initial_shock": 0.5736463318575212,
+            "groups": {
+              "same_sign": {
+                "n": 5,
+                "mean_initial_log_return": -0.0017425192590841553,
+                "mean_post_return": 0.005238412604450992
+              },
+              "opposite_sign": {
+                "n": 10,
+                "mean_initial_log_return": 0.0027067944280286457,
+                "mean_post_return": -0.008713568352847045
+              },
+              "zero": {
+                "n": 1,
+                "mean_initial_log_return": 0.004909440701955557,
+                "mean_post_return": -0.0075376083630800395
+              }
+            }
+          }
+        }
+      }
+    },
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "USMPD published after study period, not historical live availability attestation; full workbook may include later traditional market values, only fixed dates extracted",
+      "UST2Y/SP500 sign proxy is not structural identification; initial 15m crypto response overlaps macro measurement window",
+      "post +30 to +120 includes press conference shocks; cannot isolate statement transmission",
+      "scheduled historical times assumed; candle open fill and costs hypothetical",
+      "2023-24 repeatedly inspected, no blind claim; small validation sample 16; correlated assets",
+      "vendor raw bytes not retained; source hash and joined derived rows recorded"
+    ],
+    "new_crypto_windows": 30,
+    "new_crypto_rows": 1470
+  }
+}
