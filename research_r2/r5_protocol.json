@@ -1,0 +1,18 @@
+{
+  "status": "fixed before execution, retrospective, not blind",
+  "data": "FRBSF USMPD Statements UST2Y and SP500 only; 30-minute window -10,+20; no conference data in predictors",
+  "events": "2019-20 15 scheduled meetings added; R3 2021-24 32 reused; exclude unscheduled March 2020",
+  "train": "2019-2022",
+  "validation": "2023-2024",
+  "primary": "BTC; ETH correlated secondary",
+  "baseline": "intercept and R3 price features shock, pre-volatility, normalized shock, relative volume",
+  "models": "fixed ridge lambda .1; + UST2Y; + SP500 and rate*same-sign indicator (sign proxy, not identified structural shocks)",
+  "targets": "arithmetic return and absolute return from +30 to +120 min; initial 15-min crypto reaction descriptive overlap only",
+  "costs_bps_one_way": [
+    47,
+    94
+  ],
+  "inference": "four primary BTC comparisons, month cluster bootstrap Bonferroni .05/4; n=16 validation, exploratory; require positive corrected lower bound and positive net both costs and years before advancing direction candidate",
+  "data_gate": "at least 28/31 train and 15/16 validation complete pairs; no imputation; exact date join",
+  "restrictions": "archive published later; no claim of live availability; no 2025+ crypto price requests; no orders; no paid data; no promotion solely retrospective"
+}
