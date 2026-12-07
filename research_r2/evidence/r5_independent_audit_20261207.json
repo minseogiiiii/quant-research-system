@@ -1,0 +1,26 @@
+{
+  "source_run": 47847086473,
+  "source_artifact": 16071139416,
+  "zip_sha256": "b18292620cd3cd3f6aab05d1936e5bc8d977d93dcfd4172cd062220b4b8c05e2",
+  "report_sha256": "266d072dcd78faba37f4916f4c1b86d31a0f577a823ab89b9b020bc0b28bff2e",
+  "status": "PASS_DERIVED_NUMERICAL_RECONCILIATION",
+  "checks": {
+    "zip_and_report_digests": "PASS",
+    "paired_macro_dates": 47,
+    "train_per_asset": 31,
+    "validation_per_asset": 16,
+    "new_crypto_windows": 30,
+    "new_crypto_rows": 1470,
+    "independent_numpy_mse_refits": 16,
+    "incremental_mse_checks": 8,
+    "independent_cost_model_cases": 16,
+    "independent_correlation_checks": 8
+  },
+  "limitations": [
+    "Derived rows only; raw workbook and Coinbase response bytes not independently replayed",
+    "Bootstrap intervals not independently recalculated",
+    "Historical availability and exact statement timestamps not independently attested; no structural causal identification",
+    "Retrospective reused validation, no blind or execution claim"
+  ],
+  "decision": "Retain initial cross-market association as descriptive research; no strategy promotion."
+}
