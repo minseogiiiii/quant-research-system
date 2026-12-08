@@ -1,0 +1,15 @@
+{
+  "status": "fixed before run; retrospective source-admission first",
+  "calendar": "R3 CPI/NFP 96 events; no new prices",
+  "source_commit": "c3e2d4c79868ee516dc0ed111e1e4a28608a3a8b",
+  "source_git_blob": "7d517f569a1f8eca64ab052499c4a22e61bbb64f",
+  "source": "public third-party historical snapshot of Investing.com; not verified pre-release consensus, no raw redistribution; BLS official historical first prints required",
+  "series": "CPI YoY (733), NFP change (227); exact UTC time and date; use previous-month reference when recognizable; reject ambiguous duplicate",
+  "gate": "at least 20 of 24 for each type in each split, exact BLS first print match; no imputation; failure stops modeling",
+  "train": "2021-22",
+  "validation": "2023-24 previously inspected, not blind",
+  "primary": "BTC 90-minute return and absolute return from R3 +30m to +120m; ETH descriptive replication; CPI/NFP type-specific raw actual minus forecast scaled by development-only surprise SD; add signed surprise, absolute surprise and signed shock interaction to R3 price baseline; fixed ridge .1",
+  "economics": "47/94bps per side; long/cash; no promotion, forecast provenance unattested; no orders",
+  "inference": "two BTC primary comparisons, Bonferroni .05/2, month cluster bootstrap",
+  "privacy": "aggregate only, no source records or individual forecast values logged or uploaded"
+}

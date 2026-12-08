@@ -1,0 +1,40 @@
+name: R7 economic surprise source admission
+on:
+  push:
+    branches: [research/r7-economic-surprise-20261207]
+    paths:
+      - 'research_r2/run_r7.py'
+      - 'research_r2/r7_protocol.json'
+      - '.github/workflows/r7_surprise.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R7: fixed economic surprise source study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r2/run_r7.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-mechanism-evidence
+          path: ${{ runner.temp }}/r3
+          run-id: 47695238015
+          github-token: ${{ github.token }}
+      - name: Source admission and conditional study
+        run: python research_r2/run_r7.py "$RUNNER_TEMP/r3/r3-mechanisms.json" "$RUNNER_TEMP/r7-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r7-surprise-aggregate
+          path: ${{ runner.temp }}/r7-study.json
+          if-no-files-found: error
+          retention-days: 30
