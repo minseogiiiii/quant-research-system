@@ -1,0 +1,64 @@
+{
+  "source_commit": "58861801d7bb6acff9947b1c7bef53d9fc7d8bff",
+  "run_id": 47975445444,
+  "job_id": 147171565244,
+  "artifact_id": 16129672315,
+  "artifact_api_digest": "sha256:3ccafc59f838450780383e1042f27e3e87acac46f38a85b706ae2d35cd0fc43c",
+  "artifact_report_sha256": "7a4f16f2577ec0d04d56b63165de92cdb6550cfc93c3723e506fb7e5da55cf67",
+  "decision": "BLOCKED_ACTUAL_VERIFICATION: 96 candidate matches, 96 BLS HTTP403; no fit, no alpha. Original gate unchanged.",
+  "audit_limitations": [
+    "Reference period was read but not independently checked in snapshot parser; scheduled release date/time match only.",
+    "Consensus historical cutoff not attested; raw supplier terms unresolved."
+  ],
+  "report": {
+    "scope": "RETROSPECTIVE_SOURCE_ADMISSION_ONLY_UNLESS_COVERAGE_PASS",
+    "source_url": "https://raw.githubusercontent.com/superpilot69/fred-us-macro-open-data/c3e2d4c79868ee516dc0ed111e1e4a28608a3a8b/data/investing-us-macro-consensus.json",
+    "source_sha256": "3000f7da8b2e18be1be316f8b5b4bc9d017302a3d5ad3b117d3f0e9dbe952128",
+    "source_git_blob": "7d517f569a1f8eca64ab052499c4a22e61bbb64f",
+    "protocol_sha256": "d64659d2bec209ceee5f204b7f68efde1de4d61f6d031767bb5b4d7dc09ec5d4",
+    "source_candidate_coverage": {
+      "train": {
+        "CPI": 24,
+        "NFP": 24
+      },
+      "validation": {
+        "CPI": 24,
+        "NFP": 24
+      }
+    },
+    "source_units": {
+      "CPI": [
+        "%"
+      ],
+      "NFP": [
+        "K"
+      ]
+    },
+    "verified_actual_coverage": {
+      "train": {
+        "CPI": 0,
+        "NFP": 0
+      },
+      "validation": {
+        "CPI": 0,
+        "NFP": 0
+      }
+    },
+    "candidate_matches": 96,
+    "verified_actuals": 0,
+    "reasons": {
+      "HTTP_403": 96
+    },
+    "coverage_pass": false,
+    "products": {},
+    "limitations": [
+      "third-party historical snapshot; consensus as-of before release not attested; no production admission even if exploratory coverage passes",
+      "BLS actual verified only for successful headline parses; unmatched excluded without imputation",
+      "full snapshot includes outside study dates; filtered to calendar only",
+      "no raw data or individual consensus records published",
+      "2023-24 repeatedly inspected; not blind; candle fills and costs assumed"
+    ],
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA"
+  }
+}
