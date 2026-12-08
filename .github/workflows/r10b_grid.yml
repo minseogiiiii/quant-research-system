@@ -1,0 +1,39 @@
+name: R10B archive grid diagnostics
+on:
+  push:
+    branches: [research/r10b-archive-grid-audit-20261208]
+    paths:
+      - 'research_r2/run_r10b.py'
+      - '.github/workflows/r10b_grid.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R10B: bounded rejected archive diagnostics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r2/run_r10b.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r10-funding-carry
+          path: ${{ runner.temp }}/r10
+          run-id: 47997025115
+          github-token: ${{ github.token }}
+      - name: Diagnose only rejected archives
+        run: python research_r2/run_r10b.py "$RUNNER_TEMP/r10/r10-study.json" "$RUNNER_TEMP/r10b-grid.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r10b-grid-diagnostics
+          path: ${{ runner.temp }}/r10b-grid.json
+          if-no-files-found: error
+          retention-days: 30
