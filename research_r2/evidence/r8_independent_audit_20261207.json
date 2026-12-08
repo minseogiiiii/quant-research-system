@@ -1,0 +1,47 @@
+{
+  "source_run": 47983924722,
+  "source_artifact": 16133279951,
+  "zip_sha256": "1455082d04cd911c33ad3812416a2da57b67f42893de37b46fe31d32a151e31a",
+  "report_sha256": "5b30a2ab8b04f8a5b0d70d340df65e6a5d99d3c83a1e62204fb563d55fe65641",
+  "status": "PASS_DERIVED_INDEPENDENT_NUMPY",
+  "numerical_assertions": 86,
+  "independent_bootstrap": {
+    "BTC-USD": {
+      "calendar": {
+        "independent_bootstrap_97_5_ci": [
+          0.29467924369536036,
+          0.497074386002321
+        ],
+        "n_clusters": 24
+      },
+      "prevol": {
+        "independent_bootstrap_97_5_ci": [
+          0.16342113139334036,
+          0.3579632224233127
+        ],
+        "n_clusters": 24
+      }
+    },
+    "ETH-USD": {
+      "calendar": {
+        "independent_bootstrap_97_5_ci": [
+          0.3720135908823834,
+          0.4654702235564522
+        ],
+        "n_clusters": 24
+      },
+      "prevol": {
+        "independent_bootstrap_97_5_ci": [
+          0.21395740062641536,
+          0.40242222929253507
+        ],
+        "n_clusters": 24
+      }
+    }
+  },
+  "limitations": [
+    "Different RNG/bootstrap repetitions from remote; verifies sign and intervals approximately, not exact reproduction",
+    "R3 derived data only, not vendor raw replay",
+    "No live availability, no realized P&L or cost model"
+  ]
+}
