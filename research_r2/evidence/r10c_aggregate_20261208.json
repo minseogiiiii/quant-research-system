@@ -1,0 +1,881 @@
+{
+  "source_commit": "603492e6c58506671297f4a8c9c09d1b731c295a",
+  "run_id": 48068863152,
+  "job_id": 147486028075,
+  "artifact_id": 16172080472,
+  "artifact_api_digest": "sha256:5daaff8eea6fb0a07b607b5bc739159ae3a04fdfcd9538cc526205c8f08180fd",
+  "artifact_report_sha256": "523981c4ae17ffe3611108605a334c107fd551691ceff59682d175ce4c9a8d25",
+  "decision": "NO_PROMOTION: endpoint gate passed 384/384 and recovered 240 mark hours, 38 spot gaps remain. BTC primary 25bps net negative, 2023 negative, stress negative, CI includes zero; ETH corroborates negative net. Positive at 10bps but cash earns zero in study; actual opportunity cost and implementation unverified. Conditional 25bps only 4/5 active validation months, intervals include zero, stress negative. Original full-grid gate remains blocked.",
+  "independent_audit": {
+    "status": "PASS_DERIVED_DECIMAL_LEDGER",
+    "assertions": 43530,
+    "monthly_fee_cases": 384,
+    "mark_hour_checks_including_cost_repeats": 280128,
+    "funding_payments_including_cost_repeats": 34680,
+    "zip_sha256": "5daaff8eea6fb0a07b607b5bc739159ae3a04fdfcd9538cc526205c8f08180fd",
+    "report_sha256": "523981c4ae17ffe3611108605a334c107fd551691ceff59682d175ce4c9a8d25",
+    "limitations": [
+      "Derived inputs, not independent raw archive replay",
+      "No exact exchange liquidation or execution reconstruction",
+      "Bootstrap intervals not independently recalculated"
+    ]
+  },
+  "diagnostics": {
+    "BTC": {
+      "validation_monthly_break_even_fee_bps_mean": 20.79143734649394,
+      "median": 15.165140807815575,
+      "annualized_10bps": 0.02227412839178733
+    },
+    "ETH": {
+      "validation_monthly_break_even_fee_bps_mean": 22.59334767129359,
+      "median": 17.811856221427895,
+      "annualized_10bps": 0.025889455009477924
+    }
+  },
+  "report": {
+    "scope": "RETROSPECTIVE_ENDPOINT_SETTLEMENT_NOT_BLIND",
+    "original_full_grid_gate": "BLOCKED_UNCHANGED",
+    "protocol_sha256": "a1931811fb5a3f91332109b2288f296ee2795caa613c5cda268f19f073c766f9",
+    "code_sha256": "cb8f3b2a85d36649d482cdf36d014872649b4b39dd8c4aaf65780cb9e2779d0d",
+    "source_report_sha256": [
+      "2006e0ef244e13e9b15b4294512d167e755a799fec57417bd16c4f6db17a6f67",
+      "e9e86ee505151a2647ff7e4c3f14e5818a2cb4f1b0fcefa15175c27f708466e6"
+    ],
+    "monthly_files": 384,
+    "admitted_files": 384,
+    "recovered_mark_hours": 240,
+    "spot_missing_hours": 38,
+    "rejected": [],
+    "coverage_pass": true,
+    "products": {
+      "BTCUSDT": {
+        "0": {
+          "development": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0067328231036148265,
+              "mean_basis_all_months": -0.000034550422010564026,
+              "mean_fees_all_months": 0,
+              "min_margin_buffer": 0.28309844558767333,
+              "min_margin_ratio": 0.4439581081760643,
+              "status": "EVALUATED",
+              "mean_net": 0.006698272681604262,
+              "cumulative": 0.1724158813506118,
+              "positive_months": 22,
+              "worst_month": -0.0004973227019958898,
+              "ci95": [
+                0.0019075152968560183,
+                0.011756894979676273
+              ],
+              "year_net": {
+                "2021": 0.15330461473272483,
+                "2022": 0.016570875008868224
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 7,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.00414191141704918,
+              "mean_basis_all_months": 0.000024739701811176778,
+              "mean_fees_all_months": 0,
+              "min_margin_buffer": 0.28309844558767333,
+              "min_margin_ratio": 0.4439581081760643,
+              "status": "EVALUATED",
+              "mean_net": 0.004166651118860356,
+              "cumulative": 0.10384376113785554,
+              "positive_months": 7,
+              "worst_month": 0,
+              "ci95": [
+                0.0005014940884093305,
+                0.009289109590662589
+              ],
+              "year_net": {
+                "2021": 0.10384376113785554,
+                "2022": 0
+              }
+            }
+          },
+          "validation": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.003524243670642186,
+              "mean_basis_all_months": -0.000012142292548613967,
+              "mean_fees_all_months": 0,
+              "min_margin_buffer": 0.3703360850841208,
+              "min_margin_ratio": 0.6625869555651756,
+              "status": "EVALUATED",
+              "mean_net": 0.0035121013780935726,
+              "cumulative": 0.08768802725122415,
+              "positive_months": 24,
+              "worst_month": 0.00036894814491436124,
+              "ci95": [
+                0.0021585374587579477,
+                0.00492101004967038
+              ],
+              "year_net": {
+                "2023": 0.03358214766631806,
+                "2024": 0.05234792387530063
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 4,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.001074278509261431,
+              "mean_basis_all_months": 0.00005975691956465285,
+              "mean_fees_all_months": 0,
+              "min_margin_buffer": 0.5044435999918924,
+              "min_margin_ratio": 1.1004559628265007,
+              "status": "EVALUATED",
+              "mean_net": 0.0011340354288260838,
+              "cumulative": 0.027464003888797883,
+              "positive_months": 4,
+              "worst_month": 0,
+              "ci95": [
+                0,
+                0.0026174077271632627
+              ],
+              "year_net": {
+                "2023": 0,
+                "2024": 0.027464003888797883
+              }
+            }
+          }
+        },
+        "10": {
+          "development": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.006727439727740772,
+              "mean_basis_all_months": -0.00003452283022364382,
+              "mean_fees_all_months": 0.001593366590184191,
+              "min_margin_buffer": 0.28287206415155863,
+              "min_margin_ratio": 0.44395810817606424,
+              "status": "EVALUATED",
+              "mean_net": 0.005099550307332937,
+              "cumulative": 0.1285556832245749,
+              "positive_months": 16,
+              "worst_month": -0.002228627245040906,
+              "ci95": [
+                0.0003489017595240492,
+                0.010114915897438159
+              ],
+              "year_net": {
+                "2021": 0.13085678366587428,
+                "2022": -0.0020348292326105577
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 7,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.004138599202150384,
+              "mean_basis_all_months": 0.000024719912917650995,
+              "mean_fees_all_months": 0.0004640811286588143,
+              "min_margin_buffer": 0.28287206415155863,
+              "min_margin_ratio": 0.44395810817606424,
+              "status": "EVALUATED",
+              "mean_net": 0.00369923798640922,
+              "cumulative": 0.09170533383809598,
+              "positive_months": 7,
+              "worst_month": 0,
+              "ci95": [
+                0.0003704176736473211,
+                0.008458278398622766
+              ],
+              "year_net": {
+                "2021": 0.09170533383809598,
+                "2022": 0
+              }
+            }
+          },
+          "validation": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.003521426278942967,
+              "mean_basis_all_months": -0.000012132624578560143,
+              "mean_fees_all_months": 0.0016681997734783963,
+              "min_margin_buffer": 0.37004010478417704,
+              "min_margin_ratio": 0.6625869555651756,
+              "status": "EVALUATED",
+              "mean_net": 0.0018410938808860104,
+              "cumulative": 0.04504439357918866,
+              "positive_months": 20,
+              "worst_month": -0.0012590433922979906,
+              "ci95": [
+                0.0005194339780984866,
+                0.003229856165711068
+              ],
+              "year_net": {
+                "2023": 0.0130596815777837,
+                "2024": 0.03157238668465223
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 4,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0010734193437117844,
+              "mean_basis_all_months": 0.0000597091314918233,
+              "mean_fees_all_months": 0.00026585502590906494,
+              "min_margin_buffer": 0.5040401246459425,
+              "min_margin_ratio": 1.1004559628265005,
+              "status": "EVALUATED",
+              "mean_net": 0.0008672734492945427,
+              "cumulative": 0.02094710640233899,
+              "positive_months": 4,
+              "worst_month": 0,
+              "ci95": [
+                0,
+                0.0020774578814064986
+              ],
+              "year_net": {
+                "2023": 0,
+                "2024": 0.02094710640233899
+              }
+            }
+          }
+        },
+        "25": {
+          "development": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.006719380786079146,
+              "mean_basis_all_months": -0.00003448152507427802,
+              "mean_fees_all_months": 0.003978645924567482,
+              "min_margin_buffer": 0.282533170036562,
+              "min_margin_ratio": 0.44395810817606435,
+              "status": "EVALUATED",
+              "mean_net": 0.002706253336437386,
+              "cumulative": 0.06582220339023159,
+              "positive_months": 9,
+              "worst_month": -0.004866747694981497,
+              "ci95": [
+                -0.001978901368526282,
+                0.007623577257227876
+              ],
+              "year_net": {
+                "2021": 0.0979992697687011,
+                "2022": -0.029305180125709596
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 7,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0041336408006057606,
+              "mean_basis_all_months": 0.000024690288864309018,
+              "mean_fees_all_months": 0.00115881282721864,
+              "min_margin_buffer": 0.282533170036562,
+              "min_margin_ratio": 0.44395810817606435,
+              "status": "EVALUATED",
+              "mean_net": 0.00299951826225143,
+              "cumulative": 0.07374748037306134,
+              "positive_months": 6,
+              "worst_month": -0.00023791364226651815,
+              "ci95": [
+                0.0001450003382393761,
+                0.007233402103274696
+              ],
+              "year_net": {
+                "2021": 0.07374748037306134,
+                "2022": 0
+              }
+            }
+          },
+          "validation": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0035172086274485367,
+              "mean_basis_all_months": -0.000012118151455541034,
+              "mean_fees_all_months": 0.004165504976565146,
+              "min_margin_buffer": 0.3695970203481192,
+              "min_margin_ratio": 0.6625869555651761,
+              "status": "EVALUATED",
+              "mean_net": -0.0006604145005721506,
+              "cumulative": -0.01581260397370232,
+              "positive_months": 7,
+              "worst_month": -0.0036961577948890594,
+              "ci95": [
+                -0.001943610134508508,
+                0.0007043264736048656
+              ],
+              "year_net": {
+                "2023": -0.016965515803204156,
+                "2024": 0.0011728091415263986
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 4,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0010721331690250232,
+              "mean_basis_all_months": 0.00005963759252272464,
+              "mean_fees_all_months": 0.0006638412269500607,
+              "min_margin_buffer": 0.5034361203643019,
+              "min_margin_ratio": 1.1004559628265007,
+              "status": "EVALUATED",
+              "mean_net": 0.00046792953459768704,
+              "cumulative": 0.011249231247871805,
+              "positive_months": 3,
+              "worst_month": -0.00016485040093723092,
+              "ci95": [
+                -0.000006868766705717955,
+                0.0012691505274815128
+              ],
+              "year_net": {
+                "2023": 0,
+                "2024": 0.011249231247871805
+              }
+            }
+          }
+        },
+        "47": {
+          "development": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.006707595869661913,
+              "mean_basis_all_months": -0.00003442112266542474,
+              "mean_fees_all_months": 0.007466739129118168,
+              "min_margin_buffer": 0.2820375916163427,
+              "min_margin_ratio": 0.443958108176064,
+              "status": "EVALUATED",
+              "mean_net": -0.0007935643821216804,
+              "cumulative": -0.019935105094299965,
+              "positive_months": 7,
+              "worst_month": -0.00872458250156645,
+              "ci95": [
+                -0.0053735891512901104,
+                0.003981769078066602
+              ],
+              "year_net": {
+                "2021": 0.05152229923453033,
+                "2022": -0.0679561473692466
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 7,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.004126389932398135,
+              "mean_basis_all_months": 0.00002464696846255124,
+              "mean_fees_all_months": 0.0021747467437345483,
+              "min_margin_buffer": 0.2820375916163427,
+              "min_margin_ratio": 0.443958108176064,
+              "status": "EVALUATED",
+              "mean_net": 0.0019762901571261375,
+              "cumulative": 0.04794210152244438,
+              "positive_months": 5,
+              "worst_month": -0.00340137379715402,
+              "ci95": [
+                -0.00036291676080850205,
+                0.005439447592703667
+              ],
+              "year_net": {
+                "2021": 0.04794210152244438,
+                "2022": 0
+              }
+            }
+          },
+          "validation": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0035110409818513433,
+              "mean_basis_all_months": -0.000012096986559735197,
+              "mean_fees_all_months": 0.00781741858217295,
+              "min_margin_buffer": 0.3689490792129391,
+              "min_margin_ratio": 0.6625869555651754,
+              "status": "EVALUATED",
+              "mean_net": -0.004318474586881342,
+              "cumulative": -0.09872919281280346,
+              "positive_months": 1,
+              "worst_month": -0.007260054414908911,
+              "ci95": [
+                -0.0055451618163976715,
+                -0.00299918874642134
+              ],
+              "year_net": {
+                "2023": -0.059406619200100264,
+                "2024": -0.04180613473939454
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 4,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0010702523450569928,
+              "mean_basis_all_months": 0.00005953297824652702,
+              "mean_fees_all_months": 0.0012458322159341064,
+              "min_margin_buffer": 0.5025528613493152,
+              "min_margin_ratio": 1.1004559628265005,
+              "status": "EVALUATED",
+              "mean_net": -0.0001160468926305866,
+              "cumulative": -0.002807876261232578,
+              "positive_months": 1,
+              "worst_month": -0.003411709803794677,
+              "ci95": [
+                -0.0004236272964563275,
+                0.00026420078081637675
+              ],
+              "year_net": {
+                "2023": 0,
+                "2024": -0.002807876261232578
+              }
+            }
+          }
+        }
+      },
+      "ETHUSDT": {
+        "0": {
+          "development": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.008348026433212679,
+              "mean_basis_all_months": -0.00006975534731212963,
+              "mean_fees_all_months": 0,
+              "min_margin_buffer": 0.19743343361611332,
+              "min_margin_ratio": 0.29486689207891936,
+              "status": "EVALUATED",
+              "mean_net": 0.008278271085900549,
+              "cumulative": 0.21593239672497888,
+              "positive_months": 22,
+              "worst_month": -0.00650308408913393,
+              "ci95": [
+                0.0013037847229678868,
+                0.014969652467420717
+              ],
+              "year_net": {
+                "2021": 0.21143846620425344,
+                "2022": 0.0037095821588080113
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 6,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.004685445869440009,
+              "mean_basis_all_months": -0.000017531211714156794,
+              "mean_fees_all_months": 0,
+              "min_margin_buffer": 0.34473165661903404,
+              "min_margin_ratio": 0.5952575131609525,
+              "status": "EVALUATED",
+              "mean_net": 0.004667914657725852,
+              "cumulative": 0.11672437160827887,
+              "positive_months": 6,
+              "worst_month": 0,
+              "ci95": [
+                0.0002526438142393251,
+                0.01109434704009491
+              ],
+              "year_net": {
+                "2021": 0.11672437160827887,
+                "2022": 0
+              }
+            }
+          },
+          "validation": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.00377291146065141,
+              "mean_basis_all_months": 0.000010094941638608357,
+              "mean_fees_all_months": 0,
+              "min_margin_buffer": 0.35677119503749055,
+              "min_margin_ratio": 0.6269085991195932,
+              "status": "EVALUATED",
+              "mean_net": 0.003783006402290019,
+              "cumulative": 0.09474619991759692,
+              "positive_months": 24,
+              "worst_month": 0.000524245941821257,
+              "ci95": [
+                0.0022866664759749553,
+                0.005269400676099104
+              ],
+              "year_net": {
+                "2023": 0.03553244865529259,
+                "2024": 0.05718193702109242
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 5,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0012304102662087063,
+              "mean_basis_all_months": 0.00009047799335414519,
+              "mean_fees_all_months": 0,
+              "min_margin_buffer": 0.497537380509394,
+              "min_margin_ratio": 1.075576897980435,
+              "status": "EVALUATED",
+              "mean_net": 0.0013208882595628513,
+              "cumulative": 0.03206785406156354,
+              "positive_months": 5,
+              "worst_month": 0,
+              "ci95": [
+                0.00015895398619479267,
+                0.0029074741259598655
+              ],
+              "year_net": {
+                "2023": 0,
+                "2024": 0.03206785406156354
+              }
+            }
+          }
+        },
+        "10": {
+          "development": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.008341351183512017,
+              "mean_basis_all_months": -0.0000696995975728999,
+              "mean_fees_all_months": 0.0016416784315496124,
+              "min_margin_buffer": 0.19727555619859305,
+              "min_margin_ratio": 0.2948668920789195,
+              "status": "EVALUATED",
+              "mean_net": 0.006629973154389505,
+              "cumulative": 0.16916202533398272,
+              "positive_months": 14,
+              "worst_month": -0.007978266653239426,
+              "ci95": [
+                -0.00027834595193510127,
+                0.01325398025096386
+              ],
+              "year_net": {
+                "2021": 0.18669705209656162,
+                "2022": -0.014776329587740444
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 6,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.004681698851751127,
+              "mean_basis_all_months": -0.000017517196574082846,
+              "mean_fees_all_months": 0.0004219962262179215,
+              "min_margin_buffer": 0.3444560231270428,
+              "min_margin_ratio": 0.5952575131609529,
+              "status": "EVALUATED",
+              "mean_net": 0.0042421854289591224,
+              "cumulative": 0.1055764099865879,
+              "positive_months": 6,
+              "worst_month": 0,
+              "ci95": [
+                0.00013389596591568766,
+                0.010181370810595497
+              ],
+              "year_net": {
+                "2021": 0.1055764099865879,
+                "2022": 0
+              }
+            }
+          },
+          "validation": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.003769895276027334,
+              "mean_basis_all_months": 0.000010086817249550819,
+              "mean_fees_all_months": 0.0016437479678612966,
+              "min_margin_buffer": 0.35648608110399593,
+              "min_margin_ratio": 0.6269085991195932,
+              "status": "EVALUATED",
+              "mean_net": 0.0021362341254155884,
+              "cumulative": 0.05244917389964354,
+              "positive_months": 18,
+              "worst_month": -0.0009574241876815035,
+              "ci95": [
+                0.0006799425072243224,
+                0.00359542954241048
+              ],
+              "year_net": {
+                "2023": 0.015281732260053582,
+                "2024": 0.03660800786482499
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 5,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0012294262191099015,
+              "mean_basis_all_months": 0.00009040563558028975,
+              "mean_fees_all_months": 0.0003238891117498263,
+              "min_margin_buffer": 0.49713941707555737,
+              "min_margin_ratio": 1.0755768979804345,
+              "status": "EVALUATED",
+              "mean_net": 0.0009959427429403651,
+              "cumulative": 0.024095576598779145,
+              "positive_months": 5,
+              "worst_month": 0,
+              "ci95": [
+                0.00009498470923365605,
+                0.0022866369210995277
+              ],
+              "year_net": {
+                "2023": 0,
+                "2024": 0.024095576598779145
+              }
+            }
+          }
+        },
+        "25": {
+          "development": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.008331358301222187,
+              "mean_basis_all_months": -0.0000696161398497564,
+              "mean_fees_all_months": 0.004099280857157839,
+              "min_margin_buffer": 0.1970392129294888,
+              "min_margin_ratio": 0.29486689207891953,
+              "status": "EVALUATED",
+              "mean_net": 0.004162461304214591,
+              "cumulative": 0.10235246863036118,
+              "positive_months": 9,
+              "worst_month": -0.010186624935851197,
+              "ci95": [
+                -0.0026318570019384126,
+                0.010676511473580529
+              ],
+              "year_net": {
+                "2021": 0.15052257837015426,
+                "2022": -0.04186802644762644
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 6,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.004676089548792023,
+              "mean_basis_all_months": -0.000017496215829597487,
+              "mean_fees_all_months": 0.0010537265881410574,
+              "min_margin_buffer": 0.3440433983442815,
+              "min_margin_ratio": 0.5952575131609525,
+              "status": "EVALUATED",
+              "mean_net": 0.0036048667448213677,
+              "cumulative": 0.08906095531708047,
+              "positive_months": 5,
+              "worst_month": -0.0005264421263422984,
+              "ci95": [
+                0,
+                0.00892923839856676
+              ],
+              "year_net": {
+                "2021": 0.08906095531708047,
+                "2022": 0
+              }
+            }
+          },
+          "validation": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0037653800303871945,
+              "mean_basis_all_months": 0.000010074655154675157,
+              "mean_fees_all_months": 0.004104448641974095,
+              "min_margin_buffer": 0.3560592636144464,
+              "min_margin_ratio": 0.6269085991195932,
+              "status": "EVALUATED",
+              "mean_net": -0.00032899395643222576,
+              "cumulative": -0.00795606252230252,
+              "positive_months": 8,
+              "worst_month": -0.003366849924811086,
+              "ci95": [
+                -0.0017250421243482964,
+                0.0010959135118667406
+              ],
+              "year_net": {
+                "2023": -0.014356126018278847,
+                "2024": 0.0064932818687559735
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 5,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0012279530962236364,
+              "mean_basis_all_months": 0.00009029731565899506,
+              "mean_fees_all_months": 0.0008087525996865961,
+              "min_margin_buffer": 0.4965436641852521,
+              "min_margin_ratio": 1.0755768979804348,
+              "status": "EVALUATED",
+              "mean_net": 0.0005094978121960354,
+              "cumulative": 0.012253151815810659,
+              "positive_months": 3,
+              "worst_month": -0.00011094396580374239,
+              "ci95": [
+                -0.000005400285732921974,
+                0.001372804572382281
+              ],
+              "year_net": {
+                "2023": 0,
+                "2024": 0.012253151815810659
+              }
+            }
+          }
+        },
+        "47": {
+          "development": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.008316745307786253,
+              "mean_basis_all_months": -0.00006949409608564417,
+              "mean_fees_all_months": 0.007693135073242838,
+              "min_margin_buffer": 0.19669359870386516,
+              "min_margin_ratio": 0.2948668920789193,
+              "status": "EVALUATED",
+              "mean_net": 0.0005541161384577714,
+              "cumulative": 0.011197925580387569,
+              "positive_months": 6,
+              "worst_month": -0.01341600159460955,
+              "ci95": [
+                -0.006063476559052756,
+                0.006910549926367434
+              ],
+              "year_net": {
+                "2021": 0.0994380485766011,
+                "2022": -0.08025929529222187
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 6,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.0046678868424564575,
+              "mean_basis_all_months": -0.000017465534823133337,
+              "mean_fees_all_months": 0.0019775310604337845,
+              "min_margin_buffer": 0.3434400004041557,
+              "min_margin_ratio": 0.5952575131609527,
+              "status": "EVALUATED",
+              "mean_net": 0.0026728902471995393,
+              "cumulative": 0.06527954305294226,
+              "positive_months": 4,
+              "worst_month": -0.0036458975206246757,
+              "ci95": [
+                -0.0004941597309226053,
+                0.007250217820943049
+              ],
+              "year_net": {
+                "2021": 0.06527954305294226,
+                "2022": 0
+              }
+            }
+          },
+          "validation": {
+            "always": {
+              "months": 24,
+              "active_months": 24,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.003758777200606918,
+              "mean_basis_all_months": 0.000010056870371897677,
+              "mean_fees_all_months": 0.007702833858491746,
+              "min_margin_buffer": 0.355435110162537,
+              "min_margin_ratio": 0.6269085991195933,
+              "status": "EVALUATED",
+              "mean_net": -0.00393399978751293,
+              "cumulative": -0.09034379049832542,
+              "positive_months": 1,
+              "worst_month": -0.006890256385341283,
+              "ci95": [
+                -0.005248427949896191,
+                -0.0025661320133030688
+              ],
+              "year_net": {
+                "2023": -0.056271205382544154,
+                "2024": -0.03610421268283204
+              }
+            },
+            "conditional": {
+              "months": 24,
+              "active_months": 5,
+              "margin_proxy_breaches": 0,
+              "breach_dates": [],
+              "mean_funding_all_months": 0.001225798890618105,
+              "mean_basis_all_months": 0.00009013891514713468,
+              "mean_fees_all_months": 0.0015177876709476183,
+              "min_margin_buffer": 0.49567247157894034,
+              "min_margin_ratio": 1.0755768979804348,
+              "status": "EVALUATED",
+              "mean_net": -0.00020184986518237866,
+              "cumulative": -0.004867092232905712,
+              "positive_months": 1,
+              "worst_month": -0.0033795534478793343,
+              "ci95": [
+                -0.0007016173004897806,
+                0.00033314274358507294
+              ],
+              "year_net": {
+                "2023": 0,
+                "2024": -0.004867092232905712
+              }
+            }
+          }
+        }
+      }
+    },
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "spot endpoint settlement only; 38 missing spot hours not imputed; no full intraday portfolio risk",
+      "mark reconstruction same vendor, no independent source; hourly high proxy with fixed 5% margin threshold; actual liquidation not modeled",
+      "funding mark open approximates settlement notional; no actual fills, historical fees, tax, credit, USDT risk or cash yield",
+      "2023-24 reused, not blind; historical venue access not assessed"
+    ]
+  }
+}
