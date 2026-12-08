@@ -1,0 +1,24 @@
+{
+  "status": "fixed before outcomes; retrospective, not blind",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "period": "2021-01 to 2024-12, no 2025+ requests",
+  "primary": "BTC monthly cash-and-carry always versus cash; conditional funding persistence secondary; ETH correlated replication",
+  "source": "Binance public monthly spot 1h, UM perpetual 1h, markPriceKlines 1h and fundingRate, official ZIP checksum; strict full hourly grid and funding expected 8h grid, raw calc_time nearest hour within 60s; fail closed on missing or inconsistent data",
+  "timing": "each month first day 01:00 UTC entry, last day 23:00 UTC exit, no funding at boundaries, independent fully closed monthly trades; no overnight exchange transfer",
+  "capital": "initial spot notional 40% of after-entry-fee equity, remaining 60% isolated USDT margin, equal base units short; no extra capital or margin transfers; no cash interest; approximate no maintenance-margin breach proxy: account equity must exceed 5% of marked short notional at every hourly mark high; conservative negative funding first positive funding after high; if breach stop reporting portfolio return, not simulated liquidation",
+  "funding": "actual rate times equal base quantity times hourly mark open nearest scheduled settlement (proxy not actual payment ledger); positive short receipts, negative payments",
+  "fees_bps_per_leg_per_side": [
+    0,
+    10,
+    25,
+    47
+  ],
+  "primary_cost_bps": 25,
+  "stress_cost_bps": 47,
+  "conditional": "past seven days of finalized funding through at least one hour before entry, extrapolate sum to month length; trade only if predicted funding rate on notional >4*0.0025; fixed threshold for all cost scenarios; January 2021 insufficient history excluded only from conditional stats (always trade retained; conditional cash)",
+  "inference": "2021-22 development; 2023-24 reused validation; primary BTC 25bps mean monthly net vs cash 95% 3-month moving-block bootstrap, require positive lower bound, positive each year, positive stress mean, no margin breach; no promotion solely retrospective",
+  "limitations": "hourly opens proxies, no actual spreads, exact mark settlement price, intrahour liquidation path, historical exchange margin tiers, transfer/withdrawal/USDT credit risks, tax, regional eligibility; no live orders or paid data"
+}

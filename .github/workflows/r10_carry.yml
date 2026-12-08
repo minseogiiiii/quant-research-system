@@ -1,0 +1,33 @@
+name: R10 funding carry historical
+on:
+  push:
+    branches: [research/r10-funding-carry-20261208]
+    paths:
+      - 'research_r2/run_r10.py'
+      - 'research_r2/r10_protocol.json'
+      - '.github/workflows/r10_carry.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R10: fixed funding carry study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline carry accounting smoke
+        run: python research_r2/run_r10.py --self-test
+      - name: Fixed historical funding carry
+        run: python research_r2/run_r10.py "$RUNNER_TEMP/r10-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r10-funding-carry
+          path: ${{ runner.temp }}/r10-study.json
+          if-no-files-found: error
+          retention-days: 30
