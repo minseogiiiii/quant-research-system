@@ -1,0 +1,25 @@
+{
+  "source_run": 47969493313,
+  "source_artifact": 16127647215,
+  "zip_sha256": "3b856c654a79a276a7a53e1ddf5dea743752d6f9da643f608fb410dcffe42c49",
+  "report_sha256": "316758726c4a64903bbd077073e0439aced087964230e2d5ec847518907a98b1",
+  "status": "PASS_DERIVED_RECONCILIATION",
+  "checks": {
+    "independent_mse": 12,
+    "independent_cost_cases": 28,
+    "independent_increment": 4,
+    "horizon_summary": 12,
+    "original_feature_join": 230,
+    "macro_join": 56,
+    "regime_classification": 230
+  },
+  "source_receipts": 446,
+  "price_rows": 34666,
+  "selected": 115,
+  "limitations": [
+    "raw vendor data not replayed",
+    "confidence intervals not independently recomputed",
+    "availability and execution unverified"
+  ],
+  "decision": "No strategy promotion; 72h diagnostic estimates not qualified."
+}
