@@ -1,0 +1,1465 @@
+{
+  "source_commit": "bf9d897387f39662c76205cd6c141b4f98f7e7b1",
+  "run_id": 47969493313,
+  "job_id": 147151665232,
+  "artifact_id": 16127647215,
+  "artifact_api_digest": "sha256:3b856c654a79a276a7a53e1ddf5dea743752d6f9da643f608fb410dcffe42c49",
+  "artifact_report_sha256": "316758726c4a64903bbd077073e0439aced087964230e2d5ec847518907a98b1",
+  "decision": "NO_PROMOTION: BTC 24h trend increment adjusted CI includes zero, all active models negative after costs; ETH no positive replication. 72h follow-through positive point estimates but CIs include zero and horizon diagnostic only. No blind claim.",
+  "report": {
+    "scope": "RETROSPECTIVE_NOT_BLIND",
+    "code_sha256": "95d34c5464a310bb48b05e60aea1389a4830a522970597de742f5b359cbdb25d",
+    "protocol_sha256": "dda9bc2f4143b648713ca83a389d7fc3fede9f6bdd1b49d7bb5227f85d412bd4",
+    "r3_sha256": "7cd397c46425b1cdeb6705a4de995760f66afc4a5b2cf93b384d023d83e4b27e",
+    "r5_sha256": "266d072dcd78faba37f4916f4c1b86d31a0f577a823ab89b9b020bc0b28bff2e",
+    "events_original": 128,
+    "selected_events": 115,
+    "train": 60,
+    "validation": 55,
+    "matched_controls": 102,
+    "requests": 446,
+    "price_rows": 34666,
+    "products": {
+      "BTC-USD": {
+        "horizons": {
+          "development": {
+            "4": {
+              "gross": {
+                "n": 60,
+                "mean": 0.0014631173725656846,
+                "median": 0.0005346899539451222,
+                "positive_fraction": 0.5166666666666667,
+                "ci95_month_cluster": [
+                  -0.004977176268659289,
+                  0.00871872919496377
+                ]
+              },
+              "signed_followthrough": {
+                "n": 60,
+                "mean": -0.00637022484397591,
+                "median": -0.002711425021455105,
+                "positive_fraction": 0.38333333333333336,
+                "ci95_month_cluster": [
+                  -0.012701382626785171,
+                  -0.0005270531121351862
+                ]
+              },
+              "mean_absolute_event": 0.0164422372436241,
+              "matched_n": 52,
+              "matched_abs_delta": {
+                "n": 52,
+                "mean": -0.0008141921161371874,
+                "median": 0.00030405497424346173,
+                "positive_fraction": 0.5,
+                "ci95_month_cluster": [
+                  -0.007794853683388214,
+                  0.006261998710206558
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 18,
+                  "mean_signed_followthrough": -0.005437250678600581
+                },
+                "sideways": {
+                  "n": 20,
+                  "mean_signed_followthrough": 0.00020688145516175037
+                },
+                "down": {
+                  "n": 22,
+                  "mean_signed_followthrough": -0.01311275488758996
+                }
+              },
+              "macro_fomc": {
+                "n": 15,
+                "rate_corr": 0.06400854277387136,
+                "equity_corr": 0.3352429039456132
+              }
+            },
+            "24": {
+              "gross": {
+                "n": 60,
+                "mean": -0.0009190083086040561,
+                "median": -0.000681562068662267,
+                "positive_fraction": 0.4666666666666667,
+                "ci95_month_cluster": [
+                  -0.014494620217757999,
+                  0.01235120659472111
+                ]
+              },
+              "signed_followthrough": {
+                "n": 60,
+                "mean": 0.003371051302443347,
+                "median": -0.0003715603700647496,
+                "positive_fraction": 0.4666666666666667,
+                "ci95_month_cluster": [
+                  -0.009754654430961612,
+                  0.01617103831376886
+                ]
+              },
+              "mean_absolute_event": 0.032714921417086866,
+              "matched_n": 52,
+              "matched_abs_delta": {
+                "n": 52,
+                "mean": 0.002306510423572379,
+                "median": -0.0011303687935872442,
+                "positive_fraction": 0.4807692307692308,
+                "ci95_month_cluster": [
+                  -0.007150556645060315,
+                  0.012725532517781435
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 18,
+                  "mean_signed_followthrough": 0.005700413095038042
+                },
+                "sideways": {
+                  "n": 20,
+                  "mean_signed_followthrough": 0.018019558172422522
+                },
+                "down": {
+                  "n": 22,
+                  "mean_signed_followthrough": -0.011851614591478836
+                }
+              },
+              "macro_fomc": {
+                "n": 15,
+                "rate_corr": 0.1511448831718663,
+                "equity_corr": 0.04659508324669598
+              }
+            },
+            "72": {
+              "gross": {
+                "n": 60,
+                "mean": -0.004709581079608516,
+                "median": -0.005249821455807158,
+                "positive_fraction": 0.48333333333333334,
+                "ci95_month_cluster": [
+                  -0.02323013503224078,
+                  0.014007002934959984
+                ]
+              },
+              "signed_followthrough": {
+                "n": 60,
+                "mean": 0.0044455188857163526,
+                "median": 0.008648841326294898,
+                "positive_fraction": 0.5833333333333334,
+                "ci95_month_cluster": [
+                  -0.011092535761657543,
+                  0.020428055542617746
+                ]
+              },
+              "mean_absolute_event": 0.05429085599896456,
+              "matched_n": 52,
+              "matched_abs_delta": {
+                "n": 52,
+                "mean": 0.004434025231848356,
+                "median": 0.007915013963885609,
+                "positive_fraction": 0.6153846153846154,
+                "ci95_month_cluster": [
+                  -0.013231233440708156,
+                  0.02389989203739373
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 18,
+                  "mean_signed_followthrough": -0.010792003432574113
+                },
+                "sideways": {
+                  "n": 20,
+                  "mean_signed_followthrough": 0.03940484398550922
+                },
+                "down": {
+                  "n": 22,
+                  "mean_signed_followthrough": -0.014868622035494055
+                }
+              },
+              "macro_fomc": {
+                "n": 15,
+                "rate_corr": -0.1501958402724604,
+                "equity_corr": 0.078931989749634
+              }
+            }
+          },
+          "validation": {
+            "4": {
+              "gross": {
+                "n": 55,
+                "mean": -0.001006771974741067,
+                "median": -0.0014856560590013057,
+                "positive_fraction": 0.4727272727272727,
+                "ci95_month_cluster": [
+                  -0.005027778072604422,
+                  0.003083229875963905
+                ]
+              },
+              "signed_followthrough": {
+                "n": 55,
+                "mean": 0.0027389299883778424,
+                "median": 0.0031778189868558737,
+                "positive_fraction": 0.6,
+                "ci95_month_cluster": [
+                  -0.002092408551926585,
+                  0.007382133060854519
+                ]
+              },
+              "mean_absolute_event": 0.014056776879293098,
+              "matched_n": 50,
+              "matched_abs_delta": {
+                "n": 50,
+                "mean": 0.003018645167983247,
+                "median": 0.0022976620356940924,
+                "positive_fraction": 0.6,
+                "ci95_month_cluster": [
+                  -0.002025844331111314,
+                  0.007702337743003049
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 22,
+                  "mean_signed_followthrough": 0.007845300220101199
+                },
+                "sideways": {
+                  "n": 27,
+                  "mean_signed_followthrough": 0.0017039888416098105
+                },
+                "down": {
+                  "n": 6,
+                  "mean_signed_followthrough": -0.011327192367484992
+                }
+              },
+              "macro_fomc": {
+                "n": 13,
+                "rate_corr": -0.12700437259872818,
+                "equity_corr": 0.3441978615215322
+              }
+            },
+            "24": {
+              "gross": {
+                "n": 55,
+                "mean": 0.0006541658991250567,
+                "median": 0.0034312877111097873,
+                "positive_fraction": 0.5454545454545454,
+                "ci95_month_cluster": [
+                  -0.0049165465533347955,
+                  0.006738137060942062
+                ]
+              },
+              "signed_followthrough": {
+                "n": 55,
+                "mean": 0.0008618635748003447,
+                "median": 0.0026514552014011983,
+                "positive_fraction": 0.5636363636363636,
+                "ci95_month_cluster": [
+                  -0.0046411307116699715,
+                  0.00638623101528039
+                ]
+              },
+              "mean_absolute_event": 0.017870274968378397,
+              "matched_n": 50,
+              "matched_abs_delta": {
+                "n": 50,
+                "mean": 0.0028649662624290317,
+                "median": -0.00044588701560444033,
+                "positive_fraction": 0.48,
+                "ci95_month_cluster": [
+                  -0.0042164340210318705,
+                  0.009621028730752048
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 22,
+                  "mean_signed_followthrough": 0.003838939855068123
+                },
+                "sideways": {
+                  "n": 27,
+                  "mean_signed_followthrough": 0.0003183978949582321
+                },
+                "down": {
+                  "n": 6,
+                  "mean_signed_followthrough": -0.007608487226892002
+                }
+              },
+              "macro_fomc": {
+                "n": 13,
+                "rate_corr": -0.63558841094451,
+                "equity_corr": 0.5727862174234083
+              }
+            },
+            "72": {
+              "gross": {
+                "n": 55,
+                "mean": 0.007924231439236814,
+                "median": 0.0028486255672932614,
+                "positive_fraction": 0.5454545454545454,
+                "ci95_month_cluster": [
+                  -0.002530276177599119,
+                  0.01971583229035666
+                ]
+              },
+              "signed_followthrough": {
+                "n": 55,
+                "mean": 0.007407906669929741,
+                "median": 0.006105336127372407,
+                "positive_fraction": 0.6,
+                "ci95_month_cluster": [
+                  -0.0040125305632172995,
+                  0.019116477507465444
+                ]
+              },
+              "mean_absolute_event": 0.03212806427515567,
+              "matched_n": 50,
+              "matched_abs_delta": {
+                "n": 50,
+                "mean": -0.0014449512391458575,
+                "median": -0.0009167836117780492,
+                "positive_fraction": 0.46,
+                "ci95_month_cluster": [
+                  -0.011051379810510976,
+                  0.007985686390734355
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 22,
+                  "mean_signed_followthrough": 0.010172962390244981
+                },
+                "sideways": {
+                  "n": 27,
+                  "mean_signed_followthrough": 0.0005135456565401063
+                },
+                "down": {
+                  "n": 6,
+                  "mean_signed_followthrough": 0.028293993589027216
+                }
+              },
+              "macro_fomc": {
+                "n": 13,
+                "rate_corr": -0.36677270278549134,
+                "equity_corr": 0.3250038233987735
+              }
+            }
+          }
+        },
+        "models_24h": {
+          "return": {
+            "models": {
+              "intercept": {
+                "mean": [],
+                "sd": [],
+                "coef": [],
+                "intercept": -0.0009190083086040561
+              },
+              "price_event": {
+                "mean": [
+                  0.4,
+                  0.35,
+                  -0.0008675204737109421,
+                  -5.616600944677157,
+                  1.334523128880448,
+                  0.9327398136658327
+                ],
+                "sd": [
+                  0.49403218175557095,
+                  0.4809947319913076,
+                  0.019007684224296228,
+                  0.4990135745653047,
+                  0.7306855851783193,
+                  0.6689017856544404
+                ],
+                "coef": [
+                  0.003579261179241746,
+                  0.004967971397434192,
+                  0.0007635358011216248,
+                  0.008368213357577073,
+                  0.01254372831738074,
+                  -0.014336015238030098
+                ],
+                "intercept": -0.0009190083086040561
+              },
+              "trend_interaction": {
+                "mean": [
+                  0.4,
+                  0.35,
+                  -0.0008675204737109421,
+                  -5.616600944677157,
+                  1.334523128880448,
+                  0.9327398136658327,
+                  -0.0112469299832472,
+                  0.0009385394544244223
+                ],
+                "sd": [
+                  0.49403218175557095,
+                  0.4809947319913076,
+                  0.019007684224296228,
+                  0.4990135745653047,
+                  0.7306855851783193,
+                  0.6689017856544404,
+                  0.23009150330294928,
+                  0.003936937171256546
+                ],
+                "coef": [
+                  0.0021517974329591637,
+                  0.004170649070536312,
+                  0.0014437752035305587,
+                  0.00815747163388,
+                  0.015245081576681373,
+                  -0.013561786060824012,
+                  0.009913642567258595,
+                  0.0035018078276917814
+                ],
+                "intercept": -0.0009190083086040561
+              }
+            },
+            "mse": {
+              "intercept": 0.0005536361196855157,
+              "price_event": 0.0011964659298156436,
+              "trend_interaction": 0.0011733489459161168
+            },
+            "trend_increment_relative": 0.0193210548862756,
+            "trend_increment_adjusted_ci": [
+              -0.00009444984722476081,
+              0.0001513587272497123
+            ],
+            "economics": {
+              "base": {
+                "intercept": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                },
+                "price_event": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                },
+                "trend_interaction": {
+                  "mean_per_event": -0.0010419599471739396,
+                  "mean_per_trade": -0.01432694927364167,
+                  "trades": 4,
+                  "winning_trades": 1,
+                  "ci95_month_cluster": [
+                    -0.003063386199607693,
+                    0.0002421503927334857
+                  ],
+                  "year_mean": {
+                    "2023": -0.0018486339479208845,
+                    "2024": -0.0002640957321679571
+                  },
+                  "cumulative_nonoverlap_net": -0.057023548165975324,
+                  "increment_vs_price": -0.0010419599471739396,
+                  "increment_ci95": [
+                    -0.003063386199607693,
+                    0.0002421503927334857
+                  ]
+                },
+                "momentum": {
+                  "mean_per_event": -0.004352364546206549,
+                  "mean_per_trade": -0.007979335001378674,
+                  "trades": 30,
+                  "winning_trades": 7,
+                  "ci95_month_cluster": [
+                    -0.00745817114315889,
+                    -0.0012094868180843764
+                  ],
+                  "year_mean": {
+                    "2023": -0.0063649929441507115,
+                    "2024": -0.0024116157339032496
+                  },
+                  "cumulative_nonoverlap_net": -0.218364062117964
+                },
+                "reversal": {
+                  "mean_per_event": -0.004355616622899434,
+                  "mean_per_trade": -0.009582356570378753,
+                  "trades": 25,
+                  "winning_trades": 8,
+                  "ci95_month_cluster": [
+                    -0.008976129628338592,
+                    0.0005792965379185883
+                  ],
+                  "year_mean": {
+                    "2023": -0.001913258322278638,
+                    "2024": -0.006710747841355201
+                  },
+                  "cumulative_nonoverlap_net": -0.22109804317026038
+                },
+                "always": {
+                  "mean_per_event": -0.008707981169105983,
+                  "mean_per_trade": -0.008707981169105983,
+                  "trades": 55,
+                  "winning_trades": 15,
+                  "ci95_month_cluster": [
+                    -0.01422657388726396,
+                    -0.0026809318037665877
+                  ],
+                  "year_mean": {
+                    "2023": -0.00827825126642935,
+                    "2024": -0.00912236357525845
+                  },
+                  "cumulative_nonoverlap_net": -0.39118223845523326
+                },
+                "cash": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                }
+              },
+              "adverse": {
+                "intercept": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                },
+                "price_event": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                },
+                "trend_interaction": {
+                  "mean_per_event": -0.00022587199478890147,
+                  "mean_per_trade": -0.00621147985669479,
+                  "trades": 2,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    -0.0006109652318060449,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": -0.00044367713262105646
+                  },
+                  "cumulative_nonoverlap_net": -0.012396292650003304,
+                  "increment_vs_price": -0.00022587199478890147,
+                  "increment_ci95": [
+                    -0.0006109652318060449,
+                    0
+                  ]
+                },
+                "momentum": {
+                  "mean_per_event": -0.009415153612155957,
+                  "mean_per_trade": -0.017261114955619255,
+                  "trades": 30,
+                  "winning_trades": 4,
+                  "ci95_month_cluster": [
+                    -0.012944369852207815,
+                    -0.00595827330810446
+                  ],
+                  "year_mean": {
+                    "2023": -0.012196529942407053,
+                    "2024": -0.0067331121508424
+                  },
+                  "cumulative_nonoverlap_net": -0.4104411511031222
+                },
+                "reversal": {
+                  "mean_per_event": -0.008567789978419385,
+                  "mean_per_trade": -0.018849137952522646,
+                  "trades": 25,
+                  "winning_trades": 5,
+                  "ci95_month_cluster": [
+                    -0.013777104432082375,
+                    -0.003300247073023824
+                  ],
+                  "year_mean": {
+                    "2023": -0.005360704486729371,
+                    "2024": -0.01166033670254904
+                  },
+                  "cumulative_nonoverlap_net": -0.3842302773182855
+                },
+                "always": {
+                  "mean_per_event": -0.01798294359057534,
+                  "mean_per_trade": -0.01798294359057534,
+                  "trades": 55,
+                  "winning_trades": 9,
+                  "ci95_month_cluster": [
+                    -0.023449901937520768,
+                    -0.012012285939598619
+                  ],
+                  "year_mean": {
+                    "2023": -0.017557234429136422,
+                    "2024": -0.01839344885339144
+                  },
+                  "cumulative_nonoverlap_net": -0.6369675111102187
+                },
+                "cash": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                }
+              }
+            }
+          },
+          "abs_return": {
+            "models": {
+              "intercept": {
+                "mean": [],
+                "sd": [],
+                "coef": [],
+                "intercept": 0.032714921417086866
+              },
+              "price_event": {
+                "mean": [
+                  0.4,
+                  0.35,
+                  -0.0008675204737109421,
+                  -5.616600944677157,
+                  1.334523128880448,
+                  0.9327398136658327
+                ],
+                "sd": [
+                  0.49403218175557095,
+                  0.4809947319913076,
+                  0.019007684224296228,
+                  0.4990135745653047,
+                  0.7306855851783193,
+                  0.6689017856544404
+                ],
+                "coef": [
+                  0.0015582968153959155,
+                  -0.000807808815345819,
+                  -0.0016773253324119716,
+                  0.000259680087635898,
+                  -0.006598618025031345,
+                  0.00044969847551271753
+                ],
+                "intercept": 0.032714921417086866
+              },
+              "trend_interaction": {
+                "mean": [
+                  0.4,
+                  0.35,
+                  -0.0008675204737109421,
+                  -5.616600944677157,
+                  1.334523128880448,
+                  0.9327398136658327,
+                  -0.0112469299832472,
+                  0.0009385394544244223
+                ],
+                "sd": [
+                  0.49403218175557095,
+                  0.4809947319913076,
+                  0.019007684224296228,
+                  0.4990135745653047,
+                  0.7306855851783193,
+                  0.6689017856544404,
+                  0.23009150330294928,
+                  0.003936937171256546
+                ],
+                "coef": [
+                  0.001825344218449892,
+                  -0.00040322284835313986,
+                  0.000226446819411297,
+                  -0.00018609761182793562,
+                  -0.0072755944379737526,
+                  0.0004895729582981714,
+                  -0.0008019451979568446,
+                  0.0032525986851144792
+                ],
+                "intercept": 0.032714921417086866
+              }
+            },
+            "mse": {
+              "intercept": 0.00045260597636293096,
+              "price_event": 0.0005786126527603453,
+              "trend_interaction": 0.0005953035394041243
+            },
+            "trend_increment_relative": -0.02884639069704565,
+            "trend_increment_adjusted_ci": [
+              -0.00003692718477956114,
+              0.000005092931268006627
+            ]
+          }
+        }
+      },
+      "ETH-USD": {
+        "horizons": {
+          "development": {
+            "4": {
+              "gross": {
+                "n": 60,
+                "mean": 0.0003084731894424782,
+                "median": 0.005158156533980329,
+                "positive_fraction": 0.5833333333333334,
+                "ci95_month_cluster": [
+                  -0.007308396030350455,
+                  0.00811319521937798
+                ]
+              },
+              "signed_followthrough": {
+                "n": 60,
+                "mean": -0.005654552596349309,
+                "median": -0.004607436972732137,
+                "positive_fraction": 0.45,
+                "ci95_month_cluster": [
+                  -0.012082588421296453,
+                  0.0008152119932653753
+                ]
+              },
+              "mean_absolute_event": 0.019748728373662667,
+              "matched_n": 52,
+              "matched_abs_delta": {
+                "n": 52,
+                "mean": 0.0014082028263410185,
+                "median": 0.0012327152972370081,
+                "positive_fraction": 0.5384615384615384,
+                "ci95_month_cluster": [
+                  -0.005443837531784907,
+                  0.00817324511512606
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 23,
+                  "mean_signed_followthrough": -0.0008151871302074751
+                },
+                "sideways": {
+                  "n": 11,
+                  "mean_signed_followthrough": -0.01243036665348181
+                },
+                "down": {
+                  "n": 26,
+                  "mean_signed_followthrough": -0.007068839176841795
+                }
+              },
+              "macro_fomc": {
+                "n": 15,
+                "rate_corr": 0.019271443900398453,
+                "equity_corr": 0.41874467299545426
+              }
+            },
+            "24": {
+              "gross": {
+                "n": 60,
+                "mean": 0.001192422715215476,
+                "median": -0.00142444534197822,
+                "positive_fraction": 0.4666666666666667,
+                "ci95_month_cluster": [
+                  -0.014729331763019726,
+                  0.016188977667639402
+                ]
+              },
+              "signed_followthrough": {
+                "n": 60,
+                "mean": 0.00040956543458372147,
+                "median": -0.003275824193844701,
+                "positive_fraction": 0.4666666666666667,
+                "ci95_month_cluster": [
+                  -0.014394104627265605,
+                  0.015104653577322796
+                ]
+              },
+              "mean_absolute_event": 0.04053006352641095,
+              "matched_n": 52,
+              "matched_abs_delta": {
+                "n": 52,
+                "mean": 0.0016737499325120142,
+                "median": -0.006964324754932638,
+                "positive_fraction": 0.40384615384615385,
+                "ci95_month_cluster": [
+                  -0.010902844506539175,
+                  0.014887983544315942
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 23,
+                  "mean_signed_followthrough": 0.00855024013068607
+                },
+                "sideways": {
+                  "n": 11,
+                  "mean_signed_followthrough": -0.02801439952311302
+                },
+                "down": {
+                  "n": 26,
+                  "mean_signed_followthrough": 0.005233722993211036
+                }
+              },
+              "macro_fomc": {
+                "n": 15,
+                "rate_corr": 0.08686941198855513,
+                "equity_corr": 0.15705450090130166
+              }
+            },
+            "72": {
+              "gross": {
+                "n": 60,
+                "mean": 0.0031339411500643584,
+                "median": -0.005873868017341188,
+                "positive_fraction": 0.48333333333333334,
+                "ci95_month_cluster": [
+                  -0.020886324230720385,
+                  0.025284367419549637
+                ]
+              },
+              "signed_followthrough": {
+                "n": 60,
+                "mean": 0.007837972977860413,
+                "median": 0.008275550753407912,
+                "positive_fraction": 0.55,
+                "ci95_month_cluster": [
+                  -0.013083477016513214,
+                  0.0306712266691581
+                ]
+              },
+              "mean_absolute_event": 0.07088939690182744,
+              "matched_n": 52,
+              "matched_abs_delta": {
+                "n": 52,
+                "mean": -0.0009948913036472782,
+                "median": 0.010201332661424978,
+                "positive_fraction": 0.5384615384615384,
+                "ci95_month_cluster": [
+                  -0.02190360221632247,
+                  0.02208708134959586
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 23,
+                  "mean_signed_followthrough": 0.02102576526687488
+                },
+                "sideways": {
+                  "n": 11,
+                  "mean_signed_followthrough": -0.046749645990804486
+                },
+                "down": {
+                  "n": 26,
+                  "mean_signed_followthrough": 0.0192666109012443
+                }
+              },
+              "macro_fomc": {
+                "n": 15,
+                "rate_corr": -0.06378158753086427,
+                "equity_corr": 0.04848648350773636
+              }
+            }
+          },
+          "validation": {
+            "4": {
+              "gross": {
+                "n": 55,
+                "mean": -0.0008432187332145791,
+                "median": -0.00028580672993971934,
+                "positive_fraction": 0.4909090909090909,
+                "ci95_month_cluster": [
+                  -0.004589524203682018,
+                  0.0031614888735926904
+                ]
+              },
+              "signed_followthrough": {
+                "n": 55,
+                "mean": 0.0006915215873199584,
+                "median": -0.00028580672993971934,
+                "positive_fraction": 0.4909090909090909,
+                "ci95_month_cluster": [
+                  -0.004127140398263828,
+                  0.005556652060276672
+                ]
+              },
+              "mean_absolute_event": 0.01297820831138341,
+              "matched_n": 50,
+              "matched_abs_delta": {
+                "n": 50,
+                "mean": -0.0004154227581212422,
+                "median": 0.0009504917292004755,
+                "positive_fraction": 0.56,
+                "ci95_month_cluster": [
+                  -0.005313648285955751,
+                  0.004291413054043089
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 15,
+                  "mean_signed_followthrough": 0.004207869154437856
+                },
+                "sideways": {
+                  "n": 32,
+                  "mean_signed_followthrough": -0.00029362213813526397
+                },
+                "down": {
+                  "n": 8,
+                  "mean_signed_followthrough": -0.001961055199205211
+                }
+              },
+              "macro_fomc": {
+                "n": 13,
+                "rate_corr": -0.2674222709401771,
+                "equity_corr": 0.5320607718447503
+              }
+            },
+            "24": {
+              "gross": {
+                "n": 55,
+                "mean": 0.00023916109150323516,
+                "median": 0.0014962593516210099,
+                "positive_fraction": 0.509090909090909,
+                "ci95_month_cluster": [
+                  -0.006227419566228041,
+                  0.007175478698478153
+                ]
+              },
+              "signed_followthrough": {
+                "n": 55,
+                "mean": -0.0019433971103311515,
+                "median": -0.004930102465595332,
+                "positive_fraction": 0.36363636363636365,
+                "ci95_month_cluster": [
+                  -0.009493999847013783,
+                  0.006888179957635423
+                ]
+              },
+              "mean_absolute_event": 0.021143315597113858,
+              "matched_n": 50,
+              "matched_abs_delta": {
+                "n": 50,
+                "mean": 0.002130660516829839,
+                "median": 0.0048674076385226694,
+                "positive_fraction": 0.56,
+                "ci95_month_cluster": [
+                  -0.004377931907098437,
+                  0.00894068969795813
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 15,
+                  "mean_signed_followthrough": 0.010078295620641628
+                },
+                "sideways": {
+                  "n": 32,
+                  "mean_signed_followthrough": -0.009252814259554855
+                },
+                "down": {
+                  "n": 8,
+                  "mean_signed_followthrough": 0.004753597615989702
+                }
+              },
+              "macro_fomc": {
+                "n": 13,
+                "rate_corr": -0.6943794313592586,
+                "equity_corr": 0.6822994916154487
+              }
+            },
+            "72": {
+              "gross": {
+                "n": 55,
+                "mean": 0.007944201177006551,
+                "median": 0.0009274459781987154,
+                "positive_fraction": 0.5272727272727272,
+                "ci95_month_cluster": [
+                  -0.004191594596962615,
+                  0.02155764639208603
+                ]
+              },
+              "signed_followthrough": {
+                "n": 55,
+                "mean": 0.010036237110786623,
+                "median": 0.002398639103409206,
+                "positive_fraction": 0.5636363636363636,
+                "ci95_month_cluster": [
+                  -0.0033214559044564417,
+                  0.022719892659047756
+                ]
+              },
+              "mean_absolute_event": 0.039224370318282215,
+              "matched_n": 50,
+              "matched_abs_delta": {
+                "n": 50,
+                "mean": 0.00353627035176326,
+                "median": -0.0005881356644756863,
+                "positive_fraction": 0.48,
+                "ci95_month_cluster": [
+                  -0.005428362151122185,
+                  0.013033265255190277
+                ]
+              },
+              "regime": {
+                "up": {
+                  "n": 15,
+                  "mean_signed_followthrough": 0.01939233991266797
+                },
+                "sideways": {
+                  "n": 32,
+                  "mean_signed_followthrough": -0.000248222432775818
+                },
+                "down": {
+                  "n": 8,
+                  "mean_signed_followthrough": 0.033631382531508866
+                }
+              },
+              "macro_fomc": {
+                "n": 13,
+                "rate_corr": -0.4805243095566148,
+                "equity_corr": 0.4906305827654735
+              }
+            }
+          }
+        },
+        "models_24h": {
+          "return": {
+            "models": {
+              "intercept": {
+                "mean": [],
+                "sd": [],
+                "coef": [],
+                "intercept": 0.001192422715215476
+              },
+              "price_event": {
+                "mean": [
+                  0.4,
+                  0.35,
+                  -0.0007829100903773112,
+                  -5.420369080743402,
+                  1.3245718142005436,
+                  0.9458195071232197
+                ],
+                "sd": [
+                  0.49403218175557095,
+                  0.4809947319913076,
+                  0.024331958679919802,
+                  0.4847126994033514,
+                  0.6742846410062074,
+                  0.7253335521780742
+                ],
+                "coef": [
+                  -0.0003129716303163759,
+                  0.003881730156322971,
+                  0.0004740814459727547,
+                  0.003998243338129038,
+                  0.016920904692288928,
+                  -0.02695803914063495
+                ],
+                "intercept": 0.001192422715215476
+              },
+              "trend_interaction": {
+                "mean": [
+                  0.4,
+                  0.35,
+                  -0.0007829100903773112,
+                  -5.420369080743402,
+                  1.3245718142005436,
+                  0.9458195071232197,
+                  0.02087743558566835,
+                  0.002701697946890668
+                ],
+                "sd": [
+                  0.49403218175557095,
+                  0.4809947319913076,
+                  0.024331958679919802,
+                  0.4847126994033514,
+                  0.6742846410062074,
+                  0.7253335521780742,
+                  0.3141633997337086,
+                  0.0067026982534055595
+                ],
+                "coef": [
+                  -0.00034385014603587874,
+                  0.003959329212208106,
+                  0.0004075388167988798,
+                  0.003958471226449798,
+                  0.01686270532779989,
+                  -0.026478370794573745,
+                  0.0014286160029861788,
+                  0.0005714114989710091
+                ],
+                "intercept": 0.001192422715215476
+              }
+            },
+            "mse": {
+              "intercept": 0.0008231546833292014,
+              "price_event": 0.0016746077485297007,
+              "trend_interaction": 0.0016621906025526582
+            },
+            "trend_increment_relative": 0.007414957913544085,
+            "trend_increment_adjusted_ci": [
+              -0.0000029404524248202297,
+              0.000029748860694481703
+            ],
+            "economics": {
+              "base": {
+                "intercept": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                },
+                "price_event": {
+                  "mean_per_event": -0.00048772527457645597,
+                  "mean_per_trade": -0.00670622252542627,
+                  "trades": 4,
+                  "winning_trades": 2,
+                  "ci95_month_cluster": [
+                    -0.001612617136868337,
+                    0.0004820006008856444
+                  ],
+                  "year_mean": {
+                    "2023": 0.00002153915411393812,
+                    "2024": -0.000978801687956479
+                  },
+                  "cumulative_nonoverlap_net": -0.026933047031662216
+                },
+                "trend_interaction": {
+                  "mean_per_event": -0.00048772527457645597,
+                  "mean_per_trade": -0.00670622252542627,
+                  "trades": 4,
+                  "winning_trades": 2,
+                  "ci95_month_cluster": [
+                    -0.001612617136868337,
+                    0.0004820006008856444
+                  ],
+                  "year_mean": {
+                    "2023": 0.00002153915411393812,
+                    "2024": -0.000978801687956479
+                  },
+                  "cumulative_nonoverlap_net": -0.026933047031662216,
+                  "increment_vs_price": 0,
+                  "increment_ci95": [
+                    0,
+                    0
+                  ]
+                },
+                "momentum": {
+                  "mean_per_event": -0.006457761575365461,
+                  "mean_per_trade": -0.010762935958942435,
+                  "trades": 33,
+                  "winning_trades": 8,
+                  "ci95_month_cluster": [
+                    -0.011077223918020204,
+                    -0.0011636790636931093
+                  ],
+                  "year_mean": {
+                    "2023": -0.008669242654278741,
+                    "2024": -0.004325261963556227
+                  },
+                  "cumulative_nonoverlap_net": -0.30777372057581653
+                },
+                "reversal": {
+                  "mean_per_event": -0.0026613416053121288,
+                  "mean_per_trade": -0.0066533540132803215,
+                  "trades": 22,
+                  "winning_trades": 12,
+                  "ci95_month_cluster": [
+                    -0.008054596159509342,
+                    0.0025919044364581425
+                  ],
+                  "year_mean": {
+                    "2023": 0.001821345900096667,
+                    "2024": -0.006983933128384896
+                  },
+                  "cumulative_nonoverlap_net": -0.1468320602627775
+                },
+                "always": {
+                  "mean_per_event": -0.009119103180677591,
+                  "mean_per_trade": -0.009119103180677591,
+                  "trades": 55,
+                  "winning_trades": 20,
+                  "ci95_month_cluster": [
+                    -0.015525182337281495,
+                    -0.002247681946257214
+                  ],
+                  "year_mean": {
+                    "2023": -0.0068478967541820744,
+                    "2024": -0.011309195091941124
+                  },
+                  "cumulative_nonoverlap_net": -0.4094147313517066
+                },
+                "cash": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                }
+              },
+              "adverse": {
+                "intercept": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                },
+                "price_event": {
+                  "mean_per_event": -0.000571258289205527,
+                  "mean_per_trade": -0.03141920590630398,
+                  "trades": 1,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    -0.00174551143923911,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": -0.0011221144966537136
+                  },
+                  "cumulative_nonoverlap_net": -0.03141920590630398
+                },
+                "trend_interaction": {
+                  "mean_per_event": -0.000571258289205527,
+                  "mean_per_trade": -0.03141920590630398,
+                  "trades": 1,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    -0.00174551143923911,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": -0.0011221144966537136
+                  },
+                  "cumulative_nonoverlap_net": -0.03141920590630398,
+                  "increment_vs_price": 0,
+                  "increment_ci95": [
+                    0,
+                    0
+                  ]
+                },
+                "momentum": {
+                  "mean_per_event": -0.012011202793863173,
+                  "mean_per_trade": -0.020018671323105287,
+                  "trades": 33,
+                  "winning_trades": 5,
+                  "ci95_month_cluster": [
+                    -0.01714923526916442,
+                    -0.0063066349362040424
+                  ],
+                  "year_mean": {
+                    "2023": -0.015172289572241811,
+                    "2024": -0.0089630119718552
+                  },
+                  "cumulative_nonoverlap_net": -0.49239839088831494
+                },
+                "reversal": {
+                  "mean_per_event": -0.006379016170627541,
+                  "mean_per_trade": -0.015947540426568853,
+                  "trades": 22,
+                  "winning_trades": 6,
+                  "ci95_month_cluster": [
+                    -0.011933562346445624,
+                    -0.0011203123903313406
+                  ],
+                  "year_mean": {
+                    "2023": -0.0009679733681141283,
+                    "2024": -0.011596807444479761
+                  },
+                  "cumulative_nonoverlap_net": -0.3062263534392423
+                },
+                "always": {
+                  "mean_per_event": -0.018390218964490713,
+                  "mean_per_trade": -0.018390218964490716,
+                  "trades": 55,
+                  "winning_trades": 11,
+                  "ci95_month_cluster": [
+                    -0.024736360037948806,
+                    -0.01158308975756645
+                  ],
+                  "year_mean": {
+                    "2023": -0.016140262940355938,
+                    "2024": -0.020559819416334963
+                  },
+                  "cumulative_nonoverlap_net": -0.647839380646478
+                },
+                "cash": {
+                  "mean_per_event": 0,
+                  "mean_per_trade": null,
+                  "trades": 0,
+                  "winning_trades": 0,
+                  "ci95_month_cluster": [
+                    0,
+                    0
+                  ],
+                  "year_mean": {
+                    "2023": 0,
+                    "2024": 0
+                  },
+                  "cumulative_nonoverlap_net": 0
+                }
+              }
+            }
+          },
+          "abs_return": {
+            "models": {
+              "intercept": {
+                "mean": [],
+                "sd": [],
+                "coef": [],
+                "intercept": 0.04053006352641095
+              },
+              "price_event": {
+                "mean": [
+                  0.4,
+                  0.35,
+                  -0.0007829100903773112,
+                  -5.420369080743402,
+                  1.3245718142005436,
+                  0.9458195071232197
+                ],
+                "sd": [
+                  0.49403218175557095,
+                  0.4809947319913076,
+                  0.024331958679919802,
+                  0.4847126994033514,
+                  0.6742846410062074,
+                  0.7253335521780742
+                ],
+                "coef": [
+                  0.002729804703044872,
+                  -0.002323671044466729,
+                  -0.007991529370043843,
+                  0.001821871526861247,
+                  -0.00779033199824498,
+                  0.0009801443068621605
+                ],
+                "intercept": 0.04053006352641095
+              },
+              "trend_interaction": {
+                "mean": [
+                  0.4,
+                  0.35,
+                  -0.0007829100903773112,
+                  -5.420369080743402,
+                  1.3245718142005436,
+                  0.9458195071232197,
+                  0.02087743558566835,
+                  0.002701697946890668
+                ],
+                "sd": [
+                  0.49403218175557095,
+                  0.4809947319913076,
+                  0.024331958679919802,
+                  0.4847126994033514,
+                  0.6742846410062074,
+                  0.7253335521780742,
+                  0.3141633997337086,
+                  0.0067026982534055595
+                ],
+                "coef": [
+                  0.003564672439342624,
+                  -0.0012562019038099524,
+                  -0.004720473581106633,
+                  0.0006293744091043134,
+                  -0.010036639249890218,
+                  0.0019350309658751922,
+                  0.00002865289865494787,
+                  0.00712248312148249
+                ],
+                "intercept": 0.04053006352641095
+              }
+            },
+            "mse": {
+              "intercept": 0.0007511093744685948,
+              "price_event": 0.0007849040491136434,
+              "trend_interaction": 0.000834163836928136
+            },
+            "trend_increment_relative": -0.062758993115298,
+            "trend_increment_adjusted_ci": [
+              -0.00009984511941798335,
+              -0.0000025163332731993126
+            ]
+          }
+        }
+      }
+    },
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "same historical validation reused, not blind",
+      "scheduled event and historical feature availability not independently attested",
+      "hourly open proxy, no spread/depth measurements; costs hypothetical",
+      "72h overlap exclusions depend only on fixed event schedule, may change event composition",
+      "matched controls exclude only listed releases; other news and different market regimes possible",
+      "4h/72h diagnostics only; no post-hoc horizon promotion",
+      "macro association descriptive, sparse FOMC sample; no causal identification",
+      "raw response bytes not retained"
+    ]
+  }
+}
