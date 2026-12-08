@@ -1,0 +1,293 @@
+{
+  "source_commit": "432f08616bc706b10d403829bd8a4dbf24e94ce4",
+  "run_id": 47983924722,
+  "job_id": 147199603564,
+  "artifact_id": 16133279951,
+  "artifact_api_digest": "sha256:1455082d04cd911c33ad3812416a2da57b67f42893de37b46fe31d32a151e31a",
+  "artifact_report_sha256": "5b30a2ab8b04f8a5b0d70d340df65e6a5d99d3c83a1e62204fb563d55fe65641",
+  "decision": "RISK_RESEARCH_CANDIDATE: BTC both preregistered QLIKE comparisons pass adjusted interval and both-year gates; ETH secondary corroborates. Absolute calibration poor, 90% bands overcover. No executable risk strategy or alpha. Reused retrospective sample, not blind.",
+  "report": {
+    "scope": "RETROSPECTIVE_RISK_ONLY_NOT_BLIND",
+    "source_sha256": "7cd397c46425b1cdeb6705a4de995760f66afc4a5b2cf93b384d023d83e4b27e",
+    "protocol_sha256": "7d2991e74965205749df12b6af0c6bba8d985e2a4f5098bbb37f042445fbe4b4",
+    "code_sha256": "3fdcba595961db5fdb1a4f0defb4e450d0ec46b122b944e0ac61891cdffb4c5f",
+    "events_original": 128,
+    "unique_pairs": 126,
+    "products": {
+      "BTC-USD": {
+        "train_n": 62,
+        "validation_n": 64,
+        "fit": {
+          "pooled": 0.00031041535294681183,
+          "control": 0.00010271894098373645,
+          "type": {
+            "CPI": {
+              "variance": 0.0008301732643715079,
+              "prevol_median": 0.003490429052368362,
+              "mean_multiplier": 1.2038731827442437,
+              "n": 22
+            },
+            "NFP": {
+              "variance": 0.00022589531027177918,
+              "prevol_median": 0.0027183724948767665,
+              "mean_multiplier": 1.2115108755924506,
+              "n": 24
+            },
+            "FOMC": {
+              "variance": 0.0005176568301003386,
+              "prevol_median": 0.0043906066646489895,
+              "mean_multiplier": 1.170693482190169,
+              "n": 16
+            }
+          }
+        },
+        "models": {
+          "pooled": {
+            "qlike": -7.7840584708124565,
+            "variance_mse": 1.194755738118962e-7,
+            "variance_calibration_actual_over_forecast": 0.2935408382527663,
+            "event_calibration": 0.5137595720047717,
+            "control_calibration": 0.07332210450076088,
+            "tail90_development_multiplier": 1.5854663566880944,
+            "tail90_validation_coverage": 0.984375,
+            "tail90_pinball": 0.0024188835485625545,
+            "risk_allocation_proxy": {
+              "development_static_weight": 0.5752460829591997,
+              "validation_mean_weight": 0.5752460829591997,
+              "exposed_rms": 0.005491102261003926,
+              "static_development_weight_rms": 0.005491102261003926,
+              "same_realized_weight_rms": 0.005491102261003926,
+              "relative_squared_risk_vs_same_realized_weight": 0
+            }
+          },
+          "calendar": {
+            "qlike": -8.163956996656873,
+            "variance_mse": 1.5618351513026316e-7,
+            "variance_calibration_actual_over_forecast": 0.29011636429133525,
+            "event_calibration": 0.30351492509013567,
+            "control_calibration": 0.22157848133393784,
+            "tail90_development_multiplier": 1.6682190140908177,
+            "tail90_validation_coverage": 0.984375,
+            "tail90_pinball": 0.0021817500617623354,
+            "risk_allocation_proxy": {
+              "development_static_weight": 0.7504015951220908,
+              "validation_mean_weight": 0.7480727249425151,
+              "exposed_rms": 0.005342051433381369,
+              "static_development_weight_rms": 0.007163076842590376,
+              "same_realized_weight_rms": 0.007140846244786271,
+              "relative_squared_risk_vs_same_realized_weight": -0.4403496674882541
+            }
+          },
+          "prevol": {
+            "qlike": -8.427092572324607,
+            "variance_mse": 6.122134551443663e-8,
+            "variance_calibration_actual_over_forecast": 0.4985869416696653,
+            "event_calibration": 0.6068625962395306,
+            "control_calibration": 0.22157848133393784,
+            "tail90_development_multiplier": 1.6642909928362144,
+            "tail90_validation_coverage": 0.984375,
+            "tail90_pinball": 0.0016601062134241425,
+            "risk_allocation_proxy": {
+              "development_static_weight": 0.7703860794084597,
+              "validation_mean_weight": 0.850701102063997,
+              "exposed_rms": 0.006210496703427598,
+              "static_development_weight_rms": 0.007353841890976914,
+              "same_realized_weight_rms": 0.008120501613764947,
+              "relative_squared_risk_vs_same_realized_weight": -0.41509281375457374
+            }
+          }
+        },
+        "comparisons": {
+          "calendar": {
+            "vs": "pooled",
+            "mean_qlike_improvement": 0.37989852584441636,
+            "adjusted_ci": [
+              0.2968111610188527,
+              0.4986537107180641
+            ],
+            "year_improvements": {
+              "2023": 0.4083967776719729,
+              "2024": 0.3514002740168598
+            },
+            "candidate_gate": true
+          },
+          "prevol": {
+            "vs": "calendar",
+            "mean_qlike_improvement": 0.26313557566773427,
+            "adjusted_ci": [
+              0.16600418722833005,
+              0.35579298635173073
+            ],
+            "year_improvements": {
+              "2023": 0.3741141054009206,
+              "2024": 0.15215704593454799
+            },
+            "candidate_gate": true
+          }
+        },
+        "event_types": {
+          "CPI": {
+            "n": 24,
+            "event_rms": 0.015007173439365794,
+            "control_rms": 0.004207335618457857,
+            "calendar_forecast_rms": 0.028812727471926498
+          },
+          "NFP": {
+            "n": 24,
+            "event_rms": 0.00966515145042386,
+            "control_rms": 0.003858194441899268,
+            "calendar_forecast_rms": 0.015029814046480388
+          },
+          "FOMC": {
+            "n": 16,
+            "event_rms": 0.012647917800824051,
+            "control_rms": 0.006493090308386061,
+            "calendar_forecast_rms": 0.022752073094563025
+          }
+        }
+      },
+      "ETH-USD": {
+        "train_n": 62,
+        "validation_n": 64,
+        "fit": {
+          "pooled": 0.0005151932887275874,
+          "control": 0.00014442936163109064,
+          "type": {
+            "CPI": {
+              "variance": 0.001452483405794926,
+              "prevol_median": 0.004123597083942856,
+              "mean_multiplier": 1.1788561165229416,
+              "n": 22
+            },
+            "NFP": {
+              "variance": 0.00041694428809609216,
+              "prevol_median": 0.0037041483195991492,
+              "mean_multiplier": 1.095999991409868,
+              "n": 24
+            },
+            "FOMC": {
+              "variance": 0.0008031500486645214,
+              "prevol_median": 0.006131930117387111,
+              "mean_multiplier": 1.064913186629876,
+              "n": 16
+            }
+          }
+        },
+        "models": {
+          "pooled": {
+            "qlike": -7.392373671916123,
+            "variance_mse": 2.1938637314718085e-7,
+            "variance_calibration_actual_over_forecast": 0.17859473788092103,
+            "event_calibration": 0.3074212157932486,
+            "control_calibration": 0.04976825996859345,
+            "tail90_development_multiplier": 1.5191714729363666,
+            "tail90_validation_coverage": 0.9921875,
+            "tail90_pinball": 0.0028118034456450234,
+            "risk_allocation_proxy": {
+              "development_static_weight": 0.5294715721459904,
+              "validation_mean_weight": 0.5294715721459904,
+              "exposed_rms": 0.0050788112765501915,
+              "static_development_weight_rms": 0.0050788112765501915,
+              "same_realized_weight_rms": 0.0050788112765501915,
+              "relative_squared_risk_vs_same_realized_weight": -1.1102230246251565e-16
+            }
+          },
+          "calendar": {
+            "qlike": -7.813800740522545,
+            "variance_mse": 4.0178270774524867e-7,
+            "variance_calibration_actual_over_forecast": 0.1758864739669909,
+            "event_calibration": 0.1756235594040946,
+            "control_calibration": 0.17752812335320695,
+            "tail90_development_multiplier": 1.8340548134401118,
+            "tail90_validation_coverage": 1,
+            "tail90_pinball": 0.003118479976288668,
+            "risk_allocation_proxy": {
+              "development_static_weight": 0.7245785235654956,
+              "validation_mean_weight": 0.7224875538413541,
+              "exposed_rms": 0.005139312604521043,
+              "static_development_weight_rms": 0.006950321357793026,
+              "same_realized_weight_rms": 0.006930264302471146,
+              "relative_squared_risk_vs_same_realized_weight": -0.4500661225102528
+            }
+          },
+          "prevol": {
+            "qlike": -8.121586763241233,
+            "variance_mse": 1.112220732532485e-7,
+            "variance_calibration_actual_over_forecast": 0.31015278898152127,
+            "event_calibration": 0.3528238783711916,
+            "control_calibration": 0.17752812335320695,
+            "tail90_development_multiplier": 1.6435983692210128,
+            "tail90_validation_coverage": 0.9921875,
+            "tail90_pinball": 0.0020079564016657198,
+            "risk_allocation_proxy": {
+              "development_static_weight": 0.7414253100210813,
+              "validation_mean_weight": 0.8320147421765756,
+              "exposed_rms": 0.006234571954399245,
+              "static_development_weight_rms": 0.00711191955026533,
+              "same_realized_weight_rms": 0.007980873907347875,
+              "relative_squared_risk_vs_same_realized_weight": -0.3897435411968305
+            }
+          }
+        },
+        "comparisons": {
+          "calendar": {
+            "vs": "pooled",
+            "mean_qlike_improvement": 0.42142706860642265,
+            "adjusted_ci": [
+              0.3733095300142874,
+              0.46587214229385737
+            ],
+            "year_improvements": {
+              "2023": 0.41129267532087377,
+              "2024": 0.4315614618919716
+            },
+            "candidate_gate": true
+          },
+          "prevol": {
+            "vs": "calendar",
+            "mean_qlike_improvement": 0.30778602271868627,
+            "adjusted_ci": [
+              0.21252132959782993,
+              0.40489946423745443
+            ],
+            "year_improvements": {
+              "2023": 0.4259119860411975,
+              "2024": 0.18966005939617495
+            },
+            "candidate_gate": true
+          }
+        },
+        "event_types": {
+          "CPI": {
+            "n": 24,
+            "event_rms": 0.013640192249395656,
+            "control_rms": 0.0043303178029309546,
+            "calendar_forecast_rms": 0.038111460294705655
+          },
+          "NFP": {
+            "n": 24,
+            "event_rms": 0.008308837962091371,
+            "control_rms": 0.004222005651166759,
+            "calendar_forecast_rms": 0.0204192136992611
+          },
+          "FOMC": {
+            "n": 16,
+            "event_rms": 0.01583944252287568,
+            "control_rms": 0.006906201424848506,
+            "calendar_forecast_rms": 0.028339902058132124
+          }
+        }
+      }
+    },
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "one-hour endpoint return second moment, not intrahour realized volatility or drawdown",
+      "calendar controls exclude only known listed events; no causal claim",
+      "prior 2023-24 validation reused, not blind; control and event windows can be correlated",
+      "historical candle availability and fills not attested",
+      "risk allocation is squared-exposure proxy only, not returns or cost-adjusted backtest",
+      "raw source bytes not independently replayed"
+    ]
+  }
+}
