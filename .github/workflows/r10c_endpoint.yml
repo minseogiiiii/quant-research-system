@@ -1,0 +1,46 @@
+name: R10C monthly endpoint carry
+on:
+  push:
+    branches: [research/r10c-monthly-carry-20261208]
+    paths:
+      - 'research_r2/run_r10c.py'
+      - 'research_r2/r10c_protocol.json'
+      - '.github/workflows/r10c_endpoint.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  study:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R10C: fixed endpoint carry settlement study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r2/run_r10c.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r10-funding-carry
+          path: ${{ runner.temp }}/r10
+          run-id: 47997025115
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: r10b-grid-diagnostics
+          path: ${{ runner.temp }}/r10b
+          run-id: 47997465115
+          github-token: ${{ github.token }}
+      - name: Fixed carry settlement study
+        run: python research_r2/run_r10c.py "$RUNNER_TEMP/r10/r10-study.json" "$RUNNER_TEMP/r10b/r10b-grid.json" "$RUNNER_TEMP/r10c-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r10c-endpoint-carry
+          path: ${{ runner.temp }}/r10c-study.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,11 @@
+{
+  "status": "fixed before any carry outcomes; separate endpoint settlement study; R10 full-grid gate remains failed",
+  "inputs": [
+    "R10 report SHA 2006e0ef244e13e9b15b4294512d167e755a799fec57417bd16c4f6db17a6f67",
+    "R10B report SHA e9e86ee505151a2647ff7e4c3f14e5818a2cb4f1b0fcefa15175c27f708466e6"
+  ],
+  "admission": "all 384 monthly hashes match previous; six mark files reconstructed from pinned daily hashes, complete 24-hour grids and exact OHLC overlap; 14 spot files admitted for endpoints only, same missing set as diagnostic, no imputation; all 96 monthly trades must have valid entry and exit prices and full futures/mark/funding path; stop before evaluating outcomes if any fail",
+  "economic": "unchanged R10 capital, dates, equal quantity, funding, fees 0/10/25/47 bps, margin proxy, conditional policy, inference and no promotion gate; no leverage or costs optimization; BTC 25bps primary",
+  "break_even": "diagnostic zero-net fee per month from fixed unit funding+basis divided by sum of spot/perp entry and exit price notionals; negative values allowed; mean monthly break-even not a portfolio optimum",
+  "evidence": "retain normalized entry/exit prices, hourly mark open/high and funding rows for independent ledger audit, receipts for monthly and daily archives; no 2025+ data or orders"
+}
