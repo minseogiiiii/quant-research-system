@@ -1,0 +1,40 @@
+name: R8B adaptive risk and costed portfolio
+on:
+  push:
+    branches: [research/r8b-adaptive-portfolio-20261207]
+    paths:
+      - 'research_r2/run_r8b.py'
+      - 'research_r2/r8b_protocol.json'
+      - '.github/workflows/r8b_adaptive.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R8B: fixed adaptive risk portfolio study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline accounting and causality smoke
+        run: python research_r2/run_r8b.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-mechanism-evidence
+          path: ${{ runner.temp }}/r3
+          run-id: 47695238015
+          github-token: ${{ github.token }}
+      - name: Fixed historical adaptive risk study
+        run: python research_r2/run_r8b.py "$RUNNER_TEMP/r3/r3-mechanisms.json" "$RUNNER_TEMP/r8b-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r8b-adaptive-portfolio
+          path: ${{ runner.temp }}/r8b-study.json
+          if-no-files-found: error
+          retention-days: 30

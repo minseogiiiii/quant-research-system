@@ -1,0 +1,12 @@
+{
+  "status": "fixed before run; reused historical validation; not blind",
+  "scope": "128 scheduled events 2021-24; BTC primary, ETH correlated secondary; all event windows nonoverlapping",
+  "data": "R3 digest checked; refetch event candles, verify absolute one-hour return parity; daily Coinbase bars 2023-24 for portfolio marks; no 2025+ requests",
+  "timing": "decision t-5m; prevol uses closes ending <=t-5m; entry event t open proxy, restore at +60m",
+  "train": "2021-22; validation sequential 2023-24",
+  "models": "frozen calendar and calendar+prevol using R8 shrinkage; rolling unconditional mean of last 12 completed event squares; adaptive calendar/prevol scale from last 12 realized/predicted ratios with 4 pseudo-observations equal 1, clipped [.1,4]; history seeded from development; no future events",
+  "primary_tests": "BTC adaptive prevol vs frozen prevol and rolling unconditional; paired event QLIKE with 97.5% month cluster intervals; both years positive; ETH descriptive; compare adaptive calendar as secondary",
+  "portfolio": "single asset, cash zero, all-in outside one-hour event, event weight min(1,.01/sqrt(v)), fixed 50% event comparator and buy/hold; same start/end and initial/final fees; target weight after cost exact accounting; 0,47,94bps per traded notional; no short or leverage; daily mark plus event entry/exit, no intrabar max drawdown claim",
+  "economic_gate": "no promotion unless adaptive prevol has greater terminal net wealth and daily Sharpe than buy/hold and fixed 50% comparator at both nonzero costs, each validation year net return advantage vs buy/hold; no blind claim",
+  "no_orders": true
+}
