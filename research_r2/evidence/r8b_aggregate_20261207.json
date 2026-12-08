@@ -1,0 +1,790 @@
+{
+  "source_commit": "d86b4f816f0f2d898571d3848a51713e035d19de",
+  "run_id": 47988402810,
+  "job_id": 147214383813,
+  "artifact_id": 16135817090,
+  "artifact_api_digest": "sha256:a935582dcbbf0f4628f11798e129df584677530cb8356cc236ac7d291c2c37f8",
+  "artifact_report_sha256": "56d2851cc6411a56b33c3342b2caa7094f5d1658e2711cad5d6a0e72794448b5",
+  "decision": "NO_PORTFOLIO_PROMOTION: adaptive calibration improves relative to rolling risk but BTC primary comparison against frozen prevol fails adjusted CI and 2024 sign; both assets' overlays underperform buy/hold even zero cost; base/stress net returns and Sharpe fail. Risk research candidate only.",
+  "independent_audit": {
+    "status": "PASS_DERIVED_NUMPY_DECIMAL",
+    "assertions": 1170,
+    "zip_and_json_sha256": "PASS",
+    "strategy_cost_cases": 42,
+    "common_grid_drawdown": "All 42 cases match original drawdown, including buy/hold on additional event marks",
+    "checks": "Sequential forecast arithmetic, nonoverlapping outcome availability, signed outcome square, QLIKE, calibration, MSE, Decimal cash/unit ledger, return, daily Sharpe and annualized volatility, fees, turnover, trade count, year returns, sampled drawdown",
+    "limitations": "Derived data only, no independent raw data replay, bootstrap intervals not independently recomputed, no real execution."
+  },
+  "report": {
+    "scope": "RETROSPECTIVE_NOT_BLIND",
+    "source_sha256": "7cd397c46425b1cdeb6705a4de995760f66afc4a5b2cf93b384d023d83e4b27e",
+    "protocol_sha256": "2e4ecfe3bf7d776dc0987c3eee2adad8220e42dadc71b67b6e9cf6c5be085fe7",
+    "code_sha256": "ca49f692eb5854a511051598cd700693deac4fcf5972a5137ef31d159013cfaf",
+    "products": {
+      "BTC-USD": {
+        "train_n": 64,
+        "validation_n": 64,
+        "risk": {
+          "models": {
+            "rolling": {
+              "qlike": -7.621351552209738,
+              "calibration_actual_forecast": 0.6697882519430269,
+              "variance_mse": 1.7555859827119548e-7
+            },
+            "calendar": {
+              "qlike": -7.379801035863696,
+              "calibration_actual_forecast": 0.31186731495730674,
+              "variance_mse": 2.885784297815654e-7
+            },
+            "prevol": {
+              "qlike": -7.909481992082972,
+              "calibration_actual_forecast": 0.623575202413309,
+              "variance_mse": 1.1110119854813436e-7
+            },
+            "adaptive_calendar": {
+              "qlike": -7.730020686372164,
+              "calibration_actual_forecast": 0.5307237962653923,
+              "variance_mse": 1.6398993618033922e-7
+            },
+            "adaptive_prevol": {
+              "qlike": -8.047115799543732,
+              "calibration_actual_forecast": 0.833610019044007,
+              "variance_mse": 1.0431601094993357e-7
+            }
+          },
+          "comparisons": {
+            "prevol": {
+              "mean_qlike_gain": 0.13763380746076148,
+              "ci": [
+                -0.09600409868398986,
+                0.35619667425970186
+              ],
+              "year_gain": {
+                "2023": 0.29302859165208706,
+                "2024": -0.017760976730564093
+              },
+              "primary": true,
+              "gate": false
+            },
+            "rolling": {
+              "mean_qlike_gain": 0.4257642473339947,
+              "ci": [
+                0.07928572733452333,
+                0.8011741610502671
+              ],
+              "year_gain": {
+                "2023": 0.6011930504729549,
+                "2024": 0.25033544419503445
+              },
+              "primary": true,
+              "gate": true
+            },
+            "adaptive_calendar": {
+              "mean_qlike_gain": 0.317095113171569,
+              "ci": [
+                0.18370271145388672,
+                0.46094884997714
+              ],
+              "year_gain": {
+                "2023": 0.5345875298182573,
+                "2024": 0.09960269652488082
+              },
+              "primary": false,
+              "gate": true
+            }
+          }
+        },
+        "portfolio": {
+          "zero": {
+            "buy_hold": {
+              "net_return": 4.646938058279089,
+              "daily_sharpe": 2.0092041824217923,
+              "max_sampled_drawdown": 0.26232350457455134,
+              "daily_vol_annual": 0.48960560141015436,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 2,
+              "trades": 2,
+              "year_returns": {
+                "2023": 1.5580096093414944,
+                "2024": 1.2075515422839924
+              },
+              "event_mean_weight": 1
+            },
+            "fixed_half": {
+              "net_return": 4.239087513148632,
+              "daily_sharpe": 1.9427850168795036,
+              "max_sampled_drawdown": 0.2944084431461387,
+              "daily_vol_annual": 0.4862390511765046,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 65.9618960017699,
+              "trades": 130,
+              "year_returns": {
+                "2023": 1.5059893545458034,
+                "2024": 1.0906264041565281
+              },
+              "event_mean_weight": 0.5
+            },
+            "rolling": {
+              "net_return": 4.379077669601714,
+              "daily_sharpe": 1.9648027421578649,
+              "max_sampled_drawdown": 0.2796109674247451,
+              "daily_vol_annual": 0.48788871151469887,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 33.59948759897288,
+              "trades": 74,
+              "year_returns": {
+                "2023": 1.5042555591920856,
+                "2024": 1.1479747343905644
+              },
+              "event_mean_weight": 0.7529106306090344
+            },
+            "calendar": {
+              "net_return": 4.2028944671347475,
+              "daily_sharpe": 1.935989912121748,
+              "max_sampled_drawdown": 0.2930707247142469,
+              "daily_vol_annual": 0.4861246725297348,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 66.80043006525402,
+              "trades": 130,
+              "year_returns": {
+                "2023": 1.481040760091751,
+                "2024": 1.0970612618804134
+              },
+              "event_mean_weight": 0.4934723761837647
+            },
+            "prevol": {
+              "net_return": 4.188817951614441,
+              "daily_sharpe": 1.9321045038332736,
+              "max_sampled_drawdown": 0.29091347949190116,
+              "daily_vol_annual": 0.48649021219414096,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 40.598863153426336,
+              "trades": 112,
+              "year_returns": {
+                "2023": 1.4775356308881635,
+                "2024": 1.0943464493200117
+              },
+              "event_mean_weight": 0.6981611380360809
+            },
+            "adaptive_calendar": {
+              "net_return": 4.330456713461967,
+              "daily_sharpe": 1.9579136189618669,
+              "max_sampled_drawdown": 0.2804688187500668,
+              "daily_vol_annual": 0.48709418276310346,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 43.94155893557212,
+              "trades": 108,
+              "year_returns": {
+                "2023": 1.4869831850278006,
+                "2024": 1.1433424823909215
+              },
+              "event_mean_weight": 0.6721120955530815
+            },
+            "adaptive_prevol": {
+              "net_return": 4.2621530684970725,
+              "daily_sharpe": 1.9444448963786658,
+              "max_sampled_drawdown": 0.2846112214070192,
+              "daily_vol_annual": 0.4871788180698466,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 27.8823349812807,
+              "trades": 86,
+              "year_returns": {
+                "2023": 1.4868772779670931,
+                "2024": 1.1159681320497805
+              },
+              "event_mean_weight": 0.7975332292415436
+            }
+          },
+          "base": {
+            "buy_hold": {
+              "net_return": 4.594105155175851,
+              "daily_sharpe": 1.9996318273630582,
+              "max_sampled_drawdown": 0.26232350457455134,
+              "daily_vol_annual": 0.4895926928631377,
+              "fees_initial_equity_units": 0.031094464888933734,
+              "turnover_sum_pretrade_equity": 1.9953219866626855,
+              "trades": 2,
+              "year_returns": {
+                "2023": 1.546043206272016,
+                "2024": 1.1971760500352575
+              },
+              "event_mean_weight": 1
+            },
+            "fixed_half": {
+              "net_return": 2.842495637778912,
+              "daily_sharpe": 1.6232472123820025,
+              "max_sampled_drawdown": 0.3423708551304998,
+              "daily_vol_annual": 0.4865022585839759,
+              "fees_initial_equity_units": 0.7043507608107601,
+              "turnover_sum_pretrade_equity": 65.88307694892063,
+              "trades": 130,
+              "year_returns": {
+                "2023": 1.1460779719066236,
+                "2024": 0.7904734534715683
+              },
+              "event_mean_weight": 0.5
+            },
+            "rolling": {
+              "net_return": 3.5932917617492706,
+              "daily_sharpe": 1.8017713635714856,
+              "max_sampled_drawdown": 0.3137059622189744,
+              "daily_vol_annual": 0.4882981992053788,
+              "fees_initial_equity_units": 0.3408138439550183,
+              "turnover_sum_pretrade_equity": 33.559362631315835,
+              "trades": 74,
+              "year_returns": {
+                "2023": 1.2763095778824707,
+                "2024": 1.0178677831783167
+              },
+              "event_mean_weight": 0.7529106306090344
+            },
+            "calendar": {
+              "net_return": 2.8009418308738256,
+              "daily_sharpe": 1.612290554382358,
+              "max_sampled_drawdown": 0.3390777645837372,
+              "daily_vol_annual": 0.48640644100419583,
+              "fees_initial_equity_units": 0.7088656826117256,
+              "turnover_sum_pretrade_equity": 66.71379505029047,
+              "trades": 130,
+              "year_returns": {
+                "2023": 1.1205392029006211,
+                "2024": 0.7924411987642732
+              },
+              "event_mean_weight": 0.4934723761837647
+            },
+            "prevol": {
+              "net_return": 3.2874331203733362,
+              "daily_sharpe": 1.7361733707172413,
+              "max_sampled_drawdown": 0.32498932700567906,
+              "daily_vol_annual": 0.486395828605197,
+              "fees_initial_equity_units": 0.49400426375595635,
+              "turnover_sum_pretrade_equity": 40.55721352730256,
+              "trades": 112,
+              "year_returns": {
+                "2023": 1.2875629098150019,
+                "2024": 0.874236158480147
+              },
+              "event_mean_weight": 0.6981611380360809
+            },
+            "adaptive_calendar": {
+              "net_return": 3.3358102585845533,
+              "daily_sharpe": 1.7450643101909886,
+              "max_sampled_drawdown": 0.3173035043707648,
+              "daily_vol_annual": 0.48738613577927375,
+              "fees_initial_equity_units": 0.4928103673881733,
+              "turnover_sum_pretrade_equity": 43.89200965369623,
+              "trades": 108,
+              "year_returns": {
+                "2023": 1.242133332200483,
+                "2024": 0.9337878779623181
+              },
+              "event_mean_weight": 0.6721120955530815
+            },
+            "adaptive_prevol": {
+              "net_return": 3.6158272226091164,
+              "daily_sharpe": 1.8102187909134393,
+              "max_sampled_drawdown": 0.31698457586441364,
+              "daily_vol_annual": 0.4870664164710967,
+              "fees_initial_equity_units": 0.3495214468285961,
+              "turnover_sum_pretrade_equity": 27.853463795324934,
+              "trades": 86,
+              "year_returns": {
+                "2023": 1.3640702324352754,
+                "2024": 0.9524915796830036
+              },
+              "event_mean_weight": 0.7975332292415436
+            }
+          },
+          "adverse": {
+            "buy_hold": {
+              "net_return": 4.541764256519977,
+              "daily_sharpe": 1.9899205597431082,
+              "max_sampled_drawdown": 0.26232350457455134,
+              "daily_vol_annual": 0.4896248208478875,
+              "fees_initial_equity_units": 0.06189936372877297,
+              "turnover_sum_pretrade_equity": 1.9906875371507826,
+              "trades": 2,
+              "year_returns": {
+                "2023": 1.5341882398865607,
+                "2024": 1.1868005577865226
+              },
+              "event_mean_weight": 1
+            },
+            "fixed_half": {
+              "net_return": 1.8181263664847238,
+              "daily_sharpe": 1.3018314798898665,
+              "max_sampled_drawdown": 0.38707668137751927,
+              "daily_vol_annual": 0.4881621754826105,
+              "fees_initial_equity_units": 1.175328932991391,
+              "turnover_sum_pretrade_equity": 65.80604978783842,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.8378756469398443,
+                "2024": 0.5333607424294708
+              },
+              "event_mean_weight": 0.5
+            },
+            "rolling": {
+              "net_return": 2.9222442072616213,
+              "daily_sharpe": 1.637315103133094,
+              "max_sampled_drawdown": 0.3461902894765506,
+              "daily_vol_annual": 0.48944124103876013,
+              "fees_initial_equity_units": 0.6191667102087053,
+              "turnover_sum_pretrade_equity": 33.52016545697738,
+              "trades": 74,
+              "year_returns": {
+                "2023": 1.0691427679908836,
+                "2024": 0.8955889694697481
+              },
+              "event_mean_weight": 0.7529106306090344
+            },
+            "calendar": {
+              "net_return": 1.7766882751419746,
+              "daily_sharpe": 1.2865225225803425,
+              "max_sampled_drawdown": 0.38608793905221617,
+              "daily_vol_annual": 0.48824909528397714,
+              "fees_initial_equity_units": 1.1804288982988709,
+              "turnover_sum_pretrade_equity": 66.62893653987773,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.8124384023608353,
+                "2024": 0.5320180103914882
+              },
+              "event_mean_weight": 0.4934723761837647
+            },
+            "prevol": {
+              "net_return": 2.5425745885639506,
+              "daily_sharpe": 1.5385835067798719,
+              "max_sampled_drawdown": 0.3607752351207323,
+              "daily_vol_annual": 0.4870475264619363,
+              "fees_initial_equity_units": 0.8825895424450971,
+              "turnover_sum_pretrade_equity": 40.516757048170405,
+              "trades": 112,
+              "year_returns": {
+                "2023": 1.112188707021525,
+                "2024": 0.6772055341397338
+              },
+              "event_mean_weight": 0.6981611380360809
+            },
+            "adaptive_calendar": {
+              "net_return": 2.526701102301867,
+              "daily_sharpe": 1.5305467045884609,
+              "max_sampled_drawdown": 0.3542232512418222,
+              "daily_vol_annual": 0.4885984146266846,
+              "fees_initial_equity_units": 0.8702888622408901,
+              "turnover_sum_pretrade_equity": 43.84370558982341,
+              "trades": 108,
+              "year_returns": {
+                "2023": 1.0214170026124076,
+                "2024": 0.7446677740140129
+              },
+              "event_mean_weight": 0.6721120955530815
+            },
+            "adaptive_prevol": {
+              "net_return": 3.048839103005469,
+              "daily_sharpe": 1.6746420153118593,
+              "max_sampled_drawdown": 0.3497609551601444,
+              "daily_vol_annual": 0.48748612932847535,
+              "fees_initial_equity_units": 0.6465929092860155,
+              "turnover_sum_pretrade_equity": 27.825414574693003,
+              "trades": 86,
+              "year_returns": {
+                "2023": 1.2473674538107589,
+                "2024": 0.80159194534033
+              },
+              "event_mean_weight": 0.7975332292415436
+            }
+          }
+        }
+      },
+      "ETH-USD": {
+        "train_n": 64,
+        "validation_n": 64,
+        "risk": {
+          "models": {
+            "rolling": {
+              "qlike": -7.47161776285405,
+              "calibration_actual_forecast": 0.5394358777502275,
+              "variance_mse": 2.2864738495572097e-7
+            },
+            "calendar": {
+              "qlike": -6.978798374924017,
+              "calibration_actual_forecast": 0.18046176099246122,
+              "variance_mse": 7.300573590553707e-7
+            },
+            "prevol": {
+              "qlike": -7.5961961459995875,
+              "calibration_actual_forecast": 0.366624693753747,
+              "variance_mse": 1.802149200493141e-7
+            },
+            "adaptive_calendar": {
+              "qlike": -7.587170921561894,
+              "calibration_actual_forecast": 0.3849572747407632,
+              "variance_mse": 1.9006539054010448e-7
+            },
+            "adaptive_prevol": {
+              "qlike": -7.901362562847977,
+              "calibration_actual_forecast": 0.6342683470491006,
+              "variance_mse": 7.471249632981433e-8
+            }
+          },
+          "comparisons": {
+            "prevol": {
+              "mean_qlike_gain": 0.3051664168483891,
+              "ci": [
+                0.03594919913948097,
+                0.5320268817862998
+              ],
+              "year_gain": {
+                "2023": 0.4517519653584744,
+                "2024": 0.15858086833830382
+              },
+              "primary": true,
+              "gate": true
+            },
+            "rolling": {
+              "mean_qlike_gain": 0.42974479999392673,
+              "ci": [
+                0.011193879303692455,
+                0.9757872886842042
+              ],
+              "year_gain": {
+                "2023": 0.5132732282995114,
+                "2024": 0.3462163716883421
+              },
+              "primary": true,
+              "gate": true
+            },
+            "adaptive_calendar": {
+              "mean_qlike_gain": 0.31419164128608323,
+              "ci": [
+                0.11020476623527181,
+                0.5030395427224863
+              ],
+              "year_gain": {
+                "2023": 0.5955003775339507,
+                "2024": 0.032882905038215865
+              },
+              "primary": false,
+              "gate": true
+            }
+          }
+        },
+        "portfolio": {
+          "zero": {
+            "buy_hold": {
+              "net_return": 1.7862957540263547,
+              "daily_sharpe": 1.1825533603495528,
+              "max_sampled_drawdown": 0.4530176176250015,
+              "daily_vol_annual": 0.5669402661678465,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 2,
+              "trades": 2,
+              "year_returns": {
+                "2023": 0.9084124660112951,
+                "2024": 0.46000710205477335
+              },
+              "event_mean_weight": 1
+            },
+            "fixed_half": {
+              "net_return": 1.5613500226599575,
+              "daily_sharpe": 1.1118607717959057,
+              "max_sampled_drawdown": 0.47687039395726794,
+              "daily_vol_annual": 0.5634155622571022,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 65.95728366121399,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.8086623422650139,
+                "2024": 0.41615710285223395
+              },
+              "event_mean_weight": 0.5
+            },
+            "rolling": {
+              "net_return": 1.585700646279021,
+              "daily_sharpe": 1.1175712678911416,
+              "max_sampled_drawdown": 0.46486700497682,
+              "daily_vol_annual": 0.566014115336719,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 33.06020526232689,
+              "trades": 82,
+              "year_returns": {
+                "2023": 0.8132721822050544,
+                "2024": 0.4259859449973167
+              },
+              "event_mean_weight": 0.7570924532072633
+            },
+            "calendar": {
+              "net_return": 1.502681976951771,
+              "daily_sharpe": 1.091754360744745,
+              "max_sampled_drawdown": 0.48211804908717537,
+              "daily_vol_annual": 0.5629586398653113,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 82.2014484289037,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.7741975013798599,
+                "2024": 0.4105994259406529
+              },
+              "event_mean_weight": 0.37312487422405655
+            },
+            "prevol": {
+              "net_return": 1.5399690563380117,
+              "daily_sharpe": 1.1046181628169645,
+              "max_sampled_drawdown": 0.4793623809317801,
+              "daily_vol_annual": 0.5632639696065019,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 57.42341286773437,
+              "trades": 124,
+              "year_returns": {
+                "2023": 0.8094491409365132,
+                "2024": 0.4037250336991538
+              },
+              "event_mean_weight": 0.566707572822801
+            },
+            "adaptive_calendar": {
+              "net_return": 1.5604127838855129,
+              "daily_sharpe": 1.1107172910693615,
+              "max_sampled_drawdown": 0.47185882238474985,
+              "daily_vol_annual": 0.564206228120718,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 54.99477663050293,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.7913584310015274,
+                "2024": 0.4293134972736954
+              },
+              "event_mean_weight": 0.5856892855356799
+            },
+            "adaptive_prevol": {
+              "net_return": 1.5793408730730567,
+              "daily_sharpe": 1.117027085939271,
+              "max_sampled_drawdown": 0.4723175409230823,
+              "daily_vol_annual": 0.5644978563721236,
+              "fees_initial_equity_units": 0,
+              "turnover_sum_pretrade_equity": 36.3757761045117,
+              "trades": 100,
+              "year_returns": {
+                "2023": 0.8252156614165886,
+                "2024": 0.41317046943985547
+              },
+              "event_mean_weight": 0.731170199004083
+            }
+          },
+          "base": {
+            "buy_hold": {
+              "net_return": 1.7602270966282778,
+              "daily_sharpe": 1.1742074443819248,
+              "max_sampled_drawdown": 0.4530176176250015,
+              "daily_vol_annual": 0.5669891404100558,
+              "fees_initial_equity_units": 0.01771234203635301,
+              "turnover_sum_pretrade_equity": 1.9953219866626855,
+              "trades": 2,
+              "year_returns": {
+                "2023": 0.8994848870421968,
+                "2024": 0.45314506867511595
+              },
+              "event_mean_weight": 1
+            },
+            "fixed_half": {
+              "net_return": 0.8786075094702772,
+              "daily_sharpe": 0.8368767343312105,
+              "max_sampled_drawdown": 0.5147160890150142,
+              "daily_vol_annual": 0.5635472579062278,
+              "fees_initial_equity_units": 0.49605928822643386,
+              "turnover_sum_pretrade_equity": 65.87848618495532,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.549021418221693,
+                "2024": 0.212770519097764
+              },
+              "event_mean_weight": 0.5
+            },
+            "rolling": {
+              "net_return": 1.213580218269823,
+              "daily_sharpe": 0.9800706744859127,
+              "max_sampled_drawdown": 0.4909846250984936,
+              "daily_vol_annual": 0.566422798601688,
+              "fees_initial_equity_units": 0.25117751628039475,
+              "turnover_sum_pretrade_equity": 33.01964609981729,
+              "trades": 82,
+              "year_returns": {
+                "2023": 0.6551790742789634,
+                "2024": 0.3373660002523369
+              },
+              "event_mean_weight": 0.7570924532072633
+            },
+            "calendar": {
+              "net_return": 0.7006518116129585,
+              "daily_sharpe": 0.7487043312373839,
+              "max_sampled_drawdown": 0.528668096546653,
+              "daily_vol_annual": 0.5634564817021176,
+              "fees_initial_equity_units": 0.5838770519458385,
+              "turnover_sum_pretrade_equity": 82.07689618659609,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.46258074075392774,
+                "2024": 0.1627746518365274
+              },
+              "event_mean_weight": 0.37312487422405655
+            },
+            "prevol": {
+              "net_return": 0.9391661830161535,
+              "daily_sharpe": 0.8651673471337078,
+              "max_sampled_drawdown": 0.518852620131785,
+              "daily_vol_annual": 0.5633639966509193,
+              "fees_initial_equity_units": 0.45928827072329914,
+              "turnover_sum_pretrade_equity": 57.352826746013,
+              "trades": 124,
+              "year_returns": {
+                "2023": 0.6104787622310364,
+                "2024": 0.2040929868145409
+              },
+              "event_mean_weight": 0.566707572822801
+            },
+            "adaptive_calendar": {
+              "net_return": 0.977215035266658,
+              "daily_sharpe": 0.8816290494171289,
+              "max_sampled_drawdown": 0.506802460012372,
+              "daily_vol_annual": 0.5645051339631214,
+              "fees_initial_equity_units": 0.4176543556141354,
+              "turnover_sum_pretrade_equity": 54.928377053515604,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.5695207661727348,
+                "2024": 0.25975716784434955
+              },
+              "event_mean_weight": 0.5856892855356799
+            },
+            "adaptive_prevol": {
+              "net_return": 1.1739919328070196,
+              "daily_sharpe": 0.9657439084357178,
+              "max_sampled_drawdown": 0.5033070486666804,
+              "daily_vol_annual": 0.5644324535828373,
+              "fees_initial_equity_units": 0.3080275460834188,
+              "turnover_sum_pretrade_equity": 36.33602380306614,
+              "trades": 100,
+              "year_returns": {
+                "2023": 0.6988291927896098,
+                "2024": 0.2797001264365817
+              },
+              "event_mean_weight": 0.731170199004083
+            }
+          },
+          "adverse": {
+            "buy_hold": {
+              "net_return": 1.7344012026337499,
+              "daily_sharpe": 1.1658228442290615,
+              "max_sampled_drawdown": 0.4530176176250015,
+              "daily_vol_annual": 0.5670762616450011,
+              "fees_initial_equity_units": 0.03525973854551985,
+              "turnover_sum_pretrade_equity": 1.9906875371507826,
+              "trades": 2,
+              "year_returns": {
+                "2023": 0.8906404458205814,
+                "2024": 0.44628303529545876
+              },
+              "event_mean_weight": 1
+            },
+            "fixed_half": {
+              "net_return": 0.37781999418248,
+              "daily_sharpe": 0.5621231115736387,
+              "max_sampled_drawdown": 0.5498266888088665,
+              "daily_vol_annual": 0.5648852440644077,
+              "fees_initial_equity_units": 0.8413726444828579,
+              "turnover_sum_pretrade_equity": 65.80148039953257,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.32666582992444937,
+                "2024": 0.03855843958907412
+              },
+              "event_mean_weight": 0.5
+            },
+            "rolling": {
+              "net_return": 0.8949894539887631,
+              "daily_sharpe": 0.8424815310657432,
+              "max_sampled_drawdown": 0.515829819445819,
+              "daily_vol_annual": 0.5674680248556506,
+              "fees_initial_equity_units": 0.4605637803872338,
+              "turnover_sum_pretrade_equity": 32.98000455893373,
+              "trades": 82,
+              "year_returns": {
+                "2023": 0.5108927277326121,
+                "2024": 0.2542183963202753
+              },
+              "event_mean_weight": 0.7570924532072633
+            },
+            "calendar": {
+              "net_return": 0.155616853346348,
+              "daily_sharpe": 0.40696821409911155,
+              "max_sampled_drawdown": 0.5710368021689862,
+              "daily_vol_annual": 0.5658768613102614,
+              "fees_initial_equity_units": 0.9551021723822412,
+              "turnover_sum_pretrade_equity": 81.95437807305971,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.20570672832337178,
+                "2024": -0.04154399556737787
+              },
+              "event_mean_weight": 0.37312487422405655
+            },
+            "prevol": {
+              "net_return": 0.48044546362062945,
+              "daily_sharpe": 0.6257521564041606,
+              "max_sampled_drawdown": 0.5553502712583012,
+              "daily_vol_annual": 0.5645601282115426,
+              "fees_initial_equity_units": 0.7955462052960922,
+              "turnover_sum_pretrade_equity": 57.283808205931045,
+              "trades": 124,
+              "year_returns": {
+                "2023": 0.4334052854474171,
+                "2024": 0.03281708156847585
+              },
+              "event_mean_weight": 0.566707572822801
+            },
+            "adaptive_calendar": {
+              "net_return": 0.5268234698269834,
+              "daily_sharpe": 0.652688893606456,
+              "max_sampled_drawdown": 0.5394368180045552,
+              "daily_vol_annual": 0.5658463375923306,
+              "fees_initial_equity_units": 0.726225744781597,
+              "turnover_sum_pretrade_equity": 54.863493095693364,
+              "trades": 130,
+              "year_returns": {
+                "2023": 0.3751710610812862,
+                "2024": 0.11027894131691096
+              },
+              "event_mean_weight": 0.5856892855356799
+            },
+            "adaptive_prevol": {
+              "net_return": 0.8323176663623317,
+              "daily_sharpe": 0.814170092714647,
+              "max_sampled_drawdown": 0.532479133997445,
+              "daily_vol_annual": 0.5649916293333008,
+              "fees_initial_equity_units": 0.5610343784840607,
+              "turnover_sum_pretrade_equity": 36.2973188711962,
+              "trades": 100,
+              "year_returns": {
+                "2023": 0.5812194287849988,
+                "2024": 0.15880037457563723
+              },
+              "event_mean_weight": 0.731170199004083
+            }
+          }
+        }
+      }
+    },
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "same 2023-24 validation reused; no blind claim",
+      "5m event-open and UTC daily-open proxies; cost assumed, no depth/spread validation",
+      "event timing scheduled, no actual receiver timestamps",
+      "sampled drawdown at event edges and daily marks, not full intraday drawdown",
+      "cash interest zero; spot only; no real trades",
+      "derived data and receipts only; original source bytes not retained"
+    ],
+    "requests": 262,
+    "price_rows": 14006
+  }
+}
