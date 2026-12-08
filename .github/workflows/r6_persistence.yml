@@ -1,0 +1,46 @@
+name: R6 information persistence
+on:
+  push:
+    branches: [research/r6-information-persistence-20261207]
+    paths:
+      - 'research_r2/run_r6.py'
+      - 'research_r2/r6_protocol.json'
+      - '.github/workflows/r6_persistence.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R6: fixed information persistence study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline smoke
+        run: python research_r2/run_r6.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r3-mechanism-evidence
+          path: ${{ runner.temp }}/r3
+          run-id: 47695238015
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: r5-monetary-surprise
+          path: ${{ runner.temp }}/r5
+          run-id: 47847086473
+          github-token: ${{ github.token }}
+      - name: Fixed historical persistence study
+        run: python research_r2/run_r6.py "$RUNNER_TEMP/r3/r3-mechanisms.json" "$RUNNER_TEMP/r5/r5-study.json" "$RUNNER_TEMP/r6-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r6-information-persistence
+          path: ${{ runner.temp }}/r6-study.json
+          if-no-files-found: error
+          retention-days: 30

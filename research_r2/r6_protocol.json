@@ -1,0 +1,18 @@
+{
+  "status": "fixed before this run; retrospective, not blind",
+  "source": "R3 fixed 128 event calendar and derived initial shocks; R5 USMPD matched 32 FOMC events secondary descriptive",
+  "train": "2021-2022",
+  "validation": "2023-2024",
+  "primary": "BTC 24h, ETH correlated replication; 4h and 72h diagnostics only",
+  "entry": "first UTC whole hour at or after event +30m; exit entry+h; 1h candles open proxies",
+  "calendar_selection": "greedy earliest event with 72h nonoverlap, before viewing outcomes; require horizon fully inside partition; controls use prior 7/14/21/28d same local time, not overlapping any known scheduled release during control from -2h through +72h, no reused or overlapping control windows; unmatched events excluded from matched study only",
+  "regime": "30-day close return using last completed UTC day; thresholds +/-10% descriptive",
+  "primary_forecast": "BTC 24h signed return: price/event model x[:6] + 30-day log trend and shock*trend; compare intercept and price/event; fixed ridge .1 train only; month cluster bootstrap .05/2 for 24h signed and abs forecast; ETH descriptive",
+  "persistence": "signed follow-through = sign initial shock * future gross return; compare mean with zero, 24h primary descriptive; 4/72 not selected by outcomes",
+  "costs_bps_one_way": [
+    47,
+    94
+  ],
+  "economics": "long/cash, entry if predicted return exceeds round-trip cost; compare cash, always long, initial up/down shock; nonoverlap and forced cash outside events; no promotion if adjusted forecast lower bound <=0, net <=0 either cost or either year, or no replication; no execution",
+  "restrictions": "no 2025+ crypto prices, no order, no paid data; no blind claim; archived feature availability not attested"
+}
