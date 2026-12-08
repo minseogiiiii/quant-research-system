@@ -1,0 +1,12 @@
+{
+  "status": "separate alternative source gate fixed before outcomes, original R7 BLS gate unchanged",
+  "reason": "BLS 96/96 HTTP403; use public ALFRED historical date-specific CSV",
+  "series": {
+    "CPI": "CPIAUCNS, year-on-year from previous reference month and same month prior year, rounded to 0.1 percentage point",
+    "NFP": "PAYEMS, previous reference month minus preceding month, in thousands within same release-date vintage"
+  },
+  "gate": "exact requested vintage headers; reference month missing in prior-day vintage, present on release date; exact source actual match; 20/24 each type/split; both BLS anchors match; NFP scale fixed by official 2022-09-02 anchor",
+  "scope": "same 96 events, same R7 models, 2021-22 train, 2023-24 validation, no new market prices; no raw vendor data redistribution",
+  "limitations": "daily vintages not exact dissemination times; original consensus cutoff not attested; no production promotion",
+  "no_orders": true
+}
