@@ -1,0 +1,47 @@
+{
+  "source_commit": "c4648922e6847a8b6218e38ea52a952a375bce84",
+  "run_id": 47975814407,
+  "job_id": 147172791494,
+  "artifact_id": 16129109926,
+  "artifact_api_digest": "sha256:3a63d83f813d71af4a7c81af9bec188c2f0b49c9747c36aaea3665f80eca842d",
+  "artifact_report_sha256": "776f4701995184d1a23016d0b0ab30b3738c984f9a381c31f71600f56db240cc",
+  "decision": "BLOCKED: all ALFRED batches timed out, zero actual checks, no model fit. BLS and ALFRED gates remain blocked. No further automatic retries.",
+  "report": {
+    "scope": "RETROSPECTIVE_EXPLORATORY_ONLY",
+    "prior_r7_gate": "BLS_HTTP403_UNCHANGED",
+    "source_sha256": "3000f7da8b2e18be1be316f8b5b4bc9d017302a3d5ad3b117d3f0e9dbe952128",
+    "protocol_sha256": "59f3b9f09838732054d609c48215fe52bc831e955e7dae9bd8e28e110d36b9ad",
+    "source_matches": 96,
+    "vintage_actuals": 0,
+    "verified_actuals": 0,
+    "coverage": {
+      "train": {
+        "CPI": 0,
+        "NFP": 0
+      },
+      "validation": {
+        "CPI": 0,
+        "NFP": 0
+      }
+    },
+    "anchor_checks": {
+      "2022-09-13/CPI": false,
+      "2022-09-02/NFP": false
+    },
+    "coverage_pass": false,
+    "reasons": {
+      "TimeoutError:The read operation timed out": 96
+    },
+    "products": {},
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "ALFRED day-resolution as-of data, no intraday availability attestation",
+      "actual from same-day vintage; previous day target absent; not direct BLS release replay except two anchor values",
+      "third-party consensus cutoff and source reference-period label not independently attested",
+      "reused 2023-24 retrospective data; no new prices requested",
+      "no raw consensus records or individual forecasts redistributed",
+      "coverage and provenance do not qualify for live or blind promotion"
+    ]
+  }
+}
