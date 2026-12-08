@@ -1,0 +1,460 @@
+{
+  "source_commit": "3a616a8a25781100fb88ced3dbc608cfdf39c2bf",
+  "run_id": 47995482269,
+  "job_id": 147237670833,
+  "artifact_id": 16137759825,
+  "artifact_api_digest": "sha256:4a0d4a41f3071d186bdc5f0a7785af1e74c1cf641593ef0f40c82031b8ea5c13",
+  "artifact_report_sha256": "726903455eb411a7bdaa601851d31cd20205f67512e99d31fbf8275f4a3c347c",
+  "decision": "NO_PROMOTION: both Engle-Granger tests fail to reject no cointegration; relative reversal sign changes between development and validation. Validation signed reversal passes descriptive primary interval but net weekly rotation increment fails after costs; passive mix Sharpe superior even zero cost; event intervals contain zero. No short or market-neutral execution claim.",
+  "independent_audit": {
+    "status": "PASS_DERIVED_INDEPENDENT_RECONCILIATION",
+    "assertions": 2803,
+    "prior_daily_open_close": 1462,
+    "weekly_features": 203,
+    "weekly_outcomes": 203,
+    "event_rows": 112,
+    "portfolio_cases": 18,
+    "statsmodels_version": "0.14.6",
+    "independent_bootstrap_97_5_ci": {
+      "zero": [
+        -0.001346913531684707,
+        0.0025683942229690706
+      ],
+      "base": [
+        -0.0031280425554609595,
+        0.000010990426952682203
+      ],
+      "adverse": [
+        -0.005139839196314536,
+        -0.002080074969234436
+      ],
+      "signed_reversal": [
+        0.0015878554752446514,
+        0.01790345638112307
+      ]
+    },
+    "bootstrap_note": "20k NumPy independent cluster resamples; base-cost negative increment interval narrowly includes zero, unlike original 10k resamples; no positive edge under either. No exact CI reproduction.",
+    "limitations": "Derived rows, not raw vendor responses. Hypothetical fills and costs, reused validation."
+  },
+  "report": {
+    "scope": "RETROSPECTIVE_NOT_BLIND",
+    "protocol_sha256": "0a03b1d3a8144d9d6fc10d274bac4a46add5c382a20f83b07b1ffaff39869642",
+    "code_sha256": "c5665be21a4b5d919eda164410cd868e6c5796cddc6c6be507dd8656f809ea56",
+    "source_input_sha256": [
+      "316758726c4a64903bbd077073e0439aced087964230e2d5ec847518907a98b1",
+      "56d2851cc6411a56b33c3342b2caa7094f5d1658e2711cad5d6a0e72794448b5"
+    ],
+    "requests": 12,
+    "daily_rows": 2984,
+    "cointegration": {
+      "development": {
+        "n": 730,
+        "level_beta": 0.8212430438039882,
+        "level_intercept": -0.9053586626012358,
+        "engle_granger_stat": -2.58842662134487,
+        "engle_granger_p": 0.24152092038076384,
+        "critical": [
+          -3.9115262694071404,
+          -3.3445243201597163,
+          -3.050272950807333
+        ],
+        "return_corr": 0.8260514684732294,
+        "adf_p_levels": {
+          "BTC": 0.8766053761534894,
+          "ETH": 0.5113896751271484
+        },
+        "adf_p_returns": {
+          "BTC": 1.1869577832181097e-19,
+          "ETH": 4.517112864577996e-19
+        }
+      },
+      "validation": {
+        "n": 731,
+        "level_beta": 0.6149713353559212,
+        "level_intercept": 1.1894887258994462,
+        "engle_granger_stat": -2.4763911184384693,
+        "engle_granger_p": 0.28957934415522446,
+        "critical": [
+          -3.9115055169825483,
+          -3.3445128035278664,
+          -3.050264967160818
+        ],
+        "return_corr": 0.8101554851927203,
+        "adf_p_levels": {
+          "BTC": 0.6729183133162995,
+          "ETH": 0.3564504967709179
+        },
+        "adf_p_returns": {
+          "BTC": 1.2056252087158627e-19,
+          "ETH": 9.300828405630844e-20
+        }
+      },
+      "level_spread_gate": false
+    },
+    "weekly": {
+      "development": {
+        "n": 99,
+        "beta_min": 0.8001261881309103,
+        "beta_median": 1.0866584408320072,
+        "beta_max": 1.5420337701136246,
+        "median_correlation": 0.8433702633429647,
+        "relative_signal_corr": 0.1326088650744792,
+        "signed_reversal_mean": -0.015878895382825848,
+        "signed_reversal_adjusted_ci": [
+          -0.0333359287589166,
+          0.000917429769625024
+        ],
+        "year_mean": {
+          "2021": -0.019527738141066647,
+          "2022": -0.012444690433893334
+        },
+        "extreme_signals": 22
+      },
+      "validation": {
+        "n": 104,
+        "beta_min": 0.6424902614257488,
+        "beta_median": 0.9301736743498434,
+        "beta_max": 1.5131135339873403,
+        "median_correlation": 0.8533970183238402,
+        "relative_signal_corr": -0.1672943284111699,
+        "signed_reversal_mean": 0.009949880048163957,
+        "signed_reversal_adjusted_ci": [
+          0.0016201170410078192,
+          0.01806807832371617
+        ],
+        "year_mean": {
+          "2023": 0.009069617370697912,
+          "2024": 0.01083014272563
+        },
+        "extreme_signals": 26
+      }
+    },
+    "portfolio": {
+      "zero": {
+        "strategies": {
+          "reversal": {
+            "net_return": 3.2327680271958066,
+            "daily_sharpe": 1.6682682221838796,
+            "daily_open_max_drawdown": 0.38216779526276545,
+            "turnover": 49.297976909749124,
+            "fees_initial_equity_units": 0,
+            "trades": 204,
+            "year_returns_by_decision_date": {
+              "2023": 1.3496451418059157,
+              "2024": 0.8014499091307639
+            }
+          },
+          "momentum": {
+            "net_return": 2.784342542737914,
+            "daily_sharpe": 1.5627632198753607,
+            "daily_open_max_drawdown": 0.34511653946136434,
+            "turnover": 48.35853110607909,
+            "fees_initial_equity_units": 0,
+            "trades": 204,
+            "year_returns_by_decision_date": {
+              "2023": 1.2117457554854396,
+              "2024": 0.7110205968982717
+            }
+          },
+          "weekly_equal": {
+            "net_return": 3.0210157101163784,
+            "daily_sharpe": 1.6377376614190085,
+            "daily_open_max_drawdown": 0.35570764286483825,
+            "turnover": 3.7482974250405183,
+            "fees_initial_equity_units": 0,
+            "trades": 210,
+            "year_returns_by_decision_date": {
+              "2023": 1.283848565829791,
+              "2024": 0.760631492944638
+            }
+          },
+          "passive_equal": {
+            "net_return": 3.160827578029438,
+            "daily_sharpe": 1.6916071058246442,
+            "daily_open_max_drawdown": 0.3407370745686593,
+            "turnover": 2,
+            "fees_initial_equity_units": 0,
+            "trades": 4,
+            "year_returns_by_decision_date": {
+              "2023": 1.2958196412275225,
+              "2024": 0.812349499634361
+            }
+          },
+          "btc_hold": {
+            "net_return": 4.557177536740551,
+            "daily_sharpe": 1.9969776085250581,
+            "daily_open_max_drawdown": 0.2623235045745522,
+            "turnover": 2,
+            "fees_initial_equity_units": 0,
+            "trades": 2,
+            "year_returns_by_decision_date": {
+              "2023": 1.6532160226941337,
+              "2024": 1.0945062479675784
+            }
+          },
+          "eth_hold": {
+            "net_return": 1.764477619318325,
+            "daily_sharpe": 1.1781259107734448,
+            "daily_open_max_drawdown": 0.4530176176250008,
+            "turnover": 2,
+            "fees_initial_equity_units": 0,
+            "trades": 2,
+            "year_returns_by_decision_date": {
+              "2023": 0.9384232597609101,
+              "2024": 0.42614756885413296
+            }
+          }
+        },
+        "reversal_vs_equal_weekly_mean": 0.000594090853690834,
+        "adjusted_ci": [
+          -0.0013559899151732273,
+          0.0025372130347223955
+        ],
+        "year_mean_delta": {
+          "2023": 0.00046566743471214314,
+          "2024": 0.0007225142726695247
+        }
+      },
+      "base": {
+        "strategies": {
+          "reversal": {
+            "net_return": 2.35735528123809,
+            "daily_sharpe": 1.4396412168225408,
+            "daily_open_max_drawdown": 0.40321010674300184,
+            "turnover": 49.169473179642004,
+            "fees_initial_equity_units": 0.4934945889533698,
+            "trades": 204,
+            "year_returns_by_decision_date": {
+              "2023": 1.0853230435903192,
+              "2024": 0.6099928936946373
+            }
+          },
+          "momentum": {
+            "net_return": 2.0149551449928804,
+            "daily_sharpe": 1.3371225087829863,
+            "daily_open_max_drawdown": 0.3728236897839643,
+            "turnover": 48.23442211597123,
+            "fees_initial_equity_units": 0.46614190654988746,
+            "trades": 204,
+            "year_returns_by_decision_date": {
+              "2023": 0.9657953572920059,
+              "2024": 0.5337075315642987
+            }
+          },
+          "weekly_equal": {
+            "net_return": 2.9507953130288698,
+            "daily_sharpe": 1.620141598493014,
+            "daily_open_max_drawdown": 0.35726329526281075,
+            "turnover": 3.743619411703207,
+            "fees_initial_equity_units": 0.0443538055318608,
+            "trades": 210,
+            "year_returns_by_decision_date": {
+              "2023": 1.266345816151913,
+              "2024": 0.7432446914641777
+            }
+          },
+          "passive_equal": {
+            "net_return": 3.1218987642208607,
+            "daily_sharpe": 1.6818814125436548,
+            "daily_open_max_drawdown": 0.34073707456865965,
+            "turnover": 1.9953219866626855,
+            "fees_initial_equity_units": 0.024142420241602822,
+            "trades": 4,
+            "year_returns_by_decision_date": {
+              "2023": 1.285079766325791,
+              "2024": 0.8038314569860787
+            }
+          },
+          "btc_hold": {
+            "net_return": 4.505184435471156,
+            "daily_sharpe": 1.9870557895655834,
+            "daily_open_max_drawdown": 0.26232350457455245,
+            "turnover": 1.9953219866626855,
+            "fees_initial_equity_units": 0.030674563972012136,
+            "trades": 2,
+            "year_returns_by_decision_date": {
+              "2023": 1.6408042427531901,
+              "2024": 1.0846620686021313
+            }
+          },
+          "eth_hold": {
+            "net_return": 1.7386130929705645,
+            "daily_sharpe": 1.1697854712007163,
+            "daily_open_max_drawdown": 0.45301761762500126,
+            "turnover": 1.9953219866626855,
+            "fees_initial_equity_units": 0.017610276511193505,
+            "trades": 2,
+            "year_returns_by_decision_date": {
+              "2023": 0.9293552898983894,
+              "2024": 0.41944467528051455
+            }
+          }
+        },
+        "reversal_vs_equal_weekly_mean": -0.0014798867983107122,
+        "adjusted_ci": [
+          -0.003131000463944504,
+          -0.00001789768686339399
+        ],
+        "year_mean_delta": {
+          "2023": -0.0017018804587526444,
+          "2024": -0.0012578931378687797
+        }
+      },
+      "adverse": {
+        "strategies": {
+          "reversal": {
+            "net_return": 1.662964675580862,
+            "daily_sharpe": 1.2102165460239713,
+            "daily_open_max_drawdown": 0.4235239925699057,
+            "turnover": 49.04216613574749,
+            "fees_initial_equity_units": 0.8620566777546925,
+            "trades": 204,
+            "year_returns_by_decision_date": {
+              "2023": 0.8507665787616003,
+              "2024": 0.438844155789071
+            }
+          },
+          "momentum": {
+            "net_return": 1.4019642619719503,
+            "daily_sharpe": 1.1112758211674758,
+            "daily_open_max_drawdown": 0.3993465963080932,
+            "turnover": 48.11146888622299,
+            "fees_initial_equity_units": 0.8181742347881535,
+            "trades": 204,
+            "year_returns_by_decision_date": {
+              "2023": 0.7472242495996952,
+              "2024": 0.37473152774880614
+            }
+          },
+          "weekly_equal": {
+            "net_return": 2.8817952064610544,
+            "daily_sharpe": 1.6024488175470546,
+            "daily_open_max_drawdown": 0.35881540054963756,
+            "turnover": 3.7389849621913043,
+            "fees_initial_equity_units": 0.08779296037160775,
+            "trades": 210,
+            "year_returns_by_decision_date": {
+              "2023": 1.2490257259522535,
+              "2024": 0.7259896859638963
+            }
+          },
+          "passive_equal": {
+            "net_return": 3.0833324735446404,
+            "daily_sharpe": 1.672054916476841,
+            "daily_open_max_drawdown": 0.340737074568659,
+            "turnover": 1.9906875371507826,
+            "fees_initial_equity_units": 0.048060015091615525,
+            "trades": 4,
+            "year_returns_by_decision_date": {
+              "2023": 1.2744399061100817,
+              "2024": 0.7953134143377996
+            }
+          },
+          "btc_hold": {
+            "net_return": 4.453675518025744,
+            "daily_sharpe": 1.9770056318784732,
+            "daily_open_max_drawdown": 0.26232350457455156,
+            "turnover": 1.9906875371507826,
+            "fees_initial_equity_units": 0.061063472206618924,
+            "trades": 2,
+            "year_returns_by_decision_date": {
+              "2023": 1.6285080470518416,
+              "2024": 1.074817889236686
+            }
+          },
+          "eth_hold": {
+            "net_return": 1.712989429063537,
+            "daily_sharpe": 1.1614057432026932,
+            "daily_open_max_drawdown": 0.4530176176250008,
+            "turnover": 1.9906875371507826,
+            "fees_initial_equity_units": 0.03505655797661211,
+            "trades": 2,
+            "year_returns_by_decision_date": {
+              "2023": 0.9203717651683287,
+              "2024": 0.4127417817069037
+            }
+          }
+        },
+        "reversal_vs_equal_weekly_mean": -0.003542902225066778,
+        "adjusted_ci": [
+          -0.005162615865589499,
+          -0.0020776683635650704
+        ],
+        "year_mean_delta": {
+          "2023": -0.003857613525476166,
+          "2024": -0.0032281909246573894
+        }
+      }
+    },
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "same 2023-24 historical validation reused, not blind",
+      "daily open fills hypothetical; costs not measured; no borrow/funding or short execution",
+      "cointegration test assumes I(1); p-values not structural break tests; no level spread traded",
+      "weekly strategy fully invested, not market neutral; no cash interest",
+      "event association descriptive; shock measured using initial overlapping information, not causal",
+      "raw response bytes not retained; derived daily values and hashes retained"
+    ],
+    "event": {
+      "development": {
+        "4": {
+          "n": 57,
+          "mean_signed_followthrough": -0.0002817391207261485,
+          "ci95": [
+            -0.0031695737097474992,
+            0.0029741012286397957
+          ],
+          "corr": 0.0013997427362523573
+        },
+        "24": {
+          "n": 57,
+          "mean_signed_followthrough": 0.0011577199040150486,
+          "ci95": [
+            -0.005311828122026229,
+            0.007577070279309023
+          ],
+          "corr": 0.1263016653444435
+        },
+        "72": {
+          "n": 57,
+          "mean_signed_followthrough": -0.0010892859345366743,
+          "ci95": [
+            -0.013853654089106198,
+            0.013304206988470756
+          ],
+          "corr": -0.044533434430775024
+        }
+      },
+      "validation": {
+        "4": {
+          "n": 55,
+          "mean_signed_followthrough": -0.0010598829201961403,
+          "ci95": [
+            -0.003232165594361795,
+            0.0011050597485379257
+          ],
+          "corr": -0.2924478205715248
+        },
+        "24": {
+          "n": 55,
+          "mean_signed_followthrough": 0.001345037915144493,
+          "ci95": [
+            -0.0034316220200660045,
+            0.006436424980497304
+          ],
+          "corr": -0.08769100146515335
+        },
+        "72": {
+          "n": 55,
+          "mean_signed_followthrough": 0.004042501601284926,
+          "ci95": [
+            -0.0037433305507725834,
+            0.011675446762829984
+          ],
+          "corr": 0.047391341583819795
+        }
+      }
+    }
+  }
+}
