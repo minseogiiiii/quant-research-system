@@ -1,0 +1,257 @@
+{
+  "source_commit": "02d5c004a21b31180b360df4bd3eb2bdc858c44b",
+  "run_id": 47997025115,
+  "job_id": 147242780758,
+  "artifact_id": 16140215026,
+  "artifact_api_digest": "sha256:5aa8b15975133858e004184be7ec629aa2ebe388ac965b178002e2596b01e5d2",
+  "artifact_report_sha256": "2006e0ef244e13e9b15b4294512d167e755a799fec57417bd16c4f6db17a6f67",
+  "decision": "BLOCKED_DATA_GRID: 364/384 files admitted; 20 rejected despite checksum agreement. No carry model evaluated. No alpha claim. Original gate unchanged.",
+  "independent_audit": {
+    "status": "PASS_RECEIPT_AND_ARTIFACT_RECONCILIATION",
+    "assertions": 1101,
+    "limitations": "Checks receipt metadata and hashes, no independent source byte replay or carry calculations because no portfolio results exist."
+  },
+  "report": {
+    "scope": "RETROSPECTIVE_NOT_BLIND",
+    "code_sha256": "db86fd0017b42f64d29777a8d3b65f48908c216cb635c8188519b3fedbebe02b",
+    "protocol_sha256": "31b4a698fb9870de3fa363736c6f5d39d6a03d41e71a4b0c4cc387c465dccf5c",
+    "files": 384,
+    "verified_files": 364,
+    "rows": 204654,
+    "rejected": [
+      {
+        "symbol": "BTCUSDT",
+        "kind": "spot",
+        "month": "2021-02",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2021-02.zip",
+        "sha256": "8cd20f5058dc7585cfa874a3ab0e5fd0096f369c182d8fda80dc16495050e018",
+        "bytes": 41575,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "spot",
+        "month": "2021-03",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2021-03.zip",
+        "sha256": "748783e9715835dd334fbc0cbbff0518962ebbcbe0430acb65f2f506193bad2d",
+        "bytes": 45712,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "spot",
+        "month": "2021-04",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2021-04.zip",
+        "sha256": "e5a33803814e6771c4c85e8f2e28e90e46d40f14ca3180a8c10c305cf07fab74",
+        "bytes": 43918,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "mark",
+        "month": "2021-07",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2021-07.zip",
+        "sha256": "569b41a00797933a3e2dd9ceaed3e2d4f7bc0526ce2dd06d1190835732958ca7",
+        "bytes": 19625,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "spot",
+        "month": "2021-08",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2021-08.zip",
+        "sha256": "5cadb462255761842326a2c4b5fe2a91c8a2135c3ba6dd5f0969877f0722f4be",
+        "bytes": 44883,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "spot",
+        "month": "2021-09",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2021-09.zip",
+        "sha256": "0d344f8ab39d910c148b89fada91256afcb3e8b20eb812ebc158ac8ac527ea07",
+        "bytes": 42473,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "spot",
+        "month": "2021-12",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2021-12.zip",
+        "sha256": "b01133a69b22aa7904742a06a892ff3811152377f61e23977051a937afe2fbaa",
+        "bytes": 43757,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "mark",
+        "month": "2022-07",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-07.zip",
+        "sha256": "baafc36bfebd44d4356b8c5cae3a92dba09e03a841e7ef13a358ebe6960e4903",
+        "bytes": 22560,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "mark",
+        "month": "2022-10",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-10.zip",
+        "sha256": "9804dbd86adbd447d60edf955fd668de3e426fa3c6596a13d69ae539a2549864",
+        "bytes": 21128,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "mark",
+        "month": "2023-02",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip",
+        "sha256": "f15d23370f252082d8741819800b82f62ac8bbc9001b53ab6abb5d65ccb3ed3d",
+        "bytes": 20177,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "kind": "spot",
+        "month": "2023-03",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip",
+        "sha256": "7f2afb8e0179a57ac31eab5205660298ba5eb77039ac2e21aef9b715ff3d06ce",
+        "bytes": 44928,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "spot",
+        "month": "2021-02",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2021-02.zip",
+        "sha256": "f2e871ec862f36045bfa06a05210832d6b772a101a62b18bc7acddf906083b44",
+        "bytes": 39318,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "spot",
+        "month": "2021-03",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2021-03.zip",
+        "sha256": "64d15bc69f1788ccfa775cea47bf2f614a2ccb4eccf66257f512c8cd99d497ad",
+        "bytes": 43093,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "spot",
+        "month": "2021-04",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2021-04.zip",
+        "sha256": "299b928009158743a92860a66c75ba898243ecbdfa8ef9b346c0a7fd553bcbff",
+        "bytes": 41907,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "spot",
+        "month": "2021-08",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2021-08.zip",
+        "sha256": "9e390848fe76625e72b8f4eac86d405ed33c79ca9d79d9af14266c54d9d215af",
+        "bytes": 43105,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "spot",
+        "month": "2021-09",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2021-09.zip",
+        "sha256": "c10a61248a5c92280e35beadcfdf33220fdc0561ab1973893a4fe5a3335d3b78",
+        "bytes": 40803,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "spot",
+        "month": "2021-12",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2021-12.zip",
+        "sha256": "7cec67435b94112e7d1a8ec45b4d0167735102d12cb8649699aedf5018b09a80",
+        "bytes": 41944,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "mark",
+        "month": "2022-10",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2022-10.zip",
+        "sha256": "95311f377e0ec8ef14e2c8c81599760b03a5f97dee3d1128c8d5077d29d2c2b1",
+        "bytes": 21121,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "mark",
+        "month": "2023-02",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-02.zip",
+        "sha256": "47b99057e2ea8bda8a6d266a34066b8c23954c4b1fb2a21d29f3697b2f69358d",
+        "bytes": 19402,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "HOURLY_GRID"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "kind": "spot",
+        "month": "2023-03",
+        "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-03.zip",
+        "sha256": "90d268be1e0d39f7411f88ca3c0f21fe110fee7ff3c1dd054555e1fea6e22d8d",
+        "bytes": 41120,
+        "checksum_verified": true,
+        "status": "REJECT",
+        "reason": "KLINE_TIME"
+      }
+    ],
+    "coverage_pass": false,
+    "products": {},
+    "execution_authorized": false,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "hourly mark open approximates funding notional; settlement jitter within 60s",
+      "hourly mark high and fixed 5% margin buffer are stress proxy, not exchange liquidation model",
+      "equal base quantity neutralizes price changes only under ideal fills, basis remains",
+      "separate monthly round trips conservative; no continuous roll or transfers",
+      "USDT denomination not USD; no interest, tax, credit, operational or legal risk cost",
+      "no actual order book fill, historical fee schedule or availability attestation",
+      "2023-24 reused retrospective; no blind claim; raw ZIPs not retained"
+    ]
+  }
+}
