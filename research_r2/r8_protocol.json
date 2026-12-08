@@ -1,0 +1,18 @@
+{
+  "status": "fixed before this run; reused retrospective development, not independent holdout",
+  "input": "R3 archived derived rows, exact SHA; no new price requests",
+  "train": "2021-22",
+  "validation": "2023-24",
+  "primary_asset": "BTC; ETH correlated descriptive replication",
+  "target": "squared one-hour simple open-to-open return; proxy for endpoint risk, not intrahour realized variance",
+  "matched_rule": "chronological greedy selection of pairs with unique event and control timestamps, reject overlapping 60min intervals, both in same split; schedule only",
+  "models": {
+    "pooled": "mean squared returns across development event and control windows",
+    "calendar": "separate historical control mean and event-type second moment shrunk toward pooled event mean with 8 pseudo-observations",
+    "prevol": "event calendar variance times clipped pre-event 15min volatility ratio to type development median [0.25,4], normalized to mean multiplier 1 in development within type; controls unchanged; no event-time or post-event features"
+  },
+  "tests": "two BTC primary paired QLIKE comparisons: pooled vs calendar and calendar vs prevol. 97.5% marginal two-sided month-cluster bootstrap CIs (Bonferroni across 2). Positive adjusted lower bound and positive point improvement each validation year required for research-candidate status. ETH secondary descriptive. MSE and calibration secondary.",
+  "tail": "90th percentile of development absolute return / sqrt(forecast variance), separately model-specific pooled across event/control; evaluate coverage and pinball; no validation fitting",
+  "allocation": "illustrative risk-budget weights min(1,sqrt(development control variance / forecast variance)); compare squared exposed returns with static weight equal to development mean weight; report realized exposure and same-realized-exposure descriptive comparator; no trading return or alpha claim, no cost modeled",
+  "no_orders": true
+}
