@@ -1,0 +1,48 @@
+name: R9 relative value
+on:
+  push:
+    branches: [research/r9-relative-value-20261208]
+    paths:
+      - 'research_r2/run_r9.py'
+      - 'research_r2/r9_protocol.json'
+      - '.github/workflows/r9_relative.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R9: fixed relative value study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned statistical dependencies
+        run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 statsmodels==0.14.4 patsy==1.0.1 packaging==24.2 python-dateutil==2.9.0.post0 pytz==2025.2 tzdata==2025.2 six==1.17.0
+      - name: Offline smoke
+        run: python research_r2/run_r9.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r6-information-persistence
+          path: ${{ runner.temp }}/r6
+          run-id: 47969493313
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: r8b-adaptive-portfolio
+          path: ${{ runner.temp }}/r8b
+          run-id: 47988402810
+          github-token: ${{ github.token }}
+      - name: Fixed historical relative value study
+        run: python research_r2/run_r9.py "$RUNNER_TEMP/r6/r6-study.json" "$RUNNER_TEMP/r8b/r8b-study.json" "$RUNNER_TEMP/r9-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r9-relative-value
+          path: ${{ runner.temp }}/r9-study.json
+          if-no-files-found: error
+          retention-days: 30

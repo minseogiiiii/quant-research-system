@@ -1,0 +1,13 @@
+{
+  "status": "fixed before run; retrospective not blind",
+  "scope": "Coinbase BTC-USD ETH-USD daily 2020-12-01 through 2024-12-31, R6 event outcomes 2021-24",
+  "train": "2021-22 (weekly requires 60 completed returns)",
+  "validation": "2023-24; no 2025+ prices",
+  "primary": "ETH relative to BTC; fixed 5d residual reversal after 60d return OLS, weekly nonoverlapping rotation",
+  "cointegration": "Engle-Granger ETH log level on BTC log level, intercept, fixed lag5, no autolag, development and validation separately; ADF levels and returns descriptive; reject level spread strategy unless both EG p<.05; no level strategy executed in this run",
+  "signal": "Monday UTC 00 decision based on prior completed daily closes; fit ETH log returns on BTC log returns with intercept using 60 completed returns; z=sum last5 fitted residuals/(residual sample sd*sqrt5); enter next Tuesday open, exit next Tuesday open; no overlapping weekly positions, each window contained in partition",
+  "rotation": "reversal ETH weight=1 if z<-1, 0 if z>1, else .5; momentum opposite descriptive; benchmark weekly rebalanced 50/50, passive 50/50 and individual buy/hold; long only, no borrowing, zero interest, 0/47/94bps per traded notional on both legs, including initial and terminal trades",
+  "primary_tests": "BTC/ETH joint pair only; weekly relative return (ETH minus BTC) signed reversal mean and net reversal vs weekly equal-weight mean incremental at base cost, 97.5% month cluster intervals; require positive adjusted lower bounds, positive both validation years, net terminal wealth and daily Sharpe above weekly equal weight at both costs and passive mix; no promotion solely retrospective",
+  "event": "R6 nonoverlapping 115 events; 24h primary diagnostic, 4/72 descriptive; pre-event 60 completed return beta, relative initial shock ETH log shock-beta*BTC shock; subsequent relative arithmetic ETH return-BTC return, sign alignment; no short execution claims",
+  "limitations": "estimated beta not a stable hedge; weekly signal in-sample residual standardization; historical prices and execution hypothetical; no live, no paid data, no orders"
+}
