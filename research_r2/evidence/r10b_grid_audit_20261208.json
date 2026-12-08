@@ -1,0 +1,30 @@
+{
+  "source_commit": "1de266d0e6f9231a128751ee6a7f8acb597e92ba",
+  "run_id": 47997465115,
+  "job_id": 147244215568,
+  "artifact_id": 16139632085,
+  "artifact_api_digest": "sha256:58187db7f0fb013d87831118cbc7ef4dee9b5352b826ae64f8d3a934f4161895",
+  "artifact_report_sha256": "e9e86ee505151a2647ff7e4c3f14e5818a2cb4f1b0fcefa15175c27f708466e6",
+  "decision": "Original complete-grid R10 remains BLOCKED. All six mark archives reconstructable from ten exact checksum daily files; 240 mark hours recoverable. Remaining 38 spot hours across 14 files unresolved. No performance evaluated.",
+  "independent_audit": "Downloaded artifact SHA256 and JSON SHA256 verified, aggregate and all 20 per-file missing/recovered set partitions checked. Raw archives not independently replayed.",
+  "report": {
+    "scope": "DATA_DIAGNOSTICS_ONLY",
+    "original_gate": "BLOCKED_UNCHANGED",
+    "files": 20,
+    "status_counts": {
+      "UNRESOLVED": 14,
+      "FULL_GRID_RECONSTRUCTABLE": 6
+    },
+    "monthly_missing_hours": 278,
+    "daily_recovered_hours": 240,
+    "remaining_missing_hours": 38,
+    "invalid_row_reasons": {
+      "CLOSE_NOT_FULL_HOUR": 10
+    },
+    "execution_authorized": false,
+    "no_strategy_evaluation": true,
+    "limitations": [
+      "No imputation, no vendor outage inference from missing data alone; daily full grid plus exact overlap required. No original gate relaxation. No prices or performance exported."
+    ]
+  }
+}
