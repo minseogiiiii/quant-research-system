@@ -1,0 +1,95 @@
+{
+  "source_commit": "7b784eb8f89f781dee0b96a42292ac5f5b459d24",
+  "run_id": 48499635193,
+  "job_id": 148990436659,
+  "artifact_id": 16380820987,
+  "artifact_digest": "sha256:cef90987c99294e1340a00c6c108a9ccf0260873d3b43155be69fed5933a8ce8",
+  "provenance": "Actual CI stdout parsed; artifact digest checked from API; no independent raw replay",
+  "report": {
+    "scope": "exploratory matched-control pilot; not holdout or execution",
+    "protocol_sha256": "184f860ebc17ab5bfe7c59d2d12586206b98310d7d478e6009e292a0a198527d",
+    "code_sha256": "73ef9ef2c3d486e90211f995445842e0dbc2c4e2fcd1dea0274d549d76206798",
+    "validated_days": 12,
+    "blocked": [],
+    "provenance": [
+      {
+        "day": "2024-01-01",
+        "perp_sha256": "19bb9f0d6b88db48e787ae2aaec04f19295c366fadb2e02abaa000529ac93d89",
+        "liquidation_sha256": "b1acbb349ce22dbb082e954d4cb5195f65b0e006a864c87c150071f8f9a5ad41"
+      },
+      {
+        "day": "2024-02-01",
+        "perp_sha256": "a2a34ebd91f8ff889619764236b42bbbbc44a20e8b7a8aac1c762f21fbc316ff",
+        "liquidation_sha256": "55644c942dd2042dd8d3a707d4ac2db770a864fae1cea78f20ea04073db03aa7"
+      },
+      {
+        "day": "2024-03-01",
+        "perp_sha256": "0bc57481cdd27f873a97091896bae2a40cf00a62af50201c3b0ccd29e14c52fb",
+        "liquidation_sha256": "1d3cffe952f15c8735941e26b76f3957eefc930fddcd3e0b993991532b93ebc9"
+      },
+      {
+        "day": "2024-04-01",
+        "perp_sha256": "65d587e0bb43d60a4727a6486530de71b5f367a184a89cd5319ad490065bf914",
+        "liquidation_sha256": "8acca79ed4f97dee6f69eb6723ee464fd3d82d57cc35609c4478ec2ed9b99e32"
+      },
+      {
+        "day": "2024-05-01",
+        "perp_sha256": "66b811fb5578b21ce6b68e8583f945fbf52071a40b7bff346940a2d47f89d0be",
+        "liquidation_sha256": "3f1b855e3ad38a9254cc7af7de0399c374dc0b30e1727ea8932b884ff996a60c"
+      },
+      {
+        "day": "2024-06-01",
+        "perp_sha256": "e36572e0fcd8c41d94a3fe7b8b7b8873a0c6d337fe40b66bee6efc4b63745dad",
+        "liquidation_sha256": "fab31d23e5d2a0b95e49ed4959e3937a61efd7641f39ffe19871c65169c06fd5"
+      },
+      {
+        "day": "2024-07-01",
+        "perp_sha256": "064565e4e36362b6da871bca0a60b5f91161ef3694844e38401410cc255bb9ec",
+        "liquidation_sha256": "ae5d38afe03fb231020656b507111aacaa2300dcf4042b6326cd3749b585a213"
+      },
+      {
+        "day": "2024-08-01",
+        "perp_sha256": "d5047ceaabdab801fb3bf36834742610c0240c2a7d7db8352798cdba87dee78a",
+        "liquidation_sha256": "17ff8b8116648e85ab0e1244c90973666deb7ccba48d46190b08676b97c6f095"
+      },
+      {
+        "day": "2024-09-01",
+        "perp_sha256": "2004c458cc32e9df49180a74475b836d0211cf0cede0856cba7c125e551a96c0",
+        "liquidation_sha256": "efd289a08e5c53a4e6a388f015e077f778c6b50ca0c389b9025d058f05c24b7e"
+      },
+      {
+        "day": "2024-10-01",
+        "perp_sha256": "984d19a0651d0982eeca76d63285f43ba7fa27ecd142f2650c94dd9bbd8e3857",
+        "liquidation_sha256": "da8b40c2a17eb9fbd7d1418907fc853384165e522c250ca078f26125cb19562d"
+      },
+      {
+        "day": "2024-11-01",
+        "perp_sha256": "8fd920bd21fc71070b69c6a3a73ba264e90d44f96934bc0110519aa7b960ef41",
+        "liquidation_sha256": "c27cc66ee754b98d158a0d2fe2117d126150cf9ee70b1471f22b6ae367a333cb"
+      },
+      {
+        "day": "2024-12-01",
+        "perp_sha256": "ae3c0a53baffb52c22b69b327aad4b6000d50a9fb436f5ff846feb0cc1971faa",
+        "liquidation_sha256": "df836c1d853bc1c96b1948cb8b6f2e13b72ab0888cb88f190f3b253156ace9bc"
+      }
+    ],
+    "paired_days": 11,
+    "pairs": 33,
+    "treatment_candidates": 159,
+    "control_candidates": 172,
+    "decision": "MECHANISM_NOT_SUPPORTED",
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "mean_treated_bps": -8.83533009300892,
+    "mean_control_bps": -8.101973833633116,
+    "paired_difference_bps": -0.7333562593758053,
+    "cluster_ci95_bps": [
+      -15.080874692541222,
+      13.13755873354227
+    ],
+    "hypothetical_cost_haircut_bps": {
+      "10": -18.83533009300892,
+      "25": -33.83533009300892,
+      "50": -58.83533009300892
+    }
+  }
+}
