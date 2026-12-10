@@ -1,0 +1,24 @@
+name: R11A frozen mechanism pilot
+on:
+  push:
+    branches: ['research/r11-forced-flow-discovery-20261210']
+    paths: ['research_alpha/run_r11a_pilot.py', '.github/workflows/r11a_pilot.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research_alpha/run_r11a_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11a-pilot
+          path: r11a_pilot.json
+          retention-days: 7
+          if-no-files-found: error
