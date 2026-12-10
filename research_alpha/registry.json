@@ -41,18 +41,23 @@
       "id": "R11A",
       "mechanism": "post-liquidation exhaustion; forced takers pay impact, liquidity suppliers re-enter",
       "edge": "condition on observed liquidation deceleration beyond price/flow baseline; not speed arbitrage",
-      "status": "Hypothesis",
+      "status": "Data Eligible (exploratory observed snapshot only; no executable claim)",
       "data": "timestamped liquidation snapshots, trade flow, quotes, OI; snapshot censoring",
       "risk": "persistent fundamental shock and missing forced orders",
       "horizon": "5-30 min, unverified",
       "cost": "10/25/50 bps round trip illustrative",
-      "priority": 1
+      "priority": 1,
+      "pilot": {
+        "protocol_commit": "d564c7b5c40baeda508c4e8d67863fe937ed969a",
+        "workflow_commit": "7b784eb8f89f781dee0b96a42292ac5f5b459d24",
+        "status": "submitted; outcome not yet verified"
+      }
     },
     {
       "id": "R11B",
       "mechanism": "OI contraction and aggressive flow jointly identify deleveraging-like episodes",
       "edge": "incremental prediction versus return, volatility, signed volume",
-      "status": "Hypothesis",
+      "status": "Blocked (point-in-time availability assumption not established)",
       "data": "5m OI and 1m spot/perp klines; not actual liquidation",
       "risk": "voluntary closing and new position mix",
       "horizon": "15-60 min, unverified",
@@ -113,7 +118,19 @@
       "Binance metrics",
       "Tardis liquidation sample"
     ],
-    "notes": "Tardis first-day samples do not imply population coverage or unrestricted redistribution. Binance snapshots are censored. No live collection."
+    "notes": "Tardis first-day samples do not imply population coverage or unrestricted redistribution. Binance snapshots are censored. No live collection.",
+    "result": {
+      "status": "SCHEMA_PASS",
+      "run_id": 48499369430,
+      "artifact_id": 16380271201,
+      "files": 8,
+      "liquidation_records": 2060,
+      "price_bars": 5760,
+      "oi_rows": 576,
+      "original_oi_order_reversals_july": 49,
+      "limitations": "not PIT receipt for bars/OI, censored snapshots, all liquidation IDs absent, no quotes, sample rights do not imply redistribution rights"
+    }
   },
-  "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot"
+  "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
+  "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data."
 }
