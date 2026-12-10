@@ -41,7 +41,7 @@
       "id": "R11A",
       "mechanism": "post-liquidation exhaustion; forced takers pay impact, liquidity suppliers re-enter",
       "edge": "condition on observed liquidation deceleration beyond price/flow baseline; not speed arbitrage",
-      "status": "Data Eligible (exploratory observed snapshot only; no executable claim)",
+      "status": "Rejected (frozen R11A-PILOT-01 specification; general mechanism not disproven)",
       "data": "timestamped liquidation snapshots, trade flow, quotes, OI; snapshot censoring",
       "risk": "persistent fundamental shock and missing forced orders",
       "horizon": "5-30 min, unverified",
@@ -50,7 +50,20 @@
       "pilot": {
         "protocol_commit": "d564c7b5c40baeda508c4e8d67863fe937ed969a",
         "workflow_commit": "7b784eb8f89f781dee0b96a42292ac5f5b459d24",
-        "status": "submitted; outcome not yet verified"
+        "status": "MECHANISM_NOT_SUPPORTED",
+        "run_id": 48499635193,
+        "evidence_commit": "5eca76913a100f9ec3d34dc4a7965e1de2fbd7a8",
+        "validated_days": 12,
+        "pairs": 33,
+        "paired_days": 11,
+        "mean_treated_bps": -8.83533009300892,
+        "mean_control_bps": -8.101973833633116,
+        "delta_bps": -0.7333562593758053,
+        "ci95_bps": [
+          -15.080874692541222,
+          13.13755873354227
+        ],
+        "audit": "arithmetic reconciliation only; raw replay and CI not independently verified"
       }
     },
     {
@@ -132,5 +145,6 @@
     }
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
-  "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data."
+  "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
+  "next_decision": "Do not optimize R11A thresholds after pilot. Prioritize R11B point-in-time audit; if blocked, test independently observable DeFi collateral liquidation spillover data before additional speculative models."
 }
