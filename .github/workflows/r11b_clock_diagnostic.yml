@@ -1,0 +1,24 @@
+name: R11B source clock diagnostic
+on:
+  push:
+    branches: ['research/r11-forced-flow-discovery-20261210']
+    paths: ['research_alpha/r11b_clock_diagnostic.py', '.github/workflows/r11b_clock_diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research_alpha/r11b_clock_diagnostic.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11b-clock-diagnostic
+          path: r11b_clock_diagnostic.json
+          retention-days: 7
+          if-no-files-found: error
