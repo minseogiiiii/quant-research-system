@@ -1,0 +1,40 @@
+name: R10D continuous carry
+on:
+  push:
+    branches: [research/r10d-continuous-carry-20261210]
+    paths:
+      - 'research_r2/run_r10d.py'
+      - 'research_r2/r10d_protocol.json'
+      - '.github/workflows/r10d_continuous.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  study:
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'R10D: fixed continuous carry study'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline accounting smoke
+        run: python research_r2/run_r10d.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: r10c-endpoint-carry
+          path: ${{ runner.temp }}/r10c
+          run-id: 48068863152
+          github-token: ${{ github.token }}
+      - name: Continuous historical carry
+        run: python research_r2/run_r10d.py "$RUNNER_TEMP/r10c/r10c-study.json" "$RUNNER_TEMP/r10d-study.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r10d-continuous-carry
+          path: ${{ runner.temp }}/r10d-study.json
+          if-no-files-found: error
+          retention-days: 30

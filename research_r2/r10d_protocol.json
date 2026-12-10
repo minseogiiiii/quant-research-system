@@ -1,0 +1,16 @@
+{
+  "status": "fixed before continuous outcomes; retrospective 2023-24 reused; no blind claim",
+  "input": "R10C report SHA 523981c4ae17ffe3611108605a334c107fd551691ceff59682d175ce4c9a8d25; refetch only 96 mark archives, exact prior checksums and daily repairs; compare every retained hourly mark, recover first 00:00 UTC missing at each month boundary",
+  "scope": "BTCUSDT ETHUSDT Jan2021-Dec2024, independent 2-year development and validation start/end; no 2025+ market requests",
+  "strategies": "fixed base quantity, quarterly target 40% spot and monthly target 40%; initial 40% after fees, remainder in margin, equal quantity spot/short, only changed quantity incurs fees; quarter primary, fixed/monthly diagnostics; no additions of capital; assumed simultaneous fills and frictionless collateral transfer/reset at rebalance; 5% fixed maintenance stress proxy, no margin transfer outside scheduled rebalances; on breach no full-path return claim",
+  "funding": "all interior scheduled timestamps including month boundary; hourly mark open approximation; negative payment before hourly high, positive after; prior R10C original rate and raw timestamp; no payment at entry/exit",
+  "benchmark": "FRED TB3MS monthly discount rates as published retrospective, 90-day simple investment-yield approximation d*365/(360-90*d); compound simple monthly accrued yields prorated by exposure days; proxy not tradable T-bill return, no cash allocation to crypto model; fixed 3/5/7% annual hurdle diagnostics optional",
+  "costs_bps": [
+    0,
+    10,
+    25,
+    47
+  ],
+  "primary": "BTC quarterly 25bps vs T-bill proxy; require positive mean monthly excess with 95% 3-month moving-block bootstrap, positive each year, positive 47bps excess, zero stress proxy breach; ETH secondary; no promotion solely retrospective",
+  "limitation": "month-end equity marked at executable-price proxies not mark; hourly futures risk complete but spot intramonth gaps and absence of full portfolio equity path; no true drawdown, historical liquidation tiers or exact funding notional; USDT vs USD, transfer, custody, funding availability, cash yield/credit risk, taxes unmodeled; no live or paid actions"
+}
