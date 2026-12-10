@@ -70,18 +70,24 @@
       "id": "R11B",
       "mechanism": "OI contraction and aggressive flow jointly identify deleveraging-like episodes",
       "edge": "incremental prediction versus return, volatility, signed volume",
-      "status": "Blocked (point-in-time availability assumption not established)",
+      "status": "Data Eligible (vendor receipt only; true measurement and local execution latency unknown)",
       "data": "5m OI and 1m spot/perp klines; not actual liquidation",
       "risk": "voluntary closing and new position mix",
       "horizon": "15-60 min, unverified",
       "cost": "10/25/50 bps",
-      "priority": 2
+      "priority": 2,
+      "pilot": {
+        "id": "R11B-PILOT-01",
+        "protocol_commit": "8bb0dc2d96881faa345df57fae08bfdaf0774023",
+        "workflow_commit": "889b76386d29722ca9b6bce1214b1420c898124c",
+        "status": "submitted; not yet verified"
+      }
     },
     {
       "id": "R11C",
       "mechanism": "liquidity replenishment after forced flow",
       "edge": "conditional depth recovery distinguishes continuation/reversal",
-      "status": "Hypothesis",
+      "status": "BBO Data Eligible (two dates); depth and trades pending; no mechanism tested",
       "data": "synchronized L2, trades and liquidation snapshots",
       "risk": "queue and adverse selection",
       "horizon": "seconds-5 min, unverified",
@@ -115,7 +121,10 @@
     "https://www.inderscience.com/info/inarticle.php?artid=157782",
     "https://docs.tardis.dev/downloadable-csv-files/data-types",
     "https://docs.tardis.dev/historical-data-details/binance-futures",
-    "https://github.com/binance/binance-public-data"
+    "https://github.com/binance/binance-public-data",
+    "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "https://docs.tardis.dev/downloadable-csv-files/data-types",
+    "https://docs.tardis.dev/downloadable-csv-files"
   ],
   "preflight": {
     "dates": [
@@ -142,9 +151,19 @@
       "oi_rows": 576,
       "original_oi_order_reversals_july": 49,
       "limitations": "not PIT receipt for bars/OI, censored snapshots, all liquidation IDs absent, no quotes, sample rights do not imply redistribution rights"
+    },
+    "r11bc": {
+      "status": "SCHEMA_PASS",
+      "run_id": 48615392700,
+      "artifact_id": 16437497702,
+      "evidence_commit": "a0e04cc9b714dc8b8e452c8c44c4227c02a7d292",
+      "ticker_rows": 230135,
+      "quote_rows": 2327695,
+      "observed_oi_value_records_including_initial": 26614,
+      "limitations": "OI normalized field; change time not poll freshness; BBO update weighted not time weighted; not execution; two 2024 sample dates only"
     }
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Do not optimize R11A thresholds after pilot. Prioritize R11B point-in-time audit; if blocked, test independently observable DeFi collateral liquidation spillover data before additional speculative models."
+  "next_decision": "Complete frozen R11B pilot, then assess marginal value of depth and time-weighted absorption; no tuning after outcome."
 }
