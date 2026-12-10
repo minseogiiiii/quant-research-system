@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "as_of": "2026-12-10",
+  "base_commit": "d96704cc70335a10d183c134e90d6f0d00d9a267",
+  "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+  "execution_authorized": false,
+  "history_audit": {
+    "scope": "partial; R10D evidence, README and branch names directly inspected; full per-trial inventory pending",
+    "r10d": {
+      "source_commit": "a1462d290b2a42083b81dbaf16f14ad3535d9bbf",
+      "run_id": 48486456242,
+      "artifact_id": 16372367971,
+      "artifact_digest": "sha256:d5577e10d9dd71f85f1c3855e86a680bb048c07ce8df8aa3c54a8010398c3fd9",
+      "decision": "Rejected for promotion; conditional carry not ruled out",
+      "btc_quarterly_25bps": 0.094698,
+      "eth_quarterly_25bps": 0.09815168912877403,
+      "cash_proxy": 0.1084519983436174,
+      "independent_audit": "derived decimal replay only"
+    },
+    "prior_families": [
+      "R1-R3 regime/event/macro",
+      "R4/R4B positioning and funding",
+      "R5 monetary surprise",
+      "R6 information persistence",
+      "R7/R7B consensus and vintage",
+      "R8/R8B event risk and adaptive allocation",
+      "R9 relative value",
+      "R10/R10B/R10C/R10D funding carry"
+    ],
+    "data_access_policy": {
+      "2021-2022": "previous development; not blind",
+      "2023-2024": "exploratory reused; not blind",
+      "2025+": "quarantine until access audit and explicit approval"
+    },
+    "trial_count": "UNKNOWN, do not infer count from branch count",
+    "multiple_testing": "register every specification incl failed; exploratory family tests Holm correction, block dependence and independent new holdout required",
+    "existing_coinbase": "prior L2/trade capture reported; current archive coverage and availability not independently inventoried"
+  },
+  "hypotheses": [
+    {
+      "id": "R11A",
+      "mechanism": "post-liquidation exhaustion; forced takers pay impact, liquidity suppliers re-enter",
+      "edge": "condition on observed liquidation deceleration beyond price/flow baseline; not speed arbitrage",
+      "status": "Hypothesis",
+      "data": "timestamped liquidation snapshots, trade flow, quotes, OI; snapshot censoring",
+      "risk": "persistent fundamental shock and missing forced orders",
+      "horizon": "5-30 min, unverified",
+      "cost": "10/25/50 bps round trip illustrative",
+      "priority": 1
+    },
+    {
+      "id": "R11B",
+      "mechanism": "OI contraction and aggressive flow jointly identify deleveraging-like episodes",
+      "edge": "incremental prediction versus return, volatility, signed volume",
+      "status": "Hypothesis",
+      "data": "5m OI and 1m spot/perp klines; not actual liquidation",
+      "risk": "voluntary closing and new position mix",
+      "horizon": "15-60 min, unverified",
+      "cost": "10/25/50 bps",
+      "priority": 2
+    },
+    {
+      "id": "R11C",
+      "mechanism": "liquidity replenishment after forced flow",
+      "edge": "conditional depth recovery distinguishes continuation/reversal",
+      "status": "Hypothesis",
+      "data": "synchronized L2, trades and liquidation snapshots",
+      "risk": "queue and adverse selection",
+      "horizon": "seconds-5 min, unverified",
+      "priority": 3
+    },
+    {
+      "id": "R11D",
+      "mechanism": "perpetual dislocation transmits across venues",
+      "edge": "slow basis normalization following forced pressure",
+      "status": "Hypothesis",
+      "data": "synchronized multi-venue executable bid/ask, funding and collateral",
+      "risk": "latency competition, venue access, simultaneous fill",
+      "horizon": "seconds-15 min, unverified",
+      "priority": 4
+    },
+    {
+      "id": "R11E",
+      "mechanism": "DeFi collateral liquidation produces inventory disposal",
+      "edge": "confirmed on-chain event, asset exposure and observed subsequent sale",
+      "status": "Hypothesis",
+      "data": "Aave/Compound logs, DEX swaps, block arrival and CEX quotes",
+      "risk": "MEV competition, liquidator retains collateral, oracle endogeneity",
+      "horizon": "minutes-hours, unverified",
+      "priority": 5
+    }
+  ],
+  "sources": [
+    "https://www.bis.org/publications/working-paper-1062-systemic-fragility-decentralised-markets",
+    "https://www.bankofcanada.ca/2025/03/staff-working-paper-2025-12/",
+    "https://arxiv.org/abs/2608.03616",
+    "https://www.inderscience.com/info/inarticle.php?artid=157782",
+    "https://docs.tardis.dev/downloadable-csv-files/data-types",
+    "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "https://github.com/binance/binance-public-data"
+  ],
+  "preflight": {
+    "dates": [
+      "2024-01-01",
+      "2024-07-01"
+    ],
+    "symbol": "BTCUSDT",
+    "scope": "schema and provenance only; no return analysis, no holdout, no strategy",
+    "selection": "calendar-fixed free sample days, not selected by outcome",
+    "required": [
+      "Binance perp 1m klines",
+      "Binance spot 1m klines",
+      "Binance metrics",
+      "Tardis liquidation sample"
+    ],
+    "notes": "Tardis first-day samples do not imply population coverage or unrestricted redistribution. Binance snapshots are censored. No live collection."
+  },
+  "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot"
+}
