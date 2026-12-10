@@ -124,6 +124,14 @@ def verify_csv(data, kind, day):
         raise ValueError("empty dataset")
     descending = sum(b < a for a, b in zip(times, times[1:]))
     duplicate_times = len(times) - len(set(times))
+    source_descending = descending
+    if kind == "metrics":
+        # Historical archive row order is not a receipt timestamp. Never impute.
+        # A complete, unique, exact UTC grid is required before canonical sorting.
+        if sorted(times) != list(range(start, end, 300)):
+            raise ValueError("incomplete or duplicate OI UTC grid")
+        times = sorted(times)
+        descending = 0
     gaps = None
     if kind != "liquidations":
         step = 300 if kind == "metrics" else 60000
@@ -142,6 +150,7 @@ def verify_csv(data, kind, day):
         raise ValueError("arrival order reversed")
     return dict(rows=count, first_timestamp=times[0], last_timestamp=times[-1],
                 duplicate_timestamps=duplicate_times, nonstandard_intervals=gaps,
+                source_descending_intervals=source_descending,
                 exchange_timestamp_reversals=exchange_reversals,
                 negative_latency_rows=negative_latency, adjacent_exact_repeats=exact_repeats,
                 missing_liquidation_ids=missing_ids,
