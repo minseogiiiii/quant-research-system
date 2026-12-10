@@ -1,5 +1,6 @@
 """Bounded historical schema preflight. No strategy or protected holdout."""
 import csv
+from collections import Counter
 import datetime as dt
 import gzip
 import hashlib
@@ -55,6 +56,7 @@ def verify_csv(data, kind, day):
     first = next(reader)
     count = 0
     times = []
+    original_times = []
     exchange_reversals = 0
     exact_repeats = 0
     last_row = None
@@ -91,6 +93,7 @@ def verify_csv(data, kind, day):
             record = dict(zip(first, row, strict=True))
             if record["symbol"] != SYMBOL:
                 raise ValueError("metrics symbol mismatch")
+            original_times.append(record["create_time"])
             timestamp = dt.datetime.fromisoformat(record["create_time"]).replace(tzinfo=dt.timezone.utc)
             t = int(timestamp.timestamp())
             # Archive boundary may include next midnight, recorded rather than silently dropped.
@@ -127,7 +130,14 @@ def verify_csv(data, kind, day):
         gaps = sum(b - a != step for a, b in zip(times, times[1:]))
         expected = (288, 289) if kind == "metrics" else (1440,)
         if count not in expected or gaps or descending or duplicate_times:
-            raise ValueError(f"unexpected grid: rows={count}, gaps={gaps}, duplicates={duplicate_times}")
+            diagnostic = dict(rows=count, gaps=gaps, duplicates=duplicate_times,
+                              descending=descending,
+                              interval_histogram=dict(Counter(b-a for a,b in zip(times,times[1:])).most_common(20)),
+                              first_raw_times=original_times[:12],
+                              last_raw_times=original_times[-12:],
+                              phase_histogram=dict(Counter(t % step for t in times).most_common(20)),
+                              first_timestamp=times[0], last_timestamp=times[-1])
+            raise ValueError("unexpected grid: " + json.dumps(diagnostic, sort_keys=True))
     elif descending:
         raise ValueError("arrival order reversed")
     return dict(rows=count, first_timestamp=times[0], last_timestamp=times[-1],
