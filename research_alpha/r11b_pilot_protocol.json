@@ -1,0 +1,34 @@
+{
+  "id": "R11B-PILOT-01",
+  "frozen_on": "2026-12-10",
+  "scope": "retrospective exploratory; previous 2024 calendar dates reused; no holdout, no strategy promotion",
+  "symbol": "BTCUSDT",
+  "dates": "2024 first day of each month; UTC",
+  "mechanism": "Conditional on negative price shock and sell imbalance, contraction in observed OI may distinguish position closure pressure from increasing short exposure; OI is not liquidation volume and contraction is not uniquely directional.",
+  "sources": [
+    "Binance perpetual 1m klines, publisher checksum",
+    "Tardis derivative_ticker, local_timestamp (vendor arrival), observed changes to open_interest"
+  ],
+  "availability": "At decision boundary t (minute start), use strictly prior ticker arrivals, and only bars through t-1. Retain OI change timestamp (not every ticker time); exclude initial carried value until genuine change; each endpoint age <=180 seconds since observed value change; compare at t and t-10min. No claim of true poll freshness. No future backfill.",
+  "base_event": "past 10min price return <= -0.002; taker sell imbalance >=0.10; positive volume",
+  "treatment": "10min OI quantity relative change <= -0.0015",
+  "control": "abs(10min OI quantity relative change) <=0.0005",
+  "matching": "within UTC day, treatment scanned in chronological order, nearest control on past 10min return, taker sell imbalance, RMS of 1min log returns, log quote volume; calipers 0.002, 0.2, 0.001, log(4); all selected times pairwise >=45 minutes apart; no forward outcomes used",
+  "outcome": "30min downside continuation proxy = 1 - open[t+31]/open[t+1], using one additional full minute of delay; not actual short fill",
+  "primary": "paired mean treatment-control difference; day-cluster bootstrap 2000 seed 1102; exploratory 95% CI unadjusted, Holm across R11 program before any promotion",
+  "decision": "if any required day blocked, <20 pairs or <8 paired days => INCONCLUSIVE; otherwise support only if raw treated and paired delta positive and lower 95% bound >0; no alpha promotion; never retune thresholds on pilot",
+  "cost_scenarios_bps": [
+    10,
+    25,
+    50
+  ],
+  "risk": [
+    "voluntary closures versus liquidation not distinguishable",
+    "Tardis normalized ticker aggregates asynchronous fields",
+    "calendar-first-day bias",
+    "market regime and news unobserved",
+    "short return proxy excludes borrowing/funding and actual quotes",
+    "matched retrospective controls not causal proof"
+  ],
+  "dependencies": "R11BC source audit must pass derivative_ticker both dates before running; verify each day independently; no data after 2024."
+}
