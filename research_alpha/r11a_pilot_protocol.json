@@ -1,0 +1,31 @@
+{
+  "id": "R11A-PILOT-01",
+  "frozen_on": "2026-12-10",
+  "scope": "retrospective exploratory, not blind, not execution",
+  "symbol": "BTCUSDT",
+  "dates": "first day of each month of 2024; calendar-fixed sample",
+  "source": "Binance USD-M perpetual 1m bars and Tardis Binance liquidation snapshots; no raw data persisted or redistributed",
+  "availability": "liquidation bucket by local_timestamp; bars closed by end of minute; one full minute lag before entry",
+  "universe": "all eligible minutes 60 through 1418 UTC; no handpicked events",
+  "selection": {
+    "five_min_return_lte": -0.0015,
+    "taker_sell_imbalance_gte": 0.15,
+    "preceding_four_minutes_observed_sell_liquidation_usd_gte": 50000,
+    "treatment": "latest minute observed sell notional <= 0.25 * preceding four-minute average",
+    "control": "same base conditions but latest minute exceeds threshold",
+    "cooldown_minutes": 25,
+    "matching": "within UTC day, without replacement, control and treatment intervals do not overlap (25 minutes); nearest prior price return, signed volume imbalance, log liquidation notional; absolute calipers 0.0015, 0.2, log(4)"
+  },
+  "outcome": "15-minute forward perp open-to-open return, starting at t+2 minute (one full minute delay after t close); not executable fill",
+  "primary": "paired difference in returns treatment minus control; bootstrap clusters by UTC date 2000 resamples fixed seed 1101",
+  "decision": "inconclusive if <20 matched pairs or <8 paired days; mechanism not supported if CI contains zero or effect <=0; exploratory support only if CI lower >0 and both raw treatment and delta positive; no alpha promotion",
+  "cost_sensitivity": "10,25,50 bps illustrative round-trip haircut on raw treatment return, not quote-based",
+  "limitations": [
+    "censored feed; observed deceleration may reflect missing messages",
+    "calendar first days are nonrepresentative",
+    "matching controls ex post; not causal proof",
+    "no actual OI PIT, no quotes, no live data, no holdout",
+    "exchange access and trade cost unresolved"
+  ],
+  "license": "free sample only; public report limited to aggregate non-reconstructible statistics; no raw or minute-level vendor data stored"
+}
