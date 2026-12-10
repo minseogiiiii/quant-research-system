@@ -1,0 +1,24 @@
+name: R11B receipt time OI pilot
+on:
+  push:
+    branches: ['research/r11-forced-flow-discovery-20261210']
+    paths: ['.github/workflows/r11b_pilot.yml', 'research_alpha/run_r11b_pilot.py']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research_alpha/run_r11b_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11b-pilot
+          path: r11b_pilot.json
+          retention-days: 7
+          if-no-files-found: error
