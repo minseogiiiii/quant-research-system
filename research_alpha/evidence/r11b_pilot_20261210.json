@@ -1,0 +1,126 @@
+{
+  "source_commit": "889b76386d29722ca9b6bce1214b1420c898124c",
+  "run_id": 48615715720,
+  "job_id": 149399901644,
+  "artifact_id": 16437867041,
+  "artifact_digest": "sha256:a6c72e5511faaa79d153608536eb86589a1f71965349ab9c9c8ee4497d7e93b2",
+  "provenance": "Parsed actual runner stdout; no independent raw replay; partial sample conditional on data eligibility, not confirmation",
+  "report": {
+    "scope": "exploratory; vendor receipt; not execution or holdout",
+    "protocol_sha256": "b37c7264877087da1a67d32c331da3e7c7089751a6f8ef60a81d6df95cd5e2ed",
+    "code_sha256": "45b0ce7cb39e5e0667a89d578fa17c73044bf2859642659b5bbae1861f574bf6",
+    "validated_days": 8,
+    "blocked": [
+      {
+        "day": "2024-03-01",
+        "error": "ValueError: ambiguous event or receipt time"
+      },
+      {
+        "day": "2024-06-01",
+        "error": "ValueError: ambiguous event or receipt time"
+      },
+      {
+        "day": "2024-08-01",
+        "error": "ValueError: ambiguous event or receipt time"
+      },
+      {
+        "day": "2024-12-01",
+        "error": "ValueError: ambiguous event or receipt time"
+      }
+    ],
+    "provenance": [
+      {
+        "day": "2024-01-01",
+        "perp_sha256": "19bb9f0d6b88db48e787ae2aaec04f19295c366fadb2e02abaa000529ac93d89",
+        "ticker_sha256": "1573e6463a22dccb005039bce3ba3cce2ef57541ec41f93b9140e2d8c3488cc9",
+        "ticker_rows": 107023,
+        "oi_changes": 6834,
+        "eligible_grid_minutes": 1439,
+        "pairs": 4
+      },
+      {
+        "day": "2024-02-01",
+        "perp_sha256": "a2a34ebd91f8ff889619764236b42bbbbc44a20e8b7a8aac1c762f21fbc316ff",
+        "ticker_sha256": "1b063321a7d944796a9122a993fd5c82325b75db4fa212011ad791656fe4c52d",
+        "ticker_rows": 110138,
+        "oi_changes": 5077,
+        "eligible_grid_minutes": 1439,
+        "pairs": 4
+      },
+      {
+        "day": "2024-04-01",
+        "perp_sha256": "65d587e0bb43d60a4727a6486530de71b5f367a184a89cd5319ad490065bf914",
+        "ticker_sha256": "de4a62760609c6fd5ac59302e9895863ca4e8e4681868624552375e6ae0f6fa8",
+        "ticker_rows": 112276,
+        "oi_changes": 3619,
+        "eligible_grid_minutes": 1432,
+        "pairs": 6
+      },
+      {
+        "day": "2024-05-01",
+        "perp_sha256": "66b811fb5578b21ce6b68e8583f945fbf52071a40b7bff346940a2d47f89d0be",
+        "ticker_sha256": "26c3926f96f99fb5dca90c92c50da0d6f80fcd9f4e61e0ff4e71eb8925cefb7f",
+        "ticker_rows": 130232,
+        "oi_changes": 14868,
+        "eligible_grid_minutes": 1438,
+        "pairs": 6
+      },
+      {
+        "day": "2024-07-01",
+        "perp_sha256": "064565e4e36362b6da871bca0a60b5f91161ef3694844e38401410cc255bb9ec",
+        "ticker_sha256": "3df826c09dbf7a1a29065a2757b3a7a529c15debf224bad5302e248b1eb384e6",
+        "ticker_rows": 123112,
+        "oi_changes": 19780,
+        "eligible_grid_minutes": 1439,
+        "pairs": 3
+      },
+      {
+        "day": "2024-09-01",
+        "perp_sha256": "2004c458cc32e9df49180a74475b836d0211cf0cede0856cba7c125e551a96c0",
+        "ticker_sha256": "58812f8d195107ad52072d4a9da240838342ed76b0f1fbf3d58216f9379f95cf",
+        "ticker_rows": 127215,
+        "oi_changes": 23004,
+        "eligible_grid_minutes": 1439,
+        "pairs": 4
+      },
+      {
+        "day": "2024-10-01",
+        "perp_sha256": "984d19a0651d0982eeca76d63285f43ba7fa27ecd142f2650c94dd9bbd8e3857",
+        "ticker_sha256": "a9bc8c06b2926d77262033aeddedad82353f972a6e8dee4f438fa626f231f039",
+        "ticker_rows": 117047,
+        "oi_changes": 9896,
+        "eligible_grid_minutes": 1439,
+        "pairs": 4
+      },
+      {
+        "day": "2024-11-01",
+        "perp_sha256": "8fd920bd21fc71070b69c6a3a73ba264e90d44f96934bc0110519aa7b960ef41",
+        "ticker_sha256": "9caad3b83321ed1c7891507a12fc78f87fc56f2d0f0ec43a4f1f878c48ca9f5e",
+        "ticker_rows": 118750,
+        "oi_changes": 10407,
+        "eligible_grid_minutes": 1439,
+        "pairs": 5
+      }
+    ],
+    "paired_days": 8,
+    "pairs": 36,
+    "base_events": 1171,
+    "oi_eligible_events": 1167,
+    "treatment_candidates": 383,
+    "control_candidates": 195,
+    "decision": "INCONCLUSIVE",
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "mean_treated_bps": 23.349760676852686,
+    "mean_control_bps": -14.762238700145868,
+    "paired_difference_bps": 38.111999376998554,
+    "cluster_ci95_bps": [
+      14.763266184682118,
+      59.47941515899464
+    ],
+    "hypothetical_cost_haircut_bps": {
+      "10": 13.349760676852686,
+      "25": -1.6502393231473143,
+      "50": -26.650239323147314
+    }
+  }
+}
