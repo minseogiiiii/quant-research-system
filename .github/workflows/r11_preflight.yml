@@ -1,0 +1,24 @@
+name: R11 bounded historical data preflight
+on:
+  push:
+    branches: ['research/r11-forced-flow-discovery-20261210']
+    paths: ['research_alpha/preflight.py', '.github/workflows/r11_preflight.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research_alpha/preflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-preflight
+          path: r11_preflight.json
+          if-no-files-found: error
+          retention-days: 7
