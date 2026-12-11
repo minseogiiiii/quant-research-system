@@ -1,0 +1,34 @@
+{
+  "id": "R11B-2",
+  "date": "2026-12-11",
+  "scope": "post-outcome data-policy revision, exploratory reused 2024 only; original R11B remains inconclusive",
+  "base_protocol": "r11b_pilot_protocol.json",
+  "changes": [
+    "allow equal receipt timestamps only when numeric OI values or both missing identical across tied rows; reject conflicting values, negative receipt order and event-after-arrival; same frozen thresholds, dates and matched statistic",
+    "audit previously accepted eight days for exact reproduction",
+    "separate causal chronological all-treatment signals; 45min cooldown from each scheduled signal regardless of quote availability; no matched-control selection for economics"
+  ],
+  "economics": {
+    "entry": "first quote at or after t+1min within 2s; short at bid",
+    "exit": "first quote at or after t+31min within 2s; buy at ask",
+    "notional_usd": 1000,
+    "capacity": "displayed bid size at entry and displayed ask size at exit >= quantity; no actual fill guarantee",
+    "fee_bps_per_side": 5,
+    "extra_roundtrip_bps": [
+      0,
+      5,
+      15,
+      40
+    ],
+    "funding": "exclude scheduled positions crossing 00/08/16 UTC; verify historical funding times separately before promotion",
+    "missing": "report unpriced signals; no promotion on incomplete; realized return conditional on priced, not portfolio",
+    "primary": "all chronological treatment signals net mean with 5bps per side and 15bps additional roundtrip stress; matched effect separate; day cluster CI unadjusted",
+    "decision": "never promote on reused sample; negative stress or insufficient coverage => stop optimization; otherwise candidate for prospective independent design only"
+  },
+  "sources": [
+    "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "https://docs.tardis.dev/downloadable-csv-files/data-types",
+    "https://www.binance.com/en/support/faq/detail/360033544231"
+  ],
+  "limitations": "Quote replay is optimistic snapshot benchmark, not executed orders; fee assumption not historic schedule verification, market access unresolved; no new live collection, no protected data."
+}
