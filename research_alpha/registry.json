@@ -70,7 +70,7 @@
       "id": "R11B",
       "mechanism": "OI contraction and aggressive flow jointly identify deleveraging-like episodes",
       "edge": "incremental prediction versus return, volatility, signed volume",
-      "status": "Inconclusive (four days blocked by timestamp gate; partial sample not promotable)",
+      "status": "No promotion; matched exploratory association supported, causal all-signal BBO benchmark economically negative; 2/77 insufficient displayed size, formal result inconclusive",
       "data": "5m OI and 1m spot/perp klines; not actual liquidation",
       "risk": "voluntary closing and new position mix",
       "horizon": "15-60 min, unverified",
@@ -126,8 +126,59 @@
         "protocol_commit": "1a6405ff9160bab3a85367b7e2f144f5bccff02a",
         "workflow_commit": "1ef116a45bfdf4f4730102c021c8013fa625884f",
         "run_id": 48727716495,
-        "status": "IN_PROGRESS",
-        "qualification": "post-outcome data-policy revision, same exploratory dates; all-signal quote benchmark distinct from matched mechanism estimate; original pilot remains inconclusive"
+        "status": "INCONCLUSIVE",
+        "qualification": "post-outcome data-policy revision, same exploratory dates; all-signal quote benchmark distinct from matched mechanism estimate; original pilot remains inconclusive",
+        "evidence_commit": "96c1b583c12859b28bc229735dec138ae74e1979",
+        "validated_days": 12,
+        "quote_rows": 15301753,
+        "matched": {
+          "pairs": 51,
+          "days": 11,
+          "mean_treated_bps": 14.150442613499084,
+          "mean_control_bps": -15.180859433839322,
+          "delta_bps": 29.331302047338404,
+          "ci95_bps": [
+            10.71181545280921,
+            48.40181129168019
+          ]
+        },
+        "quote_economics": {
+          "priced": 75,
+          "days": 11,
+          "gross_bps": 5.541413218586714,
+          "mid_bps": 5.561318923044967,
+          "fee_bps": 9.997229293390706,
+          "net_bps": -4.455816074803993,
+          "stress_net_bps": {
+            "0": -4.455816074803993,
+            "5": -9.455816074803993,
+            "15": -19.45581607480399,
+            "40": -44.45581607480399
+          },
+          "stress15_ci95_bps": [
+            -29.00452027396134,
+            -9.654868590187217
+          ],
+          "positive_after_fee": 32,
+          "worst_after_fee_bps": -242.96480839800222
+        },
+        "scheduled": 77,
+        "unpriced": 0,
+        "insufficient_displayed_size": 2,
+        "original_reconciliation": {
+          "pairs": 36,
+          "mean_treated_bps": 23.349760676852686,
+          "mean_control_bps": -14.762238700145868,
+          "exact_within_1e_9": true
+        },
+        "funding_audit": {
+          "run_id": 48727848805,
+          "evidence_commit": "2d98f79120d98fe4afbbde38e118f4677a145160",
+          "records": 1098,
+          "months": 12,
+          "max_offset_ms": 15
+        },
+        "economic_decision": "Stop optimization of this rule: conditional priced-signal mean negative even before additional stress. No independent raw replay; no complete executed P&L; no holdout."
       }
     },
     {
@@ -212,5 +263,5 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Review R11B-2 evidence; verify historical funding calendar and quote model assumptions; no promotion on reused data."
+  "next_decision": "Deprioritize R11B directional strategy. R11C top-5 book snapshot source audit and liquidity-normalized flow mechanism, then R11E confirmed on-chain liquidation if no new edge. Preserve all attempts; avoid threshold searches on reused 2024."
 }
