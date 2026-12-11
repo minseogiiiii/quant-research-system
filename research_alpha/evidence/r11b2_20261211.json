@@ -1,0 +1,257 @@
+{
+  "source_commit": "1ef116a45bfdf4f4730102c021c8013fa625884f",
+  "run_id": 48727716495,
+  "job_id": 149789216582,
+  "artifact_id": 16492814181,
+  "artifact_digest": "sha256:31a28f69ce5e3c14155e803de21810115d9358bbf7d7bc3b0c206f84db5e90bf",
+  "provenance": "Actual CI stdout parsed; repeated original matched result using original source hashes; not independently reconstructed execution",
+  "report": {
+    "scope": "post-outcome exploratory revision; no execution or holdout",
+    "protocol_sha256": "51e1cf5671c0418ed66c47f322bc483d98302a56789001c7126bc15b119e40fd",
+    "code_sha256": "ae1686c04a3516287d68a02c300847b75e6e6fd006c9c5ff2a2d0292a8d31c08",
+    "validated_days": 12,
+    "blocked": [],
+    "quote_blocked": [],
+    "provenance": [
+      {
+        "day": "2024-01-01",
+        "ticker_sha256": "1573e6463a22dccb005039bce3ba3cce2ef57541ec41f93b9140e2d8c3488cc9",
+        "perp_sha256": "19bb9f0d6b88db48e787ae2aaec04f19295c366fadb2e02abaa000529ac93d89",
+        "oi_receipt_ties": 0,
+        "pairs": 4,
+        "scheduled": 4,
+        "quotes": {
+          "sha256": "bc0c632b31ba5d6f1486e4e2ff88e508fb75ddf80137b4f0752a8af54529124d",
+          "rows": 1122446,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 4
+      },
+      {
+        "day": "2024-02-01",
+        "ticker_sha256": "1b063321a7d944796a9122a993fd5c82325b75db4fa212011ad791656fe4c52d",
+        "perp_sha256": "a2a34ebd91f8ff889619764236b42bbbbc44a20e8b7a8aac1c762f21fbc316ff",
+        "oi_receipt_ties": 0,
+        "pairs": 4,
+        "scheduled": 6,
+        "quotes": {
+          "sha256": "f4a367aa29da77b9a222403cfc5299a850c028835fd22a6ac380691be6c4c3fa",
+          "rows": 1212587,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 6
+      },
+      {
+        "day": "2024-03-01",
+        "ticker_sha256": "d0a4c48b01fcde7a082fa2dcc428662a621ec7d9aa859bfc123b6c5ec94fe10b",
+        "perp_sha256": "0bc57481cdd27f873a97091896bae2a40cf00a62af50201c3b0ccd29e14c52fb",
+        "oi_receipt_ties": 1,
+        "pairs": 7,
+        "scheduled": 9,
+        "quotes": {
+          "sha256": "c27ecf806846620603cd0ef6f9698f35cc8f5445ab8b0f00937ee12816c0274c",
+          "rows": 1368986,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 1
+        },
+        "priced": 9
+      },
+      {
+        "day": "2024-04-01",
+        "ticker_sha256": "de4a62760609c6fd5ac59302e9895863ca4e8e4681868624552375e6ae0f6fa8",
+        "perp_sha256": "65d587e0bb43d60a4727a6486530de71b5f367a184a89cd5319ad490065bf914",
+        "oi_receipt_ties": 0,
+        "pairs": 6,
+        "scheduled": 8,
+        "quotes": {
+          "sha256": "cdface04d6345d3203bb98c0f5ab6e9fedea905f63a54c413692105ad7a41088",
+          "rows": 1300451,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 8
+      },
+      {
+        "day": "2024-05-01",
+        "ticker_sha256": "26c3926f96f99fb5dca90c92c50da0d6f80fcd9f4e61e0ff4e71eb8925cefb7f",
+        "perp_sha256": "66b811fb5578b21ce6b68e8583f945fbf52071a40b7bff346940a2d47f89d0be",
+        "oi_receipt_ties": 0,
+        "pairs": 6,
+        "scheduled": 13,
+        "quotes": {
+          "sha256": "1a47b06a81ddfdeefd4b6198208078ab9228305002a0302d660564399163e03c",
+          "rows": 1441655,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 13
+      },
+      {
+        "day": "2024-06-01",
+        "ticker_sha256": "b847e9518c94f7fe77e9360cfdae2230fabe52e7eeb4f9ac5f965fea97fa0edd",
+        "perp_sha256": "e36572e0fcd8c41d94a3fe7b8b7b8873a0c6d337fe40b66bee6efc4b63745dad",
+        "oi_receipt_ties": 1,
+        "pairs": 0,
+        "scheduled": 0,
+        "quotes": {
+          "sha256": "fe2860ed31af7cbdd644996dd14534ec2671d6844e8860307e61855ca8f3062c",
+          "rows": 1068716,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 0
+      },
+      {
+        "day": "2024-07-01",
+        "ticker_sha256": "3df826c09dbf7a1a29065a2757b3a7a529c15debf224bad5302e248b1eb384e6",
+        "perp_sha256": "064565e4e36362b6da871bca0a60b5f91161ef3694844e38401410cc255bb9ec",
+        "oi_receipt_ties": 0,
+        "pairs": 3,
+        "scheduled": 6,
+        "quotes": {
+          "sha256": "6f55f511d0a9a15fa0f44c24b79fd319e461c0516ea01c82582559ca16637739",
+          "rows": 1205249,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 6
+      },
+      {
+        "day": "2024-08-01",
+        "ticker_sha256": "8f5d90c23f603af2e8b6f084401f8d0196abb8a43e65178a67249dc7cc22ce19",
+        "perp_sha256": "d5047ceaabdab801fb3bf36834742610c0240c2a7d7db8352798cdba87dee78a",
+        "oi_receipt_ties": 2,
+        "pairs": 7,
+        "scheduled": 10,
+        "quotes": {
+          "sha256": "596afb802ae0d172a73fb28f3bfd274c6f12b9baba7b9e33ea74135301537785",
+          "rows": 1402697,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 10
+      },
+      {
+        "day": "2024-09-01",
+        "ticker_sha256": "58812f8d195107ad52072d4a9da240838342ed76b0f1fbf3d58216f9379f95cf",
+        "perp_sha256": "2004c458cc32e9df49180a74475b836d0211cf0cede0856cba7c125e551a96c0",
+        "oi_receipt_ties": 0,
+        "pairs": 4,
+        "scheduled": 6,
+        "quotes": {
+          "sha256": "2a4ae7ac14a0fdbedd1f6af89fd7b9539b17bc52c4d2ca77417a35762fa27a3a",
+          "rows": 1247997,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 6
+      },
+      {
+        "day": "2024-10-01",
+        "ticker_sha256": "a9bc8c06b2926d77262033aeddedad82353f972a6e8dee4f438fa626f231f039",
+        "perp_sha256": "984d19a0651d0982eeca76d63285f43ba7fa27ecd142f2650c94dd9bbd8e3857",
+        "oi_receipt_ties": 0,
+        "pairs": 4,
+        "scheduled": 6,
+        "quotes": {
+          "sha256": "2b5c36a144eebae67b08a844794fe0443b10d649aba999a94ef981612a0d6f08",
+          "rows": 1345079,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 5
+      },
+      {
+        "day": "2024-11-01",
+        "ticker_sha256": "9caad3b83321ed1c7891507a12fc78f87fc56f2d0f0ec43a4f1f878c48ca9f5e",
+        "perp_sha256": "8fd920bd21fc71070b69c6a3a73ba264e90d44f96934bc0110519aa7b960ef41",
+        "oi_receipt_ties": 0,
+        "pairs": 5,
+        "scheduled": 8,
+        "quotes": {
+          "sha256": "24e369cb3c96de3da6bf600400fbabecf9a950dbf76096ef8284e04ad96d4c47",
+          "rows": 1344038,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 7
+      },
+      {
+        "day": "2024-12-01",
+        "ticker_sha256": "7b35754c4f55003c211810aed7be586d6c9d64ee9cda340c80190e91012b939d",
+        "perp_sha256": "ae3c0a53baffb52c22b69b327aad4b6000d50a9fb436f5ff846feb0cc1971faa",
+        "oi_receipt_ties": 1,
+        "pairs": 1,
+        "scheduled": 1,
+        "quotes": {
+          "sha256": "0ec281ec30c2c3aa43d0d2af9c9af95ab90b24c28c55edd39d80e661c91e302d",
+          "rows": 1241852,
+          "minutes": 1440,
+          "event_after_arrival": 0,
+          "receipt_ties": 0
+        },
+        "priced": 1
+      }
+    ],
+    "base_events": 1518,
+    "oi_eligible_events": 1514,
+    "treatment_candidates": 471,
+    "control_candidates": 255,
+    "scheduled": 77,
+    "funding_boundary_excluded": 14,
+    "unpriced": 0,
+    "insufficient_displayed_size": 2,
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "original_eight_day_reconciliation": {
+      "pairs": 36,
+      "mean_treated_bps": 23.349760676852686,
+      "mean_control_bps": -14.762238700145868,
+      "exact_within_1e_9": true
+    },
+    "matched": {
+      "pairs": 51,
+      "days": 11,
+      "mean_treated_bps": 14.150442613499084,
+      "mean_control_bps": -15.180859433839322,
+      "delta_bps": 29.331302047338404,
+      "ci95_bps": [
+        10.71181545280921,
+        48.40181129168019
+      ]
+    },
+    "quote_economics": {
+      "priced": 75,
+      "days": 11,
+      "gross_bps": 5.541413218586714,
+      "mid_bps": 5.561318923044967,
+      "fee_bps": 9.997229293390706,
+      "net_bps": -4.455816074803993,
+      "stress_net_bps": {
+        "0": -4.455816074803993,
+        "5": -9.455816074803993,
+        "15": -19.45581607480399,
+        "40": -44.45581607480399
+      },
+      "stress15_ci95_bps": [
+        -29.00452027396134,
+        -9.654868590187217
+      ],
+      "positive_after_fee": 32,
+      "worst_after_fee_bps": -242.96480839800222
+    },
+    "decision": "INCONCLUSIVE"
+  }
+}
