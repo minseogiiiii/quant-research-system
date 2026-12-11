@@ -1,0 +1,97 @@
+{
+  "source_commit": "73aec6cdacfcca961ba3578eb814d826ceac4782",
+  "run_id": 48727848805,
+  "job_id": 149789662986,
+  "artifact_id": 16492908645,
+  "artifact_digest": "sha256:eb08aed65c8997599f5fc112c7d620f56e5383623909e8264d85cb590861a22e",
+  "report": {
+    "scope": "2024 retrospective funding calendar only; no signal or returns",
+    "results": [
+      {
+        "month": "2024-01",
+        "status": "PASS",
+        "sha256": "3e0d30870672aa8f0f937881056e3cfd55913ae5c780cd50b33f2763aa0ba58e",
+        "rows": 93,
+        "max_offset_ms": 3
+      },
+      {
+        "month": "2024-02",
+        "status": "PASS",
+        "sha256": "daf1e4901e3d6436d82ad60f90d007eb5300be8047cfef121007203a7212cde6",
+        "rows": 87,
+        "max_offset_ms": 4
+      },
+      {
+        "month": "2024-03",
+        "status": "PASS",
+        "sha256": "711dcaf2a341aedfd06447b4117b540f60adb0784c5e64a313c718e4cf092bc3",
+        "rows": 93,
+        "max_offset_ms": 4
+      },
+      {
+        "month": "2024-04",
+        "status": "PASS",
+        "sha256": "6d220b8e2815362a11d294d35dbca28568370d8295351937eceec10f2b359b85",
+        "rows": 90,
+        "max_offset_ms": 15
+      },
+      {
+        "month": "2024-05",
+        "status": "PASS",
+        "sha256": "aef8c5fdce1493fd570b5829a72f2f17c7e459483390f25544d16c2a30be592e",
+        "rows": 93,
+        "max_offset_ms": 4
+      },
+      {
+        "month": "2024-06",
+        "status": "PASS",
+        "sha256": "43fc4473820d1fb4fe340d1b1951a87555f6841aa352e684fa95d6adffce04c6",
+        "rows": 90,
+        "max_offset_ms": 8
+      },
+      {
+        "month": "2024-07",
+        "status": "PASS",
+        "sha256": "acab0593c1452660ce74a6c239fb215c1192b0a9c6e8c1689e6495de40a0174b",
+        "rows": 93,
+        "max_offset_ms": 4
+      },
+      {
+        "month": "2024-08",
+        "status": "PASS",
+        "sha256": "7003d29a43dd5f9357f838da8766834954939e22c1d80af682d9f33984f67b71",
+        "rows": 93,
+        "max_offset_ms": 8
+      },
+      {
+        "month": "2024-09",
+        "status": "PASS",
+        "sha256": "6ef23b02392b481ef9c3855434bf3644289fb6e228b4f7d9a0dfc6d3cdff1116",
+        "rows": 90,
+        "max_offset_ms": 5
+      },
+      {
+        "month": "2024-10",
+        "status": "PASS",
+        "sha256": "26db65ac8020d80ece35df79c254c5f7e24427529bcceeb2972748c4fe2d2707",
+        "rows": 93,
+        "max_offset_ms": 13
+      },
+      {
+        "month": "2024-11",
+        "status": "PASS",
+        "sha256": "e1b19cccfe2cdcba48b022790789b7b01edd86c075f39bc152e44c267d43bd51",
+        "rows": 90,
+        "max_offset_ms": 10
+      },
+      {
+        "month": "2024-12",
+        "status": "PASS",
+        "sha256": "069409f525ebf6370ee1c7defe475167de4b97284c5ac8e68768652968cd3dc9",
+        "rows": 93,
+        "max_offset_ms": 14
+      }
+    ],
+    "all_pass": true
+  }
+}
