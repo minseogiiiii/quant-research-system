@@ -1,0 +1,35 @@
+{
+  "id": "R11C-PILOT-01",
+  "date": "2026-12-11",
+  "scope": "exploratory, reused 2024 dates; not independent or actual execution",
+  "source_gate": "two-day top5 and trade preflight must pass before outcome workflow; each study day validated; same hashes on preflight dates",
+  "dates": "2024 first day each month; Jan-Jun development, Jul-Dec chronological evaluation (not blind)",
+  "observation": "at UTC minute t, strict prior vendor receipt for book, age <=5s; trades and censored liquidation arrivals aggregated in minutes t-5 through t-1; no future interpolation",
+  "events": "5-minute book mid return <= -10bps; taker sell imbalance >=0.10; positive sell flow; eligible chronological events separated by >=15 minutes; exclude funding-boundary crossing for all events; no future outcome/quote selection",
+  "features": {
+    "baseline": [
+      "5-minute mid log return",
+      "RMS minute mid log returns",
+      "taker sell imbalance",
+      "log sell dollar volume",
+      "log1p observed sell liquidation notional"
+    ],
+    "augmented": [
+      "all baseline",
+      "log sell notional / initial top5 bid depth",
+      "log final / initial top5 bid depth"
+    ]
+  },
+  "label": "10000*(mid[t+11]/mid[t+1]-1); delayed 10min return",
+  "model": "two standardized ridge regressions with intercept; fixed lambda=1; train normalization only; no grid search; chronological fixed split",
+  "primary": "evaluation MSE reduction versus baseline; day-cluster bootstrap 2000 seed 1104 on squared-error differences; report daily robustness and MAE",
+  "economics": "secondary only: same preselected events, long if predicted bps >25, short if < -25; indicative book bid/ask last observed before target, age <=5s; $1000 at best displayed price only, verify available size both ends; 5bps fee each side on notional and 15bps extra roundtrip; no actual fill guarantee; report unavailable signals; do not optimize threshold",
+  "gate": "all 12 days source eligible, at least 30 train and 30 eval events, >=4 days each, no missing outcomes; no support unless MSE reduction positive and paired day-bootstrap lower bound >0; no economic promotion on reused dates even if positive; if negative economics or no meaningful signals, stop optimization",
+  "limitations": [
+    "top5 snapshots reconstructed, crossed levels removed upstream",
+    "depth change is not actual order replenishment",
+    "observed liquidation snapshot censored; aggressive flow may be voluntary",
+    "vendor arrival not our receipt; book as-of not actual fill",
+    "calendar-first-day selection, small date clusters, multiple testing not corrected; no 2025+ access"
+  ]
+}
