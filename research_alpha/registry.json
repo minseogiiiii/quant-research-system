@@ -418,7 +418,7 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Prioritize R12B complete historical population and corroborated publication over SEC blocked automated source. Do not fit on two anchors or assume official posted time is first receipt. Review bounded archive feasibility; if insufficient, consider separately registered historically timestamped sources without expanding permissions.",
+  "next_decision": "Evaluate R12B archived capture content and date-bounded population if indexed; no fit without complete event enumeration and publication constraints. If insufficient, investigate alternative timestamped native-crypto source with historical-only access; no permission expansion.",
   "next_family": {
     "id": "R12",
     "status": "R12A automated SEC gate blocked; R12B two official timestamp anchors passed; full population and initial public receipt unresolved",
@@ -443,8 +443,64 @@
       "run_id": 48955964393,
       "code_commit": "95948aac9f9a8b15ca57ddb1a6d5e605b4e66ae3",
       "workflow_commit": "8d1f897417451b6623c1506b8ab1649609d8f490",
-      "status": "SUBMITTED",
-      "scope": "four exact historical archive metadata queries; no price outcomes"
+      "status": "INDEX_QUERY_COMPLETE",
+      "scope": "four exact historical archive metadata queries; no price outcomes",
+      "evidence_commit": "677e5a3a72dd43b07b14689a1425974cf1810bff",
+      "results": [
+        {
+          "name": "solana_incident",
+          "url": "https://status.solana.com/incidents/n5kcgs8dl9pj",
+          "start": "20240206",
+          "end": "20240208",
+          "status": "INDEXED_CAPTURE_FOUND",
+          "sha256": "30e6c2f98965013ceb1a74bfb5a3363d0b91641ef60af08059fb3994559f313a",
+          "captures": 4,
+          "unique_timestamps": 4,
+          "first_capture_utc": "2024-02-06T12:01:22+00:00",
+          "last_capture_utc": "2024-02-07T12:58:08+00:00",
+          "first_capture_minus_display_minutes": 98.66476666666668
+        },
+        {
+          "name": "coinbase_incident",
+          "url": "https://status.coinbase.com/incidents/qlpwww1zsm2y",
+          "start": "20240228",
+          "end": "20240301",
+          "status": "INDEXED_CAPTURE_FOUND",
+          "sha256": "bf1938d753e0d1b8a0d0d0626cb326b91281c05a1547cb362263553b5a6e1fcd",
+          "captures": 7,
+          "unique_timestamps": 7,
+          "first_capture_utc": "2024-02-28T17:56:43+00:00",
+          "last_capture_utc": "2024-02-29T18:58:55+00:00",
+          "first_capture_minus_display_minutes": 16.285616666666666
+        },
+        {
+          "name": "solana_history",
+          "url": "https://status.solana.com/history",
+          "start": "20240201",
+          "end": "20240307",
+          "status": "INDEXED_CAPTURE_FOUND",
+          "sha256": "ea06041d68b72448cee50a58ed5dc180937f34ce539f3483cb92866269471951",
+          "captures": 1,
+          "unique_timestamps": 1,
+          "first_capture_utc": "2024-02-28T08:16:10+00:00",
+          "last_capture_utc": "2024-02-28T08:16:10+00:00",
+          "first_capture_minus_display_minutes": null
+        },
+        {
+          "name": "coinbase_history",
+          "url": "https://status.coinbase.com/history",
+          "start": "20240201",
+          "end": "20240307",
+          "status": "INDEXED_CAPTURE_FOUND",
+          "sha256": "85501d3132d0d9316358dca7cdc058d428768942550e8b8e058c72724b3ca399",
+          "captures": 2,
+          "unique_timestamps": 2,
+          "first_capture_utc": "2024-02-28T18:01:03+00:00",
+          "last_capture_utc": "2024-03-04T02:11:24+00:00",
+          "first_capture_minus_display_minutes": null
+        }
+      ],
+      "modeling_gate": false
     }
   }
 }
