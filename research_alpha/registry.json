@@ -501,6 +501,13 @@
         }
       ],
       "modeling_gate": false
+    },
+    "replay": {
+      "run_id": 48956103806,
+      "code_commit": "1d5b8e9a03472b373269847f47154e5f901f393a",
+      "workflow_commit": "63f9885fbe3a407ad858d2918e677d9c47fcb92f",
+      "status": "SUBMITTED",
+      "scope": "five exact pre-2025 captures, no redirects, no price outcomes, no full population admission"
     }
   }
 }
