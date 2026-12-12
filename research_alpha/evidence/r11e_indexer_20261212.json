@@ -1,0 +1,61 @@
+{
+  "source_commit": "f4637199bcced0e52d21901fbec77f2da9ea6322",
+  "run_id": 48951949749,
+  "job_id": 150561021954,
+  "artifact_id": 16606947977,
+  "artifact_digest": "sha256:2c12b55dbcc8c2e9176437e679ce8ae99b434bc00682c11cfe8937a7046b2f24",
+  "report": {
+    "scope": "source-only alternate public indexer feasibility; no returns or holdout",
+    "results": [
+      {
+        "day": "2024-01-01",
+        "status": "BLOCKED",
+        "failed_attempts": [
+          {
+            "provider": "https://ethereum-rpc.publicnode.com",
+            "stage": "indexed getLogs",
+            "error": "HTTPError: HTTP Error 500: Internal Server Error",
+            "rpc_requests": 37,
+            "index_requests": 1
+          },
+          {
+            "provider": "https://eth.drpc.org",
+            "stage": "indexed getLogs",
+            "error": "HTTPError: HTTP Error 500: Internal Server Error",
+            "rpc_requests": 42,
+            "index_requests": 5
+          }
+        ]
+      },
+      {
+        "day": "2024-07-01",
+        "status": "BLOCKED",
+        "failed_attempts": [
+          {
+            "provider": "https://ethereum-rpc.publicnode.com",
+            "stage": "indexed getLogs",
+            "error": "HTTPError: HTTP Error 500: Internal Server Error",
+            "rpc_requests": 38,
+            "index_requests": 3
+          },
+          {
+            "provider": "https://eth.drpc.org",
+            "stage": "indexed getLogs",
+            "error": "HTTPError: HTTP Error 429: Too Many Requests",
+            "rpc_requests": 38,
+            "index_requests": 2
+          }
+        ]
+      }
+    ],
+    "partial_source_pass": false,
+    "source_gate": false,
+    "limitations": [
+      "cannot establish full log completeness from one indexer; block hash added from RPC and receipt matched",
+      "historical receipt time absent",
+      "same-transaction swap is not traced seized collateral",
+      "no raw logs or private addresses stored"
+    ],
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA"
+  }
+}
