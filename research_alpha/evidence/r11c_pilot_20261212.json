@@ -1,0 +1,467 @@
+{
+  "source_commit": "cc598afe0cd4f09f05aa35fed52f676761d6247b",
+  "run_id": 48933579263,
+  "job_id": 150501466545,
+  "artifact_id": 16599052207,
+  "artifact_digest": "sha256:64878d2068e85b380ba4f94c6013f521475aa9d6cdca46881891ed5ccd8217f2",
+  "provenance": "actual runner stdout parsed; not independent raw replay",
+  "report": {
+    "scope": "reused 2024 chronological exploratory only",
+    "protocol_sha256": "3d56a5aeab8c93ee0cf4090511e4641a07a2c68ad3ec7449b8b96bba8441606f",
+    "code_sha256": "6eb623b8d5d71d48520f1163eadad4121aaae22189943f2bfe6aad30c99179d8",
+    "parser_sha256": "683ec8c49dba4576932493863dd7a3730203ceeab5fa1ab0f50c9d2bcb5e2140",
+    "selftest": "PASS",
+    "provenance": [
+      {
+        "day": "2024-01-01",
+        "status": "PASS",
+        "book_sha256": "e777c8ffecb6106aa029be30b4606fdc7409863e6f34b677d550b5855aa289ab",
+        "trade_sha256": "8387c9d605f986bb6bde754735f5f9c2440ec76908f0d143af1b9282cefe981a",
+        "liquidation_sha256": "b1acbb349ce22dbb082e954d4cb5195f65b0e006a864c87c150071f8f9a5ad41",
+        "book_meta": {
+          "rows": 1201744,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 1,
+          "conflicting_ties": 1,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 1.831042,
+          "minute_sample_bid_depth_median": 266937.7121,
+          "minute_sample_ask_depth_median": 277294.40239999996,
+          "minute_sample_bid_depth_p10": 51905.480899999995
+        },
+        "trade_meta": {
+          "rows": 2197331,
+          "coverage_minutes": 1440,
+          "receipt_ties": 236344,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 1206,
+        "eligible_events": 35,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 2
+      },
+      {
+        "day": "2024-02-01",
+        "status": "PASS",
+        "book_sha256": "09284a31e52f395a8eec68d334af631316afe684b1613e3ea128d881cbe0520e",
+        "trade_sha256": "52cc6509702087d39e46964e789d4a904e832896103c9c24c0670d0a56acb86c",
+        "liquidation_sha256": "55644c942dd2042dd8d3a707d4ac2db770a864fae1cea78f20ea04073db03aa7",
+        "book_meta": {
+          "rows": 1280779,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 2.494299,
+          "minute_sample_bid_depth_median": 190107.1769,
+          "minute_sample_ask_depth_median": 173606.15559999997,
+          "minute_sample_bid_depth_p10": 41644.6854
+        },
+        "trade_meta": {
+          "rows": 3366626,
+          "coverage_minutes": 1440,
+          "receipt_ties": 413553,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 1169,
+        "eligible_events": 50,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 8
+      },
+      {
+        "day": "2024-03-01",
+        "status": "PASS",
+        "book_sha256": "1b0a9b7650238c76a134d0162c473629137a6a49c585aef515747fa57d1f8249",
+        "trade_sha256": "5ace8214ca1ad04e8247f34021adaa43e8b70340c701977fb97bf2af5bdbe4a3",
+        "liquidation_sha256": "1d3cffe952f15c8735941e26b76f3957eefc930fddcd3e0b993991532b93ebc9",
+        "book_meta": {
+          "rows": 1408663,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 1,
+          "conflicting_ties": 1,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 3.767091,
+          "minute_sample_bid_depth_median": 246132.4615,
+          "minute_sample_ask_depth_median": 233171.3415,
+          "minute_sample_bid_depth_p10": 52279.92939999999
+        },
+        "trade_meta": {
+          "rows": 4242506,
+          "coverage_minutes": 1440,
+          "receipt_ties": 550260,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 2010,
+        "eligible_events": 60,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 6
+      },
+      {
+        "day": "2024-04-01",
+        "status": "PASS",
+        "book_sha256": "5250cdf94a5071a1891b9b89232b144616149f0757f00dd756c77cbdc19280a1",
+        "trade_sha256": "c6d5704d9ea9f8c770f478e7122629591fdfbf02b6311aed6fdf30482563cb82",
+        "liquidation_sha256": "8acca79ed4f97dee6f69eb6723ee464fd3d82d57cc35609c4478ec2ed9b99e32",
+        "book_meta": {
+          "rows": 1359059,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 2.003645,
+          "minute_sample_bid_depth_median": 291273.2249,
+          "minute_sample_ask_depth_median": 336974.8331,
+          "minute_sample_bid_depth_p10": 51650.093100000006
+        },
+        "trade_meta": {
+          "rows": 3855192,
+          "coverage_minutes": 1440,
+          "receipt_ties": 546005,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 1557,
+        "eligible_events": 48,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 8
+      },
+      {
+        "day": "2024-05-01",
+        "status": "PASS",
+        "book_sha256": "d92b868f41c1d812bf31077e0e565a94b6e6c76ed3c3ebd8ffa2093d949ab8dc",
+        "trade_sha256": "dc1b4192723868c0a5b89b2bef83deb0a620424c197c30fb9aeaecd629b734ed",
+        "liquidation_sha256": "3f1b855e3ad38a9254cc7af7de0399c374dc0b30e1727ea8932b884ff996a60c",
+        "book_meta": {
+          "rows": 1493117,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 4.995216,
+          "minute_sample_bid_depth_median": 156852.75340000002,
+          "minute_sample_ask_depth_median": 162729.847,
+          "minute_sample_bid_depth_p10": 29937.001500000002
+        },
+        "trade_meta": {
+          "rows": 7263024,
+          "coverage_minutes": 1440,
+          "receipt_ties": 1113251,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 2850,
+        "eligible_events": 60,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 2
+      },
+      {
+        "day": "2024-06-01",
+        "status": "PASS",
+        "book_sha256": "c362f764734b52aeeecc8d8610822023d5cfa691b0f16acecbd8a09182525f51",
+        "trade_sha256": "e06e6902673882789246f2bd3931b46e6027f88030d298ebc922ac6381fc2687",
+        "liquidation_sha256": "fab31d23e5d2a0b95e49ed4959e3937a61efd7641f39ffe19871c65169c06fd5",
+        "book_meta": {
+          "rows": 1134184,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 1.26163,
+          "minute_sample_bid_depth_median": 487042.0199000001,
+          "minute_sample_ask_depth_median": 491322.7153,
+          "minute_sample_bid_depth_p10": 69483.71100000001
+        },
+        "trade_meta": {
+          "rows": 851468,
+          "coverage_minutes": 1440,
+          "receipt_ties": 101578,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 201,
+        "eligible_events": 13,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 1
+      },
+      {
+        "day": "2024-07-01",
+        "status": "PASS",
+        "book_sha256": "822df7ed98a2d578aba93a3b0833317076a51eb4350847095c0467fa034ea6d1",
+        "trade_sha256": "58f06d337fae55be7fa1019ca4f62383ea2381bf69bc7a7e58497d96e34a0d0c",
+        "liquidation_sha256": "ae5d38afe03fb231020656b507111aacaa2300dcf4042b6326cd3749b585a213",
+        "book_meta": {
+          "rows": 1268622,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 2.22557,
+          "minute_sample_bid_depth_median": 561159.0618,
+          "minute_sample_ask_depth_median": 597483.7243,
+          "minute_sample_bid_depth_p10": 76832.8496
+        },
+        "trade_meta": {
+          "rows": 2206156,
+          "coverage_minutes": 1440,
+          "receipt_ties": 299197,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 854,
+        "eligible_events": 39,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 3
+      },
+      {
+        "day": "2024-08-01",
+        "status": "PASS",
+        "book_sha256": "706c56900fa4a41e2f9edd122d7c31d718be22e9b51c13b58cebd174148c0702",
+        "trade_sha256": "4ab6ac6462f3b4e20a87f2634958b73d92e95d08aeb1e97f034428b06354bd3d",
+        "liquidation_sha256": "17ff8b8116648e85ab0e1244c90973666deb7ccba48d46190b08676b97c6f095",
+        "book_meta": {
+          "rows": 1447793,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 1.738874,
+          "minute_sample_bid_depth_median": 549085.3600999999,
+          "minute_sample_ask_depth_median": 514942.4487,
+          "minute_sample_bid_depth_p10": 86646.1774
+        },
+        "trade_meta": {
+          "rows": 4147749,
+          "coverage_minutes": 1440,
+          "receipt_ties": 577229,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 2030,
+        "eligible_events": 52,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 3
+      },
+      {
+        "day": "2024-09-01",
+        "status": "PASS",
+        "book_sha256": "b4ad62827b91999148669303694f8f6089ab7244a5f52e5e2543ea87012552f4",
+        "trade_sha256": "d704f37d42ebf46b55a8f7dcaf0fea464e0915b333b167ce08811aa179274ed4",
+        "liquidation_sha256": "efd289a08e5c53a4e6a388f015e077f778c6b50ca0c389b9025d058f05c24b7e",
+        "book_meta": {
+          "rows": 1303118,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 2.719673,
+          "minute_sample_bid_depth_median": 299980.2343,
+          "minute_sample_ask_depth_median": 312103.87649999995,
+          "minute_sample_bid_depth_p10": 29691.511700000003
+        },
+        "trade_meta": {
+          "rows": 2973388,
+          "coverage_minutes": 1440,
+          "receipt_ties": 431947,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 1232,
+        "eligible_events": 57,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 4
+      },
+      {
+        "day": "2024-10-01",
+        "status": "PASS",
+        "book_sha256": "d44556ff2551c9d27229e0a965f43bb3e005b0dd60a042811e6b5431df431916",
+        "trade_sha256": "7b59454dbc5f8eac0b88d093b73adb016a7a4493940399a5ecd14d29d2cb3ec4",
+        "liquidation_sha256": "da8b40c2a17eb9fbd7d1418907fc853384165e522c250ca078f26125cb19562d",
+        "book_meta": {
+          "rows": 1390566,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 2.922695,
+          "minute_sample_bid_depth_median": 527013.6117,
+          "minute_sample_ask_depth_median": 516375.77280000004,
+          "minute_sample_bid_depth_p10": 55123.8635
+        },
+        "trade_meta": {
+          "rows": 5090124,
+          "coverage_minutes": 1440,
+          "receipt_ties": 800401,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 2124,
+        "eligible_events": 53,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 1
+      },
+      {
+        "day": "2024-11-01",
+        "status": "PASS",
+        "book_sha256": "68bc3c65d9f65844396917b404c0c92381ec198ac7c10d184eb2ca0f1558c113",
+        "trade_sha256": "25f250e32b91518939ffd62caa6573726c69e53ec2880bbea9ad89be757bd026",
+        "liquidation_sha256": "c27cc66ee754b98d158a0d2fe2117d126150cf9ee70b1471f22b6ae367a333cb",
+        "book_meta": {
+          "rows": 1373696,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 3.96885,
+          "minute_sample_bid_depth_median": 486043.077,
+          "minute_sample_ask_depth_median": 472544.9389,
+          "minute_sample_bid_depth_p10": 85614.4377
+        },
+        "trade_meta": {
+          "rows": 4618172,
+          "coverage_minutes": 1440,
+          "receipt_ties": 763802,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 1881,
+        "eligible_events": 52,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 4
+      },
+      {
+        "day": "2024-12-01",
+        "status": "PASS",
+        "book_sha256": "de8ae2d6ab998dff100562fcd8a7f4ac28de15be08693fb82b969c8596ffa705",
+        "trade_sha256": "21e30e4b7fa691789eef1855ae5f7f67c75f0bbbfcfcdbead6ebb9be7c5c8ce2",
+        "liquidation_sha256": "df836c1d853bc1c96b1948cb8b6f2e13b72ab0888cb88f190f3b253156ace9bc",
+        "book_meta": {
+          "rows": 1287761,
+          "coverage_minutes": 1440,
+          "valid_boundary_samples": 1439,
+          "missing_levels_rows": 0,
+          "receipt_ties": 0,
+          "conflicting_ties": 0,
+          "event_after_receipt": 0,
+          "max_gap_seconds": 5.686332,
+          "minute_sample_bid_depth_median": 675318.1681,
+          "minute_sample_ask_depth_median": 684307.194,
+          "minute_sample_bid_depth_p10": 98882.93500000001
+        },
+        "trade_meta": {
+          "rows": 1872343,
+          "coverage_minutes": 1440,
+          "receipt_ties": 295638,
+          "event_after_receipt": 0,
+          "missing_ids": 0,
+          "adjacent_duplicate_ids": 0
+        },
+        "liquidation_rows": 919,
+        "eligible_events": 32,
+        "missing_outcomes": 0,
+        "funding_boundary_excluded": 4
+      }
+    ],
+    "validated_days": 12,
+    "train_events": 266,
+    "eval_events": 285,
+    "train_days": 6,
+    "eval_days": 6,
+    "missing_outcomes": 0,
+    "decision": "NO_INCREMENTAL_SUPPORT",
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "predictive": {
+      "baseline_mse_bps2": 500.4542370780593,
+      "augmented_mse_bps2": 552.050425864766,
+      "delta_bps2": -51.596188786706705,
+      "mse_reduction_percent": -10.30987150552567,
+      "baseline_mae_bps": 16.098815150333046,
+      "augmented_mae_bps": 16.870813842589612,
+      "delta_cluster_ci95_bps2": [
+        -60.46937100451862,
+        -41.93208569203049
+      ],
+      "daily": [
+        {
+          "day": "2024-07-01",
+          "events": 39,
+          "mse_reduction_bps2": -32.879828181462464
+        },
+        {
+          "day": "2024-08-01",
+          "events": 52,
+          "mse_reduction_bps2": -55.11446552580394
+        },
+        {
+          "day": "2024-09-01",
+          "events": 57,
+          "mse_reduction_bps2": -57.755949819436665
+        },
+        {
+          "day": "2024-10-01",
+          "events": 53,
+          "mse_reduction_bps2": -69.18208915042135
+        },
+        {
+          "day": "2024-11-01",
+          "events": 52,
+          "mse_reduction_bps2": -44.444280605406135
+        },
+        {
+          "day": "2024-12-01",
+          "events": 32,
+          "mse_reduction_bps2": -40.21268255097664
+        }
+      ]
+    },
+    "economics": {
+      "baseline": {
+        "scored": 285,
+        "signals": 0,
+        "size_blocked": 0,
+        "priced": 0
+      },
+      "augmented": {
+        "scored": 285,
+        "signals": 0,
+        "size_blocked": 0,
+        "priced": 0
+      }
+    }
+  }
+}
