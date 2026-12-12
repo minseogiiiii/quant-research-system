@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "base_commit": "d96704cc70335a10d183c134e90d6f0d00d9a267",
   "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
   "execution_authorized": false,
@@ -185,7 +185,7 @@
       "id": "R11C",
       "mechanism": "liquidity replenishment after forced flow",
       "edge": "conditional depth recovery distinguishes continuation/reversal",
-      "status": "Data Eligible (top-five reconstructed depth and observed taker trades; exploratory pilot submitted, not validated)",
+      "status": "Rejected frozen model; no incremental predictive support, zero economic signals",
       "data": "synchronized L2, trades and liquidation snapshots",
       "risk": "queue and adverse selection",
       "horizon": "seconds-5 min, unverified",
@@ -208,8 +208,71 @@
         "code_commit": "8b0ee00562708bc3a02d474598ea1024aa2d8033",
         "workflow_commit": "cc598afe0cd4f09f05aa35fed52f676761d6247b",
         "run_id": 48933579263,
-        "status": "IN_PROGRESS",
-        "scope": "2024 reused chronological split; no holdout"
+        "status": "NO_INCREMENTAL_SUPPORT",
+        "scope": "2024 reused chronological split; no holdout",
+        "evidence_commit": "7a50e16ed683ebc3a21b6d3510dee74fa4536164",
+        "validated_days": 12,
+        "train_events": 266,
+        "eval_events": 285,
+        "predictive": {
+          "baseline_mse_bps2": 500.4542370780593,
+          "augmented_mse_bps2": 552.050425864766,
+          "delta_bps2": -51.596188786706705,
+          "mse_reduction_percent": -10.30987150552567,
+          "baseline_mae_bps": 16.098815150333046,
+          "augmented_mae_bps": 16.870813842589612,
+          "delta_cluster_ci95_bps2": [
+            -60.46937100451862,
+            -41.93208569203049
+          ],
+          "daily": [
+            {
+              "day": "2024-07-01",
+              "events": 39,
+              "mse_reduction_bps2": -32.879828181462464
+            },
+            {
+              "day": "2024-08-01",
+              "events": 52,
+              "mse_reduction_bps2": -55.11446552580394
+            },
+            {
+              "day": "2024-09-01",
+              "events": 57,
+              "mse_reduction_bps2": -57.755949819436665
+            },
+            {
+              "day": "2024-10-01",
+              "events": 53,
+              "mse_reduction_bps2": -69.18208915042135
+            },
+            {
+              "day": "2024-11-01",
+              "events": 52,
+              "mse_reduction_bps2": -44.444280605406135
+            },
+            {
+              "day": "2024-12-01",
+              "events": 32,
+              "mse_reduction_bps2": -40.21268255097664
+            }
+          ]
+        },
+        "economics": {
+          "baseline": {
+            "scored": 285,
+            "signals": 0,
+            "size_blocked": 0,
+            "priced": 0
+          },
+          "augmented": {
+            "scored": 285,
+            "signals": 0,
+            "size_blocked": 0,
+            "priced": 0
+          }
+        },
+        "qualification": "reused dates, six evaluation clusters; no independent replay or multiple-testing correction; zero signals is not zero realized strategy return"
       }
     },
     {
@@ -285,5 +348,5 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Assess frozen R11C incremental prediction and economic stress after completed result; no retuning; if no support move to R11E on-chain collateral mechanism."
+  "next_decision": "Stop R11C model tuning. R11E Aave V3 Ethereum liquidation log provenance, collateral disposal trace and historical availability preflight, no outcomes before gate."
 }
