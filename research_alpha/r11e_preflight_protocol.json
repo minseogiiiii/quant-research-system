@@ -1,0 +1,25 @@
+{
+  "id": "R11E-PREFLIGHT-01",
+  "date": "2026-12-12",
+  "scope": "source-only; 2024 Jan 1 and July 1 UTC fixed dates; no market outcomes",
+  "chain": 1,
+  "pool": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+  "assets": [
+    "WETH",
+    "WBTC"
+  ],
+  "sources": [
+    "https://governance.aave.com/t/bgd-aave-v3-ethereum-new-deployment-vs-aave-v2-upgrade/9990?page=2",
+    "https://github.com/aave/aave-v3-core/blob/master/contracts/interfaces/IPool.sol",
+    "https://github.com/Uniswap/v3-core/blob/main/contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+    "https://ethereum.publicnode.com/"
+  ],
+  "gates": [
+    "historical block timestamp boundaries, chain ID, successful receipt, exact event reconciliation, uniqueness",
+    "same-receipt canonical Uniswap V3 pool identity verified via historical factory mapping; positive collateral token pool balance delta with opposite token output",
+    "no assertion that swapped tokens originated from seized collateral without trace; no unsupported sale inferred from liquidation",
+    "no block arrival data; block timestamp not PIT publication; cannot promote strategy"
+  ],
+  "data_policy": "no raw wallet addresses or per-transaction data committed; aggregate counts and hashes only; no new live collection or 2025+ queries; no paid APIs",
+  "decision": "if sparse or archive access blocked, report and assess whether wider 2023-24 sample is warranted; no outcome analysis in this run"
+}
