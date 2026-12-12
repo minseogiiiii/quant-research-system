@@ -1,0 +1,83 @@
+{
+  "source_commit": "b78a4528538b086812dbbd3badeb5c63d1e51d1f",
+  "run_id": 48933458795,
+  "job_id": 150501064711,
+  "artifact_id": 16599271834,
+  "artifact_digest": "sha256:e02b76e7a2bbf5e46459dd49b7ff99434c0113c18e147256825bf382bdc2969c",
+  "report": {
+    "scope": "source-only historical 2024 two dates; no outcomes",
+    "results": [
+      {
+        "day": "2024-01-01",
+        "kind": "book_snapshot_5",
+        "status": "PASS",
+        "sha256": "e777c8ffecb6106aa029be30b4606fdc7409863e6f34b677d550b5855aa289ab",
+        "compressed_bytes": 22782992,
+        "rows": 1201744,
+        "coverage_minutes": 1440,
+        "valid_boundary_samples": 1439,
+        "missing_levels_rows": 0,
+        "receipt_ties": 1,
+        "conflicting_ties": 1,
+        "event_after_receipt": 0,
+        "max_gap_seconds": 1.831042,
+        "minute_sample_bid_depth_median": 266937.7121,
+        "minute_sample_ask_depth_median": 277294.40239999996,
+        "minute_sample_bid_depth_p10": 51905.480899999995
+      },
+      {
+        "day": "2024-01-01",
+        "kind": "trades",
+        "status": "PASS",
+        "sha256": "8387c9d605f986bb6bde754735f5f9c2440ec76908f0d143af1b9282cefe981a",
+        "compressed_bytes": 20848659,
+        "rows": 2197331,
+        "coverage_minutes": 1440,
+        "receipt_ties": 236344,
+        "event_after_receipt": 0,
+        "missing_ids": 0,
+        "adjacent_duplicate_ids": 0
+      },
+      {
+        "day": "2024-07-01",
+        "kind": "book_snapshot_5",
+        "status": "PASS",
+        "sha256": "822df7ed98a2d578aba93a3b0833317076a51eb4350847095c0467fa034ea6d1",
+        "compressed_bytes": 24574412,
+        "rows": 1268622,
+        "coverage_minutes": 1440,
+        "valid_boundary_samples": 1439,
+        "missing_levels_rows": 0,
+        "receipt_ties": 0,
+        "conflicting_ties": 0,
+        "event_after_receipt": 0,
+        "max_gap_seconds": 2.22557,
+        "minute_sample_bid_depth_median": 561159.0618,
+        "minute_sample_ask_depth_median": 597483.7243,
+        "minute_sample_bid_depth_p10": 76832.8496
+      },
+      {
+        "day": "2024-07-01",
+        "kind": "trades",
+        "status": "PASS",
+        "sha256": "58f06d337fae55be7fa1019ca4f62383ea2381bf69bc7a7e58497d96e34a0d0c",
+        "compressed_bytes": 21281017,
+        "rows": 2206156,
+        "coverage_minutes": 1440,
+        "receipt_ties": 299197,
+        "event_after_receipt": 0,
+        "missing_ids": 0,
+        "adjacent_duplicate_ids": 0
+      }
+    ],
+    "all_pass": true,
+    "limitations": [
+      "vendor reconstructed top five; crossed levels removed upstream",
+      "not full L2 or actual order additions; depth changes mix cancellation, price movement, fills, new orders",
+      "trade ID check adjacent only; not proof of completeness",
+      "minute-boundary depth sampled equally; not tick-weighted or full time integral",
+      "conflicting equal-receipt book states invalid until a strictly later valid snapshot; no arbitrary ordering",
+      "no raw redistribution"
+    ]
+  }
+}
