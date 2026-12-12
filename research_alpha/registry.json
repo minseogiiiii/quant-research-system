@@ -289,7 +289,7 @@
       "id": "R11E",
       "mechanism": "DeFi collateral liquidation produces inventory disposal",
       "edge": "confirmed on-chain event, asset exposure and observed subsequent sale",
-      "status": "Source preflight submitted; historical publication timestamps and causal collateral disposal unresolved",
+      "status": "Blocked initial public RPC historical source gate; alternate public indexer feasibility running; historical PIT unresolved",
       "data": "Aave/Compound logs, DEX swaps, block arrival and CEX quotes",
       "risk": "MEV competition, liquidator retains collateral, oracle endogeneity",
       "horizon": "minutes-hours, unverified",
@@ -300,8 +300,17 @@
         "code_commit": "986f39db99a11842d704b1156781dc5a5c4e9237",
         "workflow_commit": "c7f6a1c353798a636fc8b0482f77247efd54783f",
         "run_id": 48951852305,
+        "status": "BLOCKED",
+        "scope": "2024 Jan 1 and July 1 source-only; canonical same-transaction Uniswap V3 pool input evidence, not traced seized units",
+        "evidence_commit": "ac5fe1c0892e6ccf2aafb3fcc9f0b5f89fb56012",
+        "reason": "PublicNode HTTP 403 and dRPC HTTP 400 on both dates; failing method not recorded in first attempt"
+      },
+      "indexer": {
+        "code_commit": "9a1b92c4cde81d4a008e1022f754d225ef583b60",
+        "workflow_commit": "f4637199bcced0e52d21901fbec77f2da9ea6322",
+        "run_id": 48951949749,
         "status": "IN_PROGRESS",
-        "scope": "2024 Jan 1 and July 1 source-only; canonical same-transaction Uniswap V3 pool input evidence, not traced seized units"
+        "scope": "source-only partial feasibility, full gate unchanged"
       }
     }
   ],
@@ -361,5 +370,5 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Review R11E source-only gate and sample density, distinguish block time from actual publication; no outcome study before data gate and freeze; no R11C retuning."
+  "next_decision": "Review indexer result; if blocked or sparse, deprioritize R11E without paid data; next asymmetric information diffusion with verifiable publication times, audit existing R5-R7 overlaps first."
 }
