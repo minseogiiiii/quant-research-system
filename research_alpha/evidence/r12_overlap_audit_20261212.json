@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "scope": "targeted overlap audit of R5/R6/R7/R7B evidence and available protocols; not full historical trial count or holdout audit",
+  "prior": [
+    {
+      "id": "R5",
+      "commit": "ac2dcc87f94efc0a9558e182ce1df2ddf98ffc35",
+      "protocol_blob": "aaa5c0e1b61b3b67fe003a6b214e57745faeff5b",
+      "evidence_blob": "b9c89654ae1efa92de794cbfbd68f2d670b40ce1",
+      "mechanism": "FOMC UST2Y and SP500 cross-market statement shock; +30 to +120 min BTC returns/absolute returns",
+      "decision": "descriptive only; 47 macro dates; no promotion; availability not independently attested"
+    },
+    {
+      "id": "R6",
+      "commit": "d371133f4b82aef9049850ad011c4c9fabbf320e",
+      "protocol_blob": "bb1e2c22a9bc3a6147f7ab72ba687d345a117bd8",
+      "evidence_blob": "29af1538aed20aeaace2d5f80019568b8718b27a",
+      "mechanism": "128 scheduled event calendar; persistence with 30-day trend; 24h primary, 4h/72h diagnostics; matched nonevent controls",
+      "decision": "no promotion; 115 selected; 72h diagnostics not qualified"
+    },
+    {
+      "id": "R7",
+      "commit": "405e46dc76a0a6d642447850a1cbf9ecfe44858e",
+      "protocol_blob": "64d34261bfa29f4ac28b80f382525d984afac404",
+      "evidence_blob": "6b171a7d6fdd0b1b3f7b3340eacfe35b44aad7a1",
+      "mechanism": "CPI/NFP actual-minus-consensus; +30 to +120 min",
+      "decision": "96 candidate matches, zero verified actuals; BLS HTTP403; no fit"
+    },
+    {
+      "id": "R7B",
+      "commit": "c8b2211f970ad01c415e5a6fd73892c4665a2651",
+      "evidence_blob": "f45b978577f0856f5a4cf91aa1b6f2c54e55aa37",
+      "mechanism": "ALFRED vintage fallback for R7",
+      "decision": "96 timeouts; zero verified actuals; no fit"
+    }
+  ],
+  "exclusions": [
+    "no retest generic scheduled macro shock persistence or trend filters as new hypothesis",
+    "no new consensus source without pre-release availability and first-print verification",
+    "no reinterpretation of 2023-24 as holdout"
+  ],
+  "next_candidates": [
+    {
+      "id": "R12A",
+      "mechanism": "crypto-native material issuer disclosures with official filing acceptance timestamp and objectively signed economic exposure; distinguish disclosure from already executed BTC purchase",
+      "gate": "fixed historical SEC archive date range only, event coverage and duplicate prior disclosures; exact timestamp not equivalent to receipt, source-only; no 2025+ filing data"
+    },
+    {
+      "id": "R12B",
+      "mechanism": "exchange or protocol incident disclosures with verifiable initial publication and revisions; localized asset or venue impairment",
+      "gate": "official archived first publication and update history, no event selection by outcome"
+    },
+    {
+      "id": "R12C",
+      "mechanism": "asynchronous native crypto information arrival across exchanges/venues with common-event identity and executable latency",
+      "gate": "independent venue receipt and executable quote coverage; no speed competition assumption"
+    }
+  ],
+  "decision": "Prioritize R12A or R12B source feasibility over rerunning prior macro studies; no outcome or implementation promotion until frozen specification. Full R1-R10 historical inventory remains incomplete."
+}
