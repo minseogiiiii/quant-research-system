@@ -289,7 +289,7 @@
       "id": "R11E",
       "mechanism": "DeFi collateral liquidation produces inventory disposal",
       "edge": "confirmed on-chain event, asset exposure and observed subsequent sale",
-      "status": "Blocked initial public RPC historical source gate; alternate public indexer feasibility running; historical PIT unresolved",
+      "status": "Blocked full historical source gate; no mechanism outcome analysis; deprioritized pending independent accessible history and PIT",
       "data": "Aave/Compound logs, DEX swaps, block arrival and CEX quotes",
       "risk": "MEV competition, liquidator retains collateral, oracle endogeneity",
       "horizon": "minutes-hours, unverified",
@@ -309,8 +309,51 @@
         "code_commit": "9a1b92c4cde81d4a008e1022f754d225ef583b60",
         "workflow_commit": "f4637199bcced0e52d21901fbec77f2da9ea6322",
         "run_id": 48951949749,
-        "status": "IN_PROGRESS",
-        "scope": "source-only partial feasibility, full gate unchanged"
+        "status": "BLOCKED",
+        "scope": "source-only partial feasibility, full gate unchanged",
+        "evidence_commit": "e4c0cb63f4f083a5c8a61c73884c14c18f2b4779",
+        "results": [
+          {
+            "day": "2024-01-01",
+            "status": "BLOCKED",
+            "failed_attempts": [
+              {
+                "provider": "https://ethereum-rpc.publicnode.com",
+                "stage": "indexed getLogs",
+                "error": "HTTPError: HTTP Error 500: Internal Server Error",
+                "rpc_requests": 37,
+                "index_requests": 1
+              },
+              {
+                "provider": "https://eth.drpc.org",
+                "stage": "indexed getLogs",
+                "error": "HTTPError: HTTP Error 500: Internal Server Error",
+                "rpc_requests": 42,
+                "index_requests": 5
+              }
+            ]
+          },
+          {
+            "day": "2024-07-01",
+            "status": "BLOCKED",
+            "failed_attempts": [
+              {
+                "provider": "https://ethereum-rpc.publicnode.com",
+                "stage": "indexed getLogs",
+                "error": "HTTPError: HTTP Error 500: Internal Server Error",
+                "rpc_requests": 38,
+                "index_requests": 3
+              },
+              {
+                "provider": "https://eth.drpc.org",
+                "stage": "indexed getLogs",
+                "error": "HTTPError: HTTP Error 429: Too Many Requests",
+                "rpc_requests": 38,
+                "index_requests": 2
+              }
+            ]
+          }
+        ]
       }
     }
   ],
@@ -370,5 +413,5 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Review indexer result; if blocked or sparse, deprioritize R11E without paid data; next asymmetric information diffusion with verifiable publication times, audit existing R5-R7 overlaps first."
+  "next_decision": "R11E blocked; no paid data or access expansion. Audit R5-R7 research overlap before a genuinely new asymmetric information-diffusion mechanism. R11D remains candidate if synchronization/access economically justified."
 }
