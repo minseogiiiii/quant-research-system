@@ -185,11 +185,32 @@
       "id": "R11C",
       "mechanism": "liquidity replenishment after forced flow",
       "edge": "conditional depth recovery distinguishes continuation/reversal",
-      "status": "BBO Data Eligible (two dates); depth and trades pending; no mechanism tested",
+      "status": "Data Eligible (top-five reconstructed depth and observed taker trades; exploratory pilot submitted, not validated)",
       "data": "synchronized L2, trades and liquidation snapshots",
       "risk": "queue and adverse selection",
       "horizon": "seconds-5 min, unverified",
-      "priority": 3
+      "priority": 3,
+      "preflight": {
+        "initial_run_id": 48933315978,
+        "initial_evidence_commit": "05dc81d642c300a90c43ce23cc1cee8848349f7d",
+        "revised_run_id": 48933458795,
+        "revised_evidence_commit": "85596f2caee497ef88756a748c1a2ce77fd6658d",
+        "status": "PASS",
+        "book_rows": 2470366,
+        "trade_rows": 4403487,
+        "valid_minute_samples": 2878,
+        "conflicting_book_ties": 1,
+        "policy": "pre-outcome invalidation of ambiguous same-receipt state until strictly later valid snapshot; no arbitrary ordering"
+      },
+      "pilot": {
+        "id": "R11C-PILOT-01",
+        "protocol_commit": "02371a1440317029a312366739f993e4832a5d61",
+        "code_commit": "8b0ee00562708bc3a02d474598ea1024aa2d8033",
+        "workflow_commit": "cc598afe0cd4f09f05aa35fed52f676761d6247b",
+        "run_id": 48933579263,
+        "status": "IN_PROGRESS",
+        "scope": "2024 reused chronological split; no holdout"
+      }
     },
     {
       "id": "R11D",
@@ -222,7 +243,8 @@
     "https://github.com/binance/binance-public-data",
     "https://docs.tardis.dev/historical-data-details/binance-futures",
     "https://docs.tardis.dev/downloadable-csv-files/data-types",
-    "https://docs.tardis.dev/downloadable-csv-files"
+    "https://docs.tardis.dev/downloadable-csv-files",
+    "https://academic.oup.com/jfec/article-abstract/12/1/47/816163"
   ],
   "preflight": {
     "dates": [
@@ -263,5 +285,5 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Deprioritize R11B directional strategy. R11C top-5 book snapshot source audit and liquidity-normalized flow mechanism, then R11E confirmed on-chain liquidation if no new edge. Preserve all attempts; avoid threshold searches on reused 2024."
+  "next_decision": "Assess frozen R11C incremental prediction and economic stress after completed result; no retuning; if no support move to R11E on-chain collateral mechanism."
 }
