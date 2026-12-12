@@ -1,0 +1,21 @@
+name: R12B historical archive feasibility
+on:
+  push:
+    branches: ['research/r11-forced-flow-discovery-20261210']
+    paths: ['research_alpha/r12b_archive.py', '.github/workflows/r12b_archive.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research_alpha/r12b_archive.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r12b-archive
+          path: r12b_archive.json
+          retention-days: 7
+          if-no-files-found: error
