@@ -1,0 +1,39 @@
+{
+  "id": "R12-SOURCE-01",
+  "date": "2026-12-12",
+  "scope": "source feasibility only; no market outcomes, no protected 2025+ datasets",
+  "r12a": {
+    "population": "2023Q1 and 2024Q3 EDGAR quarterly master indexes, exact CIKs MicroStrategy 1050446, MARA 1507605, Riot 1167419; Form 8-K only, amendments counted separately; nonrepresentative fixed quarter preflight",
+    "sample": "first two chronological non-amended 8-K filings per issuer per quarter, regardless of body; validate accession, filing date, header acceptance clock, primary 8-K body availability; separate date of completed purchase, intended future transaction, holdings-only disclosure; keyword flags not verified semantic labels",
+    "gate": "both quarterly indexes and every sampled header/body pass; acceptance clock never treated as first public release; later-disseminated or previously disclosed events not admissible without first-publication corroboration; no 2025+ requests; no fit",
+    "access": "declared project-identifying user agent with public repository URL, no invented contact; sequential at most one request/s; stop SEC requests on 403/429, no bypass or alternate hosts to circumvent restrictions"
+  },
+  "r12b": {
+    "population": "two pre-2025 official incident anchors selected for timestamp feasibility only, not event frequency or returns; Solana n5kcgs8dl9pj and Coinbase qlpwww1zsm2y",
+    "gate": "public incident API or archived official page; validate first visible posted minute, explicit timezone, status progression and revisions; never treat edited historical record or incident onset as verified receipt; source gate for model remains blocked until complete date-bounded population and first-publication evidence",
+    "anchors": [
+      {
+        "host": "status.solana.com",
+        "id": "n5kcgs8dl9pj",
+        "first_posted_utc": "2024-02-06T10:22:00+00:00",
+        "resolved_posted_utc": "2024-02-06T15:09:00+00:00",
+        "onset_utc": "2024-02-06T09:53:00+00:00"
+      },
+      {
+        "host": "status.coinbase.com",
+        "id": "qlpwww1zsm2y",
+        "first_posted_utc": "2024-02-28T17:40:00+00:00",
+        "resolved_posted_utc": "2024-02-29T05:24:00+00:00",
+        "onset_utc": null
+      }
+    ]
+  },
+  "sources": [
+    "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+    "https://www.sec.gov/data-research/structured-data/structured-disclosure-rss-feeds",
+    "https://status.solana.com/incidents/n5kcgs8dl9pj",
+    "https://status.coinbase.com/incidents/qlpwww1zsm2y",
+    "https://solana.com/uk/news/02-06-24-solana-mainnet-beta-outage-report"
+  ],
+  "restrictions": "no prices, no news sentiment labels, no trading, no paid data, no live collection; store aggregates hashes only; independent raw replay pending"
+}
