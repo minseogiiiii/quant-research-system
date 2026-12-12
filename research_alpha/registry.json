@@ -34,7 +34,12 @@
     },
     "trial_count": "UNKNOWN, do not infer count from branch count",
     "multiple_testing": "register every specification incl failed; exploratory family tests Holm correction, block dependence and independent new holdout required",
-    "existing_coinbase": "prior L2/trade capture reported; current archive coverage and availability not independently inventoried"
+    "existing_coinbase": "prior L2/trade capture reported; current archive coverage and availability not independently inventoried",
+    "r5_r7_overlap": {
+      "evidence_commit": "2e891d2eaf1cede30d3fcc4a2879d68f05628e93",
+      "scope": "R5/R6/R7/R7B direct evidence and R5-R7 protocols; not full trial inventory",
+      "decision": "do not relabel macro announcement persistence or trend features as novel information diffusion"
+    }
   },
   "hypotheses": [
     {
@@ -413,5 +418,15 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "R11E blocked; no paid data or access expansion. Audit R5-R7 research overlap before a genuinely new asymmetric information-diffusion mechanism. R11D remains candidate if synchronization/access economically justified."
+  "next_decision": "R11C rejected fixed specification; R11E blocked two source paths. Prioritize R12A/R12B source feasibility, then frozen mechanism and economics; R11D deferred pending access and synchronization justification.",
+  "next_family": {
+    "id": "R12",
+    "status": "Candidate selection, no source preflight yet",
+    "candidates": [
+      "R12A crypto-native issuer material disclosures with SEC acceptance timestamps",
+      "R12B exchange/protocol incident disclosures and revision history",
+      "R12C cross-venue asymmetric native information arrival"
+    ],
+    "constraints": "historical 2023-24 only; no protected data; require verifiable first availability, economic exposure and preregistered source gate"
+  }
 }
