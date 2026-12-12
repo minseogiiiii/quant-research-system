@@ -289,11 +289,20 @@
       "id": "R11E",
       "mechanism": "DeFi collateral liquidation produces inventory disposal",
       "edge": "confirmed on-chain event, asset exposure and observed subsequent sale",
-      "status": "Hypothesis",
+      "status": "Source preflight submitted; historical publication timestamps and causal collateral disposal unresolved",
       "data": "Aave/Compound logs, DEX swaps, block arrival and CEX quotes",
       "risk": "MEV competition, liquidator retains collateral, oracle endogeneity",
       "horizon": "minutes-hours, unverified",
-      "priority": 5
+      "priority": 5,
+      "preflight": {
+        "id": "R11E-PREFLIGHT-01",
+        "protocol_commit": "a13c5ded0e65e9d67ca137d4cfad772e28e54407",
+        "code_commit": "986f39db99a11842d704b1156781dc5a5c4e9237",
+        "workflow_commit": "c7f6a1c353798a636fc8b0482f77247efd54783f",
+        "run_id": 48951852305,
+        "status": "IN_PROGRESS",
+        "scope": "2024 Jan 1 and July 1 source-only; canonical same-transaction Uniswap V3 pool input evidence, not traced seized units"
+      }
     }
   ],
   "sources": [
@@ -307,7 +316,11 @@
     "https://docs.tardis.dev/historical-data-details/binance-futures",
     "https://docs.tardis.dev/downloadable-csv-files/data-types",
     "https://docs.tardis.dev/downloadable-csv-files",
-    "https://academic.oup.com/jfec/article-abstract/12/1/47/816163"
+    "https://academic.oup.com/jfec/article-abstract/12/1/47/816163",
+    "https://aave.com/docs/aave-v3/smart-contracts/pool",
+    "https://governance.aave.com/t/bgd-aave-v3-ethereum-new-deployment-vs-aave-v2-upgrade/9990?page=2",
+    "https://github.com/Uniswap/v3-core/blob/main/contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+    "https://www.bankofcanada.ca/2026/04/staff-analytical-paper-2026-13/"
   ],
   "preflight": {
     "dates": [
@@ -348,5 +361,5 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Stop R11C model tuning. R11E Aave V3 Ethereum liquidation log provenance, collateral disposal trace and historical availability preflight, no outcomes before gate."
+  "next_decision": "Review R11E source-only gate and sample density, distinguish block time from actual publication; no outcome study before data gate and freeze; no R11C retuning."
 }
