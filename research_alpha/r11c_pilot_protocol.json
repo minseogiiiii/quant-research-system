@@ -31,5 +31,12 @@
     "observed liquidation snapshot censored; aggressive flow may be voluntary",
     "vendor arrival not our receipt; book as-of not actual fill",
     "calendar-first-day selection, small date clusters, multiple testing not corrected; no 2025+ access"
-  ]
+  ],
+  "data_policy_revision": {
+    "before_outcomes": true,
+    "reason": "first source-only preflight discovered one conflicting tied book state; do not choose within tied group",
+    "rule": "invalidate all conflicting receipt group states until strictly later valid snapshot; require original coverage and zero future exchange timestamp; no forward filling",
+    "preflight_failure_commit": "05dc81d642c300a90c43ce23cc1cee8848349f7d",
+    "revised_parser_commit": "b78a4528538b086812dbbd3badeb5c63d1e51d1f"
+  }
 }
