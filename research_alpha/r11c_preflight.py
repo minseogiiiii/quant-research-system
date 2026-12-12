@@ -28,7 +28,7 @@ def parse_book(day,raw):
     """Minute boundary strictly before timestamp; 5s staleness limit; no lookahead."""
     start,end=day_bounds(day); start*=US; end*=US
     grid=[None]*1440; i=0; prev=None; last=None; n=ties=conflicts=skew=0; maxgap=0
-    mins=set(); missing=0
+    mins=set(); missing=0; group_ambiguous=False; group_snapshot=None
     with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:
         reader=csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
         required={"exchange","symbol","timestamp","local_timestamp"}|{f"{s}[{i}].{k}" for s in ("asks","bids") for i in range(5) for k in ("price","amount")}
@@ -43,24 +43,33 @@ def parse_book(day,raw):
                 boundary=start+i*60*US
                 if last is not None and boundary-last[0]<=5*US: grid[i]=last
                 i+=1
+            snapshot=None
             if any(not row[k] for k in required if k not in ("exchange","symbol","timestamp","local_timestamp")):
-                missing+=1; prev=t; last=None; continue
-            asks,bids=getlevels(row,"asks"),getlevels(row,"bids")
-            if not all(asks[j][0]<asks[j+1][0] and bids[j][0]>bids[j+1][0] for j in range(4)) or bids[0][0]>=asks[0][0]: raise ValueError("book price order/cross")
-            snapshot=(t,asks,bids)
+                missing+=1
+            else:
+                asks,bids=getlevels(row,"asks"),getlevels(row,"bids")
+                if not all(asks[j][0]<asks[j+1][0] and bids[j][0]>bids[j+1][0] for j in range(4)) or bids[0][0]>=asks[0][0]: raise ValueError("book price order/cross")
+                snapshot=(t,asks,bids)
             if prev==t:
                 ties+=1
-                if last is None or last!=snapshot: conflicts+=1
+                if group_snapshot!=snapshot:
+                    conflicts+=1
+                    group_ambiguous=True
+            else:
+                group_ambiguous=False
+                group_snapshot=snapshot
             skew+=e>t
+            if e>t: group_ambiguous=True
             prev=t
-            last=snapshot if e<=t else None
+            # Never choose a state inside an ambiguous receipt group; wait for strictly later valid state.
+            last=snapshot if not group_ambiguous and e<=t else None
             mins.add((t-start)//(60*US))
     while i<1440:
         boundary=start+i*60*US
         if last is not None and boundary-last[0]<=5*US: grid[i]=last
         i+=1
     valid=[x for x in grid if x is not None]
-    if len(mins)<1400 or len(valid)<1400 or conflicts or skew: raise ValueError(f"book coverage/conflict: minutes={len(mins)} valid={len(valid)} ties_conflict={conflicts} skew={skew}")
+    if len(mins)<1400 or len(valid)<1400 or skew: raise ValueError(f"book coverage/conflict: minutes={len(mins)} valid={len(valid)} ties_conflict={conflicts} skew={skew}")
     bd=[sum(p*q for p,q in x[2]) for x in valid]; ad=[sum(p*q for p,q in x[1]) for x in valid]
     return grid,dict(rows=n,coverage_minutes=len(mins),valid_boundary_samples=len(valid),missing_levels_rows=missing,receipt_ties=ties,conflicting_ties=conflicts,event_after_receipt=skew,max_gap_seconds=maxgap/US,minute_sample_bid_depth_median=statistics.median(bd),minute_sample_ask_depth_median=statistics.median(ad),minute_sample_bid_depth_p10=sorted(bd)[int(.1*(len(bd)-1))])
 
@@ -98,7 +107,7 @@ def main():
                 item.update(meta,status="PASS")
             except Exception as exc: item["error"]=f"{type(exc).__name__}: {exc}"
             results.append(item)
-    report=dict(scope="source-only historical 2024 two dates; no outcomes",results=results,all_pass=all(x["status"]=="PASS" for x in results),limitations=["vendor reconstructed top five; crossed levels removed upstream","not full L2 or actual order additions; depth changes mix cancellation, price movement, fills, new orders","trade ID check adjacent only; not proof of completeness","minute-boundary depth sampled equally; not tick-weighted or full time integral","no raw redistribution"])
+    report=dict(scope="source-only historical 2024 two dates; no outcomes",results=results,all_pass=all(x["status"]=="PASS" for x in results),limitations=["vendor reconstructed top five; crossed levels removed upstream","not full L2 or actual order additions; depth changes mix cancellation, price movement, fills, new orders","trade ID check adjacent only; not proof of completeness","minute-boundary depth sampled equally; not tick-weighted or full time integral","conflicting equal-receipt book states invalid until a strictly later valid snapshot; no arbitrary ordering","no raw redistribution"])
     pathlib.Path("r11c_preflight.json").write_text(json.dumps(report,indent=2)+"\n"); print(json.dumps(report,indent=2))
     return 0 if report["all_pass"] else 1
 if __name__=="__main__": raise SystemExit(main())
