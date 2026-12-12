@@ -1,0 +1,53 @@
+{
+  "source_commit": "c7f6a1c353798a636fc8b0482f77247efd54783f",
+  "run_id": 48951852305,
+  "job_id": 150560707870,
+  "artifact_id": 16607506286,
+  "artifact_digest": "sha256:e2a1c792f85ca34f166e7ec713ddde48347901630a97df54309645f14cef5ef3",
+  "report": {
+    "scope": "source-only 2024 fixed days; no price outcomes",
+    "results": [
+      {
+        "day": "2024-01-01",
+        "status": "BLOCKED",
+        "errors": [
+          {
+            "provider": "https://ethereum-rpc.publicnode.com",
+            "error": "HTTPError: HTTP Error 403: Forbidden",
+            "requests": 38
+          },
+          {
+            "provider": "https://eth.drpc.org",
+            "error": "HTTPError: HTTP Error 400: Bad Request",
+            "requests": 38
+          }
+        ]
+      },
+      {
+        "day": "2024-07-01",
+        "status": "BLOCKED",
+        "errors": [
+          {
+            "provider": "https://ethereum-rpc.publicnode.com",
+            "error": "HTTPError: HTTP Error 403: Forbidden",
+            "requests": 39
+          },
+          {
+            "provider": "https://eth.drpc.org",
+            "error": "HTTPError: HTTP Error 400: Bad Request",
+            "requests": 39
+          }
+        ]
+      }
+    ],
+    "source_gate": false,
+    "limitations": [
+      "RPC providers may share upstream infrastructure; no receipt proof or complete independent chain reconstruction",
+      "same-receipt verified V3 collateral input does not trace seized units; no other DEX routes assessed",
+      "block timestamp is not historical observation or finality receipt time",
+      "no price outcomes or actual fills",
+      "no wallet addresses or raw logs persisted"
+    ],
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA"
+  }
+}
