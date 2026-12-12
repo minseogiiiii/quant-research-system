@@ -1,0 +1,67 @@
+{
+  "source_commit": "c071e2f1a9754f856c2b51f7bc7b3ff7c31636ae",
+  "run_id": 48955805088,
+  "job_id": 150573388007,
+  "artifact_id": 16608697807,
+  "artifact_digest": "sha256:d01561c39557f4738d6d8e57ae0ed39e9f83a7150cd71f6a5b36f06235da6717",
+  "report": {
+    "scope": "historical source-only; no prices or returns",
+    "protocol_sha256": "a74718f8eaa49ac70b5ae426790db5cb59d06dad2273b8f49db58047b584d787",
+    "selftest": "PASS",
+    "sec": [
+      {
+        "period": "2023Q1",
+        "status": "BLOCKED",
+        "samples": [],
+        "error": "HTTPError: HTTP Error 403: Forbidden"
+      },
+      {
+        "period": "2024Q3",
+        "status": "BLOCKED",
+        "samples": [],
+        "error": "SEC access restriction; stopped without retry"
+      }
+    ],
+    "incidents": [
+      {
+        "host": "status.solana.com",
+        "id": "n5kcgs8dl9pj",
+        "status": "ANCHOR_PASS",
+        "sha256": "ea5f906f641e96c680dbbdf6358533042ad9b8cec2596053c6901993a88eeca6",
+        "update_count": 2,
+        "first_display_utc": "2024-02-06T10:22:42.114000+00:00",
+        "first_created_utc": "2024-02-06T10:22:42.114000+00:00",
+        "last_display_utc": "2024-02-06T15:09:24.842000+00:00",
+        "display_created_differ_count": 0,
+        "edited_after_creation_count": 0,
+        "max_abs_display_creation_seconds": 0,
+        "elapsed_minutes": 286.7121333333333,
+        "onset_to_first_post_minutes": 29.701900000000002
+      },
+      {
+        "host": "status.coinbase.com",
+        "id": "qlpwww1zsm2y",
+        "status": "ANCHOR_PASS",
+        "sha256": "0db508dc2f6f4d51dc6a1e5dea4211f73fd336a693d11a93f613092e0d5aa385",
+        "update_count": 6,
+        "first_display_utc": "2024-02-28T17:40:25.863000+00:00",
+        "first_created_utc": "2024-02-28T17:40:25.863000+00:00",
+        "last_display_utc": "2024-02-29T05:24:26.268000+00:00",
+        "display_created_differ_count": 0,
+        "edited_after_creation_count": 0,
+        "max_abs_display_creation_seconds": 0,
+        "elapsed_minutes": 704.00675,
+        "onset_to_first_post_minutes": null
+      }
+    ],
+    "sec_header_gate": false,
+    "incident_anchor_gate": true,
+    "modeling_gate": false,
+    "limitations": [
+      "SEC acceptance is not first public dissemination; keyword matches are not event labels",
+      "two incident anchors not complete population; display time may be edited; no verified market receipt",
+      "no prices, no execution or independent raw replay"
+    ],
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA"
+  }
+}
