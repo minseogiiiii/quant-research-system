@@ -1,0 +1,301 @@
+{
+  "source_commit": "afd466df9d92829dbdb25855e742c78ce13af8e3",
+  "run_id": 49101582541,
+  "job_id": 151040689117,
+  "artifact_id": 16670644371,
+  "artifact_digest": "sha256:6b1f15db576bb6e44391e8e7e32dc93d9d9fca47c17329a28958fca5dd1ee09a",
+  "report": {
+    "scope": "2023-24 declared incident enumeration only; no prices",
+    "protocol_sha256": "fed9beb7959a66729bb7ae9a71d9f0d753a280718e0a272e490e82e525b04c57",
+    "results": [
+      {
+        "host": "status.solana.com",
+        "status": "ENUMERATION_PASS",
+        "pages": [
+          {
+            "page": 9,
+            "quarter": "2024Q4",
+            "status": "QUARTER_PASS",
+            "sha256": "7ea3cfae821f0ad198305f970b20eb0e080eb25a582ee196841d431dba45cd05",
+            "declared_incidents": 0,
+            "monthly_counts": {
+              "2024-12": 0,
+              "2024-11": 0,
+              "2024-10": 0
+            },
+            "explicit_empty_months": 3
+          },
+          {
+            "page": 10,
+            "quarter": "2024Q3",
+            "status": "QUARTER_PASS",
+            "sha256": "7d0f4f439bdf4e29bceb8e8a4217422c844e38beeed25609f0aa3bae340cd6ee",
+            "declared_incidents": 0,
+            "monthly_counts": {
+              "2024-09": 0,
+              "2024-08": 0,
+              "2024-07": 0
+            },
+            "explicit_empty_months": 3
+          },
+          {
+            "page": 11,
+            "quarter": "2024Q2",
+            "status": "QUARTER_PASS",
+            "sha256": "e63ecd4653e3b05e438453ec0cc46123d611a577c782ec2f18730ecdfa688581",
+            "declared_incidents": 0,
+            "monthly_counts": {
+              "2024-06": 0,
+              "2024-05": 0,
+              "2024-04": 0
+            },
+            "explicit_empty_months": 3
+          },
+          {
+            "page": 12,
+            "quarter": "2024Q1",
+            "status": "QUARTER_PASS",
+            "sha256": "0b8d3221c0606c63e68f62f47e72a0f9259c8def2f723237f8d11de487fe19b0",
+            "declared_incidents": 1,
+            "monthly_counts": {
+              "2024-03": 0,
+              "2024-02": 1,
+              "2024-01": 0
+            },
+            "explicit_empty_months": 2
+          },
+          {
+            "page": 13,
+            "quarter": "2023Q4",
+            "status": "QUARTER_PASS",
+            "sha256": "6b671c3dda9100670f604621a9924ee3452c329d5a5a66862c54b344dc380620",
+            "declared_incidents": 0,
+            "monthly_counts": {
+              "2023-12": 0,
+              "2023-11": 0,
+              "2023-10": 0
+            },
+            "explicit_empty_months": 3
+          },
+          {
+            "page": 14,
+            "quarter": "2023Q3",
+            "status": "QUARTER_PASS",
+            "sha256": "8daf141266160448badd7fa50b409b68aa93d235c27e40a492e9c90a44154879",
+            "declared_incidents": 0,
+            "monthly_counts": {
+              "2023-09": 0,
+              "2023-08": 0,
+              "2023-07": 0
+            },
+            "explicit_empty_months": 3
+          },
+          {
+            "page": 15,
+            "quarter": "2023Q2",
+            "status": "QUARTER_PASS",
+            "sha256": "76f9a461e8ecd02ee8639bcb6bad57585f0148ae34a576c62a64c4248e096f47",
+            "declared_incidents": 0,
+            "monthly_counts": {
+              "2023-06": 0,
+              "2023-05": 0,
+              "2023-04": 0
+            },
+            "explicit_empty_months": 3
+          },
+          {
+            "page": 16,
+            "quarter": "2023Q1",
+            "status": "QUARTER_PASS",
+            "sha256": "3316ffcdd29e2abed3610eab90872e67023dc4fbe89a38e6a4b01a31fe916e30",
+            "declared_incidents": 2,
+            "monthly_counts": {
+              "2023-03": 0,
+              "2023-02": 1,
+              "2023-01": 1
+            },
+            "explicit_empty_months": 1
+          }
+        ],
+        "covered_months": 24,
+        "declared_incidents": 3,
+        "anchor_found": true,
+        "monthly_counts": {
+          "2024-12": 0,
+          "2024-11": 0,
+          "2024-10": 0,
+          "2024-09": 0,
+          "2024-08": 0,
+          "2024-07": 0,
+          "2024-06": 0,
+          "2024-05": 0,
+          "2024-04": 0,
+          "2024-03": 0,
+          "2024-02": 1,
+          "2024-01": 0,
+          "2023-12": 0,
+          "2023-11": 0,
+          "2023-10": 0,
+          "2023-09": 0,
+          "2023-08": 0,
+          "2023-07": 0,
+          "2023-06": 0,
+          "2023-05": 0,
+          "2023-04": 0,
+          "2023-03": 0,
+          "2023-02": 1,
+          "2023-01": 1
+        },
+        "incident_id_set_sha256": "1f2ff633747f8dc9e36c86a8921fc23bc21d41397ed245d07a95d38b4e52e274"
+      },
+      {
+        "host": "status.coinbase.com",
+        "status": "ENUMERATION_PASS",
+        "pages": [
+          {
+            "page": 9,
+            "quarter": "2024Q4",
+            "status": "QUARTER_PASS",
+            "sha256": "6384d6a3422fbeb561a45c8228a8a4cace934f4bca0eee52cf1e01b661fedc9a",
+            "declared_incidents": 73,
+            "monthly_counts": {
+              "2024-12": 26,
+              "2024-11": 26,
+              "2024-10": 21
+            },
+            "explicit_empty_months": 0
+          },
+          {
+            "page": 10,
+            "quarter": "2024Q3",
+            "status": "QUARTER_PASS",
+            "sha256": "594667fb88241348f5169e0019de094b85cb4a69c53d4fc15c471a8bb5e5d943",
+            "declared_incidents": 63,
+            "monthly_counts": {
+              "2024-09": 25,
+              "2024-08": 14,
+              "2024-07": 24
+            },
+            "explicit_empty_months": 0
+          },
+          {
+            "page": 11,
+            "quarter": "2024Q2",
+            "status": "QUARTER_PASS",
+            "sha256": "10d7af3e103882b8fcf736bb1d6f7c7d4ad53476f9e46be7ffa0a6ef6cd4b326",
+            "declared_incidents": 82,
+            "monthly_counts": {
+              "2024-06": 21,
+              "2024-05": 32,
+              "2024-04": 29
+            },
+            "explicit_empty_months": 0
+          },
+          {
+            "page": 12,
+            "quarter": "2024Q1",
+            "status": "QUARTER_PASS",
+            "sha256": "4384aceaeed3721dacb41b0645736ab23c6efd4cf4d4f45beabf452460c76d30",
+            "declared_incidents": 69,
+            "monthly_counts": {
+              "2024-03": 36,
+              "2024-02": 16,
+              "2024-01": 17
+            },
+            "explicit_empty_months": 0
+          },
+          {
+            "page": 13,
+            "quarter": "2023Q4",
+            "status": "QUARTER_PASS",
+            "sha256": "e1e84eb85864003d292630987919164c03a0dbe3642654d6f1ad54a7d355322e",
+            "declared_incidents": 77,
+            "monthly_counts": {
+              "2023-12": 19,
+              "2023-11": 29,
+              "2023-10": 29
+            },
+            "explicit_empty_months": 0
+          },
+          {
+            "page": 14,
+            "quarter": "2023Q3",
+            "status": "QUARTER_PASS",
+            "sha256": "fdfbb3abd612f9891c5abff1e7856c9c9cd6415ecc55033270e02f67f0a1a7c6",
+            "declared_incidents": 102,
+            "monthly_counts": {
+              "2023-09": 33,
+              "2023-08": 37,
+              "2023-07": 32
+            },
+            "explicit_empty_months": 0
+          },
+          {
+            "page": 15,
+            "quarter": "2023Q2",
+            "status": "QUARTER_PASS",
+            "sha256": "68f7a74d7c20aa4889d5ee4630afc27b2e5ac09384e996c29bb0f1b2ee02d359",
+            "declared_incidents": 115,
+            "monthly_counts": {
+              "2023-06": 37,
+              "2023-05": 44,
+              "2023-04": 34
+            },
+            "explicit_empty_months": 0
+          },
+          {
+            "page": 16,
+            "quarter": "2023Q1",
+            "status": "QUARTER_PASS",
+            "sha256": "a313d979902b2d8cb81a740314006dcc6d19989c64721ecb926ae6a3cbd8becf",
+            "declared_incidents": 142,
+            "monthly_counts": {
+              "2023-03": 48,
+              "2023-02": 62,
+              "2023-01": 32
+            },
+            "explicit_empty_months": 0
+          }
+        ],
+        "covered_months": 24,
+        "declared_incidents": 723,
+        "anchor_found": true,
+        "monthly_counts": {
+          "2024-12": 26,
+          "2024-11": 26,
+          "2024-10": 21,
+          "2024-09": 25,
+          "2024-08": 14,
+          "2024-07": 24,
+          "2024-06": 21,
+          "2024-05": 32,
+          "2024-04": 29,
+          "2024-03": 36,
+          "2024-02": 16,
+          "2024-01": 17,
+          "2023-12": 19,
+          "2023-11": 29,
+          "2023-10": 29,
+          "2023-09": 33,
+          "2023-08": 37,
+          "2023-07": 32,
+          "2023-06": 37,
+          "2023-05": 44,
+          "2023-04": 34,
+          "2023-03": 48,
+          "2023-02": 62,
+          "2023-01": 32
+        },
+        "incident_id_set_sha256": "32e31c2cf1704bc6da6f98067699b299ef383c1f06f5e530e15648eed3ebfe6d"
+      }
+    ],
+    "enumeration_gate": true,
+    "modeling_gate": false,
+    "limitations": [
+      "retrospective provider listing; omitted/deleted incidents unknown",
+      "month record is not first-publication proof; no incident content fetched",
+      "page mapping can shift; rejects mismatched quarters",
+      "no raw records persisted; no holdout"
+    ]
+  }
+}
