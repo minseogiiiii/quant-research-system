@@ -418,10 +418,10 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Assess bounded history.json enumeration and anchor coverage. Distinguish network-native impairment from exchange-specific execution/access disruption; do not pool or infer causal direction. Archive first-publication gate remains blocked; no returns before separate source admission.",
+  "next_decision": "Review first-update metadata and taxonomy sample. Solana n=3 insufficient; Coinbase venue-specific access/liquidity mechanism only if event semantics and availability can be established. If blocked, do not optimize or pay for data. No model admitted.",
   "next_family": {
     "id": "R12",
-    "status": "R12A automated SEC gate blocked; R12B two official timestamp anchors passed; full population and initial public receipt unresolved",
+    "status": "R12B retrospective enumeration pass, Solana sparse, Coinbase detail sample running; independent initial-publication gate blocked",
     "candidates": [
       "R12A crypto-native issuer material disclosures with SEC acceptance timestamps",
       "R12B exchange/protocol incident disclosures and revision history",
@@ -521,8 +521,23 @@
       "code_commit": "4ac07787de4ae3111bbacd724bf52077ec959cc7",
       "workflow_commit": "afd466df9d92829dbdb25855e742c78ce13af8e3",
       "run_id": 49101582541,
+      "status": "ENUMERATION_PASS",
+      "scope": "2023-24 official retrospective declared incidents, no outcomes; no first-publication or modeling admission",
+      "evidence_commit": "0af38312a3ae33140a44394a8b43ef0a3d590623",
+      "months_each": 24,
+      "solana_declared": 3,
+      "coinbase_declared": 723,
+      "quarter_pages_pass": 16,
+      "qualification": "retrospective provider-declared population; no unreported/deleted event coverage, no first-publication proof"
+    },
+    "detail": {
+      "id": "R12B-DETAIL-01",
+      "protocol_commit": "2ffdd5ec551c36d28b4b4653da83c41c86996958",
+      "code_commit": "7e7c189ac7ce9b976d1cd62f9eeda7b3d1800716",
+      "workflow_commit": "f8e530a78e48ff053114a2a75581b19ebd5a2d49",
+      "run_id": 49101741127,
       "status": "IN_PROGRESS",
-      "scope": "2023-24 official retrospective declared incidents, no outcomes; no first-publication or modeling admission"
+      "scope": "all 3 Solana plus one deterministic Coinbase ID per month (24), anchor only if needed; no outcomes"
     }
   }
 }
