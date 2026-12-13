@@ -1,0 +1,19 @@
+{
+  "id": "R12B-DETAIL-01",
+  "date": "2026-12-13",
+  "scope": "historical source feasibility only; no prices; 2023-24 provider-declared population",
+  "input": "pinned population incident ID set digests; no results-based selection",
+  "sampling": "all 3 Solana IDs; for each of 24 Coinbase months select one ID with lexicographically lowest SHA256('R12B-DETAIL-01|'+id); separate prior Coinbase anchor for reconciliation only if not sampled; not an estimate of all 723 event categories without sampling uncertainty",
+  "first_update": "unique earliest created_at, require created_at and display_at in listed month and 2023-24, display_at equals created_at and updated_at equals created_at for strict metadata subset; no claim of immutable publication or first market receipt; reject ambiguous earliest tie; no later updates or current impact used for flags",
+  "taxonomy": {
+    "trading_access": "initial body contains explicit trading/order execution or placement restriction phrase; conservative keyword flags, not semantic labels",
+    "transfer": "deposit/withdrawal/send/receive or transfer",
+    "account": "login/sign-in/account access",
+    "maintenance": "scheduled maintenance",
+    "network": "block production/finality/cluster/network outage",
+    "other": "none; flags may overlap; no current title, final impact, duration or resolution used"
+  },
+  "gates": "report exact sample coverage, edited/backdated metadata, and category flags; no modeling gate from this pilot; only source qualification; if sparse or inconsistent deprioritize; no trading or paid data",
+  "caps": "16 historical list requests and <=28 exact historical details; 1.1s pacing, stop affected host on 403/429; no current feeds, no 2025+ incident IDs or raw bodies persisted",
+  "economic_direction": "network impairment separate from venue access; Coinbase events require synchronized independent venue quotes and feasible execution, not unconditional BTC shorting"
+}
