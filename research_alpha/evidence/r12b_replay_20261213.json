@@ -1,0 +1,79 @@
+{
+  "source_commit": "63f9885fbe3a407ad858d2918e677d9c47fcb92f",
+  "run_id": 48956103806,
+  "job_id": 150574364189,
+  "artifact_id": 16609167236,
+  "artifact_digest": "sha256:74ca5edef2588634f05c24bc3f2a962213cd77dd5808efb69151dec77de588e1",
+  "report": {
+    "scope": "five fixed 2024 archive content captures, no outcomes or raw redistribution",
+    "results": [
+      {
+        "name": "solana_incident",
+        "capture_utc": "20240206120122",
+        "original": "https://status.solana.com/incidents/n5kcgs8dl9pj",
+        "status": "ANCHOR_NOT_RECONCILED",
+        "sha256": "2aabb72bd15f0a2c9c5548612101e1e2ee7768810aa175deca9385255c5ff6d4",
+        "anchor_checks": [
+          false,
+          false,
+          false
+        ],
+        "visible_text_chars": 15212,
+        "memento_datetime_present": true
+      },
+      {
+        "name": "coinbase_incident",
+        "capture_utc": "20240228175643",
+        "original": "https://status.coinbase.com/incidents/qlpwww1zsm2y",
+        "status": "ANCHOR_NOT_RECONCILED",
+        "sha256": "d29397234af5c354f9fe0a69ce1bed70bb8a65a64d05b7d4b1e0fa1189419efb",
+        "anchor_checks": [
+          false,
+          false,
+          false
+        ],
+        "visible_text_chars": 11222,
+        "memento_datetime_present": true
+      },
+      {
+        "name": "solana_history",
+        "capture_utc": "20240228081610",
+        "original": "https://status.solana.com/history",
+        "status": "HISTORY_CONTENT_READ",
+        "sha256": "8744425e3a1ff80edc2cbc500160411c2c363c0dc7795749a95d6f3db5ac241d",
+        "incident_link_count": 0,
+        "visible_text_chars": 4145,
+        "known_anchor_present": false,
+        "memento_datetime_present": true
+      },
+      {
+        "name": "coinbase_history_first",
+        "capture_utc": "20240228180103",
+        "original": "https://status.coinbase.com/history",
+        "status": "HISTORY_CONTENT_READ",
+        "sha256": "076e3b02a1ed0ef1a17eb7c2f9c42dcbce3d458de5a9c0d4db74cf26794197b7",
+        "incident_link_count": 0,
+        "visible_text_chars": 21826,
+        "known_anchor_present": false,
+        "memento_datetime_present": true
+      },
+      {
+        "name": "coinbase_history_last",
+        "capture_utc": "20240304021124",
+        "original": "https://status.coinbase.com/history",
+        "status": "HISTORY_CONTENT_READ",
+        "sha256": "08069a4db05e2a48dd2bfb0c27c978e6c2eab5ca6e3118317020ed37d186d161",
+        "incident_link_count": 0,
+        "visible_text_chars": 4542,
+        "known_anchor_present": false,
+        "memento_datetime_present": true
+      }
+    ],
+    "modeling_gate": false,
+    "limitations": [
+      "visible text anchor reconciliation is not cryptographic proof of original disclosure or earliest receipt",
+      "history link count is not complete event population; no link following",
+      "capture metadata may not prove replay content if Memento header absent"
+    ]
+  }
+}
