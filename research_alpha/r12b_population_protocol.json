@@ -1,0 +1,24 @@
+{
+  "id": "R12B-POPULATION-01",
+  "date": "2026-12-13",
+  "scope": "source only, retrospective provider-declared incident records, not all actual incidents or point-in-time",
+  "hosts": [
+    "status.solana.com",
+    "status.coinbase.com"
+  ],
+  "expected_pages": {
+    "9": "2024Q4",
+    "10": "2024Q3",
+    "11": "2024Q2",
+    "12": "2024Q1",
+    "13": "2023Q4",
+    "14": "2023Q3",
+    "15": "2023Q2",
+    "16": "2023Q1"
+  },
+  "mapping_basis": "public indexed Solana history page 12 shows January–March 2024; quarterly offset inferred, require actual month/year match on every response; stop host on mismatch or access restrictions",
+  "source": "https://github.com/VovikP/atlassian-status/blob/master/collect.py public history.json?page endpoint discovery only; independent implementation",
+  "gates": "24 explicit months per host; every incident code valid, distinct across months; each month supplies incident list including explicit empty; known two anchor IDs found in correct month; no model or first-publication admission; if schema incomplete preserve failure; no broad current feeds or 2025+ data",
+  "next_stage": "If enumeration passes, preregister first-update economic taxonomy (no outcomes), retrieve exact historic incident details, verify source consistency, estimate feasible independent event count. For trading research need separate historical receipt gate. Do not use current impact or resolution as predictor.",
+  "caps": "16 history requests at most, 1.1s pacing, no retry after HTTP403/429; no raw body persistence; no price queries"
+}
