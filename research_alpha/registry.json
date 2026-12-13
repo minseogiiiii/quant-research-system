@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "base_commit": "d96704cc70335a10d183c134e90d6f0d00d9a267",
   "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
   "execution_authorized": false,
@@ -418,7 +418,7 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Evaluate R12B archived capture content and date-bounded population if indexed; no fit without complete event enumeration and publication constraints. If insufficient, investigate alternative timestamped native-crypto source with historical-only access; no permission expansion.",
+  "next_decision": "Assess bounded history.json enumeration and anchor coverage. Distinguish network-native impairment from exchange-specific execution/access disruption; do not pool or infer causal direction. Archive first-publication gate remains blocked; no returns before separate source admission.",
   "next_family": {
     "id": "R12",
     "status": "R12A automated SEC gate blocked; R12B two official timestamp anchors passed; full population and initial public receipt unresolved",
@@ -506,8 +506,23 @@
       "run_id": 48956103806,
       "code_commit": "1d5b8e9a03472b373269847f47154e5f901f393a",
       "workflow_commit": "63f9885fbe3a407ad858d2918e677d9c47fcb92f",
-      "status": "SUBMITTED",
-      "scope": "five exact pre-2025 captures, no redirects, no price outcomes, no full population admission"
+      "status": "ANCHOR_RECONCILIATION_FAILED",
+      "scope": "five exact pre-2025 captures, no redirects, no price outcomes, no full population admission",
+      "evidence_commit": "dfe37a84be9e460a2d55848e996c71b6dc2b08ae",
+      "incident_anchor_pass": 0,
+      "history_html_reads": 3,
+      "history_incident_links": 0,
+      "memento_headers": 5,
+      "qualification": "archive content did not corroborate anchors; exact capture metadata alone insufficient"
+    },
+    "population": {
+      "id": "R12B-POPULATION-01",
+      "protocol_commit": "ddc99aef50dec4a684486899e18b2cd69b4b1189",
+      "code_commit": "4ac07787de4ae3111bbacd724bf52077ec959cc7",
+      "workflow_commit": "afd466df9d92829dbdb25855e742c78ce13af8e3",
+      "run_id": 49101582541,
+      "status": "IN_PROGRESS",
+      "scope": "2023-24 official retrospective declared incidents, no outcomes; no first-publication or modeling admission"
     }
   }
 }
