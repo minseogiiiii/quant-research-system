@@ -284,7 +284,7 @@
       "id": "R11D",
       "mechanism": "perpetual dislocation transmits across venues",
       "edge": "slow basis normalization following forced pressure",
-      "status": "Same-fiat spot prerequisite screen running; not original perpetual dislocation or incident study",
+      "status": "Same-fiat spot screen inconclusive due to 2024-01-01 paired fresh coverage; no sampled size-eligible crossings at 5bps/leg plus 5bps buffer or higher. Deprioritize tested taker route; original perpetual hypothesis untested.",
       "data": "synchronized multi-venue executable bid/ask, funding and collateral",
       "risk": "latency competition, venue access, simultaneous fill",
       "horizon": "seconds-15 min, unverified",
@@ -295,8 +295,32 @@
         "code_commit": "b37449c6108bc29eea853838bdc05d7013e2742d",
         "workflow_commit": "744ca672149d2ef5f0de8d18c0fc9f0a6661b4ec",
         "run_id": 49284542910,
-        "status": "IN_PROGRESS",
-        "qualification": "Kraken/Bitstamp same-fiat spot, two reused 2024 sample days, no incident conditioning; Coinbase data excluded pending license scope verification; daily aggregates only"
+        "status": "INCONCLUSIVE",
+        "qualification": "Kraken/Bitstamp same-fiat spot, two reused 2024 sample days, no incident conditioning; Coinbase data excluded pending license scope verification; daily aggregates only",
+        "evidence_commit": "6159aa26a7fef4c82b52401b5593cf32b653265b",
+        "source_gate": false,
+        "source_files_pass": 4,
+        "paired_seconds": 125792,
+        "paired_fraction": 0.7279629629629629,
+        "day_fractions": [
+          {
+            "day": "2024-01-01",
+            "fraction": 0.6366666666666667
+          },
+          {
+            "day": "2024-07-01",
+            "fraction": 0.8192592592592592
+          }
+        ],
+        "primary_crossing_seconds": 0,
+        "positive_direction_seconds_by_fee_leg_bps": {
+          "0": 11909,
+          "5": 0,
+          "10": 0,
+          "25": 0,
+          "50": 0
+        },
+        "economic_decision": "Do not tune staleness or fee assumptions to rescue a failed screen. No latency survival estimate because no eligible primary signals; no inference about missing/unsampled seconds, other venues or passive execution."
       }
     },
     {
@@ -431,7 +455,7 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Review cross-venue same-fiat fee hurdle, paired fresh coverage, delay survival; if insufficient do not optimize or claim no other fragmentation mechanism. Audit rights before any Coinbase market-data study; no protected data.",
+  "next_decision": "Deprioritize same-fiat immediate taker and sparse R12B. Audit genuinely different non-latency-dependent on-chain supply pressure candidate (scheduled unlocks/vested supply with verified historical schedules, realized transfer not assumed sale); source feasibility only before outcomes. Preserve Coinbase rights blocker, 2025+ quarantine, no orders or paid resources.",
   "next_family": {
     "id": "R12",
     "status": "R12A blocked, R12B deferred (sparse relevant sample, incomplete source and independent first-publication evidence), R12C candidate",
