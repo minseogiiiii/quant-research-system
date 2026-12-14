@@ -284,11 +284,20 @@
       "id": "R11D",
       "mechanism": "perpetual dislocation transmits across venues",
       "edge": "slow basis normalization following forced pressure",
-      "status": "Hypothesis",
+      "status": "Same-fiat spot prerequisite screen running; not original perpetual dislocation or incident study",
       "data": "synchronized multi-venue executable bid/ask, funding and collateral",
       "risk": "latency competition, venue access, simultaneous fill",
       "horizon": "seconds-15 min, unverified",
-      "priority": 4
+      "priority": 4,
+      "spot_feasibility": {
+        "id": "R11D-SPOT-FEASIBILITY-01",
+        "protocol_commit": "5ecdbcfd5540351b992df968a7d5f5e9740f88e9",
+        "code_commit": "b37449c6108bc29eea853838bdc05d7013e2742d",
+        "workflow_commit": "744ca672149d2ef5f0de8d18c0fc9f0a6661b4ec",
+        "run_id": 49284542910,
+        "status": "IN_PROGRESS",
+        "qualification": "Kraken/Bitstamp same-fiat spot, two reused 2024 sample days, no incident conditioning; Coinbase data excluded pending license scope verification; daily aggregates only"
+      }
     },
     {
       "id": "R11E",
@@ -377,7 +386,11 @@
     "https://aave.com/docs/aave-v3/smart-contracts/pool",
     "https://governance.aave.com/t/bgd-aave-v3-ethereum-new-deployment-vs-aave-v2-upgrade/9990?page=2",
     "https://github.com/Uniswap/v3-core/blob/main/contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
-    "https://www.bankofcanada.ca/2026/04/staff-analytical-paper-2026-13/"
+    "https://www.bankofcanada.ca/2026/04/staff-analytical-paper-2026-13/",
+    "https://docs.tardis.dev/legal/terms-of-service",
+    "https://docs.tardis.dev/historical-data-details/kraken",
+    "https://docs.tardis.dev/historical-data-details/bitstamp",
+    "https://docs.tardis.dev/faq/data"
   ],
   "preflight": {
     "dates": [
@@ -418,7 +431,7 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "R11D/R12C shared prerequisite: same fiat spot pair cross-venue quote clock and transaction-cost feasibility, no incident-conditioned fit and no actual arbitrage claims. If cost hurdle dominates, deprioritize before additional modeling.",
+  "next_decision": "Review cross-venue same-fiat fee hurdle, paired fresh coverage, delay survival; if insufficient do not optimize or claim no other fragmentation mechanism. Audit rights before any Coinbase market-data study; no protected data.",
   "next_family": {
     "id": "R12",
     "status": "R12A blocked, R12B deferred (sparse relevant sample, incomplete source and independent first-publication evidence), R12C candidate",
