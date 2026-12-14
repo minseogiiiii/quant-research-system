@@ -1,0 +1,27 @@
+{
+  "id": "R11D-SPOT-FEASIBILITY-01",
+  "scope": "2024 January 1 and July 1 reused exploratory data; no incident conditioning, no lead-lag prediction or execution",
+  "venues": [
+    {
+      "exchange": "kraken",
+      "symbol": "XBT-USD",
+      "csv_symbol": "XBT/USD"
+    },
+    {
+      "exchange": "bitstamp",
+      "symbol": "BTCUSD",
+      "csv_symbol": "BTCUSD"
+    }
+  ],
+  "reason": "Same BTC/USD spot denomination, avoid USDT basis and derivative funding; Tardis documents both collectors London. Coinbase special redistribution restrictions unresolved; excluded. General free sample terms reviewed; daily aggregate only, no raw records.",
+  "dates": [
+    "2024-01-01",
+    "2024-07-01"
+  ],
+  "sample": "each UTC second strictly prior vendor local receipt; quote age <=2 seconds both venues; discard future exchange timestamps, invalid states and conflicting equal receipt states until strictly later valid state; report coverage, clock and missing; no cross-region latency claims",
+  "metric": "max(bid_B/ask_A-1,bid_A/ask_B-1)*1e4, $1000 purchase notional with matched BTC quantity and adequate displayed bid/ask on both venues. Report daily distribution, threshold counts and contiguous sampled runs (not independent opportunities), separately both directions.",
+  "fees": "symmetric per-leg fee sensitivities 0,5,10,25,50bps plus 5bps adverse roundtrip buffer; exact sell fee on sale notional; scenario only, no historical fee claim; threshold 25bps/leg primary; no fee-tier assumption",
+  "latency": "1-second future snapshot in same direction selected at signal time, both valid; report fraction still positive at primary fees+5bps stress; not a fill simulation",
+  "gate": "all four downloads validate and >=80% paired fresh seconds each day; no promotion even if positive; if no size-eligible primary-cost crossings, stop this specific taker route. No inventory reuse, P&L, annualization or upper bound for unsampled instants.",
+  "limitations": "one snapshot per second may miss fleeting events; vendor receipt not common executable order time; CSV disconnect markers absent; top-of-book is displayed not committed fill; prepositioned BTC/USD, inventory rebalance, fees, capital and access unresolved; historical fee tiers not verified; no 2025+ data."
+}
