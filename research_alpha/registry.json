@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "base_commit": "d96704cc70335a10d183c134e90d6f0d00d9a267",
   "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
   "execution_authorized": false,
@@ -418,10 +418,10 @@
   },
   "stage_d_gate": "freeze separate experiment before any outcome analysis; report data coverage, PIT, missingness, matched controls, cost scenarios, sufficient sample; no promotion on pilot",
   "data_license": "Tardis free monthly-first-day samples only; no raw redistribution. Public GitHub contains schema metrics, hashes and non-reconstructible aggregate research results only. No purchased data.",
-  "next_decision": "Review first-update metadata and taxonomy sample. Solana n=3 insufficient; Coinbase venue-specific access/liquidity mechanism only if event semantics and availability can be established. If blocked, do not optimize or pay for data. No model admitted.",
+  "next_decision": "R11D/R12C shared prerequisite: same fiat spot pair cross-venue quote clock and transaction-cost feasibility, no incident-conditioned fit and no actual arbitrage claims. If cost hurdle dominates, deprioritize before additional modeling.",
   "next_family": {
     "id": "R12",
-    "status": "R12B retrospective enumeration pass, Solana sparse, Coinbase detail sample running; independent initial-publication gate blocked",
+    "status": "R12A blocked, R12B deferred (sparse relevant sample, incomplete source and independent first-publication evidence), R12C candidate",
     "candidates": [
       "R12A crypto-native issuer material disclosures with SEC acceptance timestamps",
       "R12B exchange/protocol incident disclosures and revision history",
@@ -536,8 +536,48 @@
       "code_commit": "7e7c189ac7ce9b976d1cd62f9eeda7b3d1800716",
       "workflow_commit": "f8e530a78e48ff053114a2a75581b19ebd5a2d49",
       "run_id": 49101741127,
-      "status": "IN_PROGRESS",
-      "scope": "all 3 Solana plus one deterministic Coinbase ID per month (24), anchor only if needed; no outcomes"
+      "status": "PARTIAL",
+      "scope": "all 3 Solana plus one deterministic Coinbase ID per month (24), anchor only if needed; no outcomes",
+      "evidence_commit": "344e88d46e4dd59b318d583b03a42380508efc3c",
+      "summary": [
+        {
+          "host": "status.solana.com",
+          "status": "SAMPLE_COMPLETE",
+          "selected": 3,
+          "detail_pass": 3,
+          "strict_first_metadata": 2,
+          "flag_counts": {
+            "network": 1
+          },
+          "other_count": 1,
+          "first_status_counts": {
+            "identified": 1,
+            "investigating": 1
+          },
+          "edited_first_count": 1,
+          "display_creation_mismatch": 1
+        },
+        {
+          "host": "status.coinbase.com",
+          "status": "PARTIAL",
+          "selected": 24,
+          "detail_pass": 22,
+          "strict_first_metadata": 19,
+          "flag_counts": {
+            "transfer": 16,
+            "account": 1
+          },
+          "other_count": 2,
+          "first_status_counts": {
+            "investigating": 16,
+            "identified": 2,
+            "monitoring": 1
+          },
+          "edited_first_count": 3,
+          "display_creation_mismatch": 3
+        }
+      ],
+      "qualification": "No strict sampled trading access flags; anchor separately positive; regex not semantic labels; month sample not representative; two 404, four edited across both providers"
     }
   }
 }
