@@ -1,0 +1,212 @@
+{
+  "source_commit": "744ca672149d2ef5f0de8d18c0fc9f0a6661b4ec",
+  "run_id": 49284542910,
+  "job_id": 151635669126,
+  "artifact_id": 16750301570,
+  "artifact_digest": "sha256:503b660139a0e635f9615386451e83c056f957a37a13ebc57ac625c25a1c711d",
+  "report": {
+    "scope": "two historical days, daily aggregated quote screen only; no actual arbitrage, no strategy",
+    "protocol_sha256": "4b0035593dcd0fa8d7986df10a8882d40a6e92e7ec68267eb615eb6fb6ca071e",
+    "selftest": "PASS",
+    "results": [
+      {
+        "day": "2024-01-01",
+        "status": "INSUFFICIENT_FRESH_COVERAGE",
+        "sources": [
+          {
+            "venue": "kraken",
+            "status": "PASS",
+            "sha256": "5284186acdf405720c38b30f206fa0402b9b742f640f25680d53a16416a29158",
+            "rows": 261328,
+            "invalid_quote_rows": 0,
+            "event_after_receipt": 0,
+            "equal_event_receipt": 0,
+            "receipt_ties": 127,
+            "conflicting_ties": 127,
+            "observed_minutes": 1440,
+            "fresh_seconds": 68054,
+            "max_receipt_gap_sec": 31.608947,
+            "compressed_bytes": 3848037
+          },
+          {
+            "venue": "bitstamp",
+            "status": "PASS",
+            "sha256": "eb460351d312e6e8707d569ca63cab0ba60fbe2231dc73d165931604e7c471d7",
+            "rows": 88416,
+            "invalid_quote_rows": 0,
+            "event_after_receipt": 0,
+            "equal_event_receipt": 0,
+            "receipt_ties": 3,
+            "conflicting_ties": 3,
+            "observed_minutes": 1440,
+            "fresh_seconds": 66983,
+            "max_receipt_gap_sec": 39.264164,
+            "compressed_bytes": 1465977
+          }
+        ],
+        "paired_fresh_seconds": 55008,
+        "paired_fresh_fraction": 0.6366666666666667,
+        "directions": {
+          "buy_kraken_sell_bitstamp": {
+            "gross_bps": {
+              "n": 55008,
+              "median": -0.9597805145822313,
+              "p95": 5.03432494279199,
+              "p99": 7.2652276828621964,
+              "max": 11.469137593385081
+            },
+            "size_eligible_gross_bps": {
+              "n": 33612,
+              "median": -1.4751231025356137,
+              "p95": 4.794082732171301,
+              "p99": 6.99954986059792,
+              "max": 10.891983963292606
+            },
+            "positive_seconds_after_fee_and_5bps_buffer": {
+              "0": 1401,
+              "5": 0,
+              "10": 0,
+              "25": 0,
+              "50": 0
+            },
+            "primary_contiguous_runs": 0,
+            "primary_longest_run_seconds": 0,
+            "primary_delayed_valid": 0,
+            "primary_delayed_positive": 0
+          },
+          "buy_bitstamp_sell_kraken": {
+            "gross_bps": {
+              "n": 55008,
+              "median": -0.6342494714584035,
+              "p95": 5.519608525244024,
+              "p99": 7.882520568094353,
+              "max": 13.67594169979336
+            },
+            "size_eligible_gross_bps": {
+              "n": 46020,
+              "median": -0.8268367587993541,
+              "p95": 5.032418135431094,
+              "p99": 7.779365934812432,
+              "max": 10.359536867763364
+            },
+            "positive_seconds_after_fee_and_5bps_buffer": {
+              "0": 2328,
+              "5": 0,
+              "10": 0,
+              "25": 0,
+              "50": 0
+            },
+            "primary_contiguous_runs": 0,
+            "primary_longest_run_seconds": 0,
+            "primary_delayed_valid": 0,
+            "primary_delayed_positive": 0
+          }
+        }
+      },
+      {
+        "day": "2024-07-01",
+        "status": "SCREEN_PASS",
+        "sources": [
+          {
+            "venue": "kraken",
+            "status": "PASS",
+            "sha256": "d294d5ba88c19a4bdafe91c73734829e9228968382818361621da21490d998c9",
+            "rows": 600829,
+            "invalid_quote_rows": 0,
+            "event_after_receipt": 0,
+            "equal_event_receipt": 0,
+            "receipt_ties": 942,
+            "conflicting_ties": 942,
+            "observed_minutes": 1440,
+            "fresh_seconds": 79875,
+            "max_receipt_gap_sec": 19.502796,
+            "compressed_bytes": 7999298
+          },
+          {
+            "venue": "bitstamp",
+            "status": "PASS",
+            "sha256": "f821b7b060ac374b12af9b6883e32db11db931c008f84b70b305b967358ecd2c",
+            "rows": 138017,
+            "invalid_quote_rows": 0,
+            "event_after_receipt": 0,
+            "equal_event_receipt": 0,
+            "receipt_ties": 2,
+            "conflicting_ties": 2,
+            "observed_minutes": 1440,
+            "fresh_seconds": 75406,
+            "max_receipt_gap_sec": 32.609775,
+            "compressed_bytes": 2361881
+          }
+        ],
+        "paired_fresh_seconds": 70784,
+        "paired_fresh_fraction": 0.8192592592592592,
+        "directions": {
+          "buy_kraken_sell_bitstamp": {
+            "gross_bps": {
+              "n": 70784,
+              "median": 0.04771622208465942,
+              "p95": 6.847133757961199,
+              "p99": 8.59872611465029,
+              "max": 13.968253968255073
+            },
+            "size_eligible_gross_bps": {
+              "n": 54488,
+              "median": -0.3157063930547821,
+              "p95": 6.410924467941115,
+              "p99": 8.21484992101107,
+              "max": 13.968253968255073
+            },
+            "positive_seconds_after_fee_and_5bps_buffer": {
+              "0": 5176,
+              "5": 0,
+              "10": 0,
+              "25": 0,
+              "50": 0
+            },
+            "primary_contiguous_runs": 0,
+            "primary_longest_run_seconds": 0,
+            "primary_delayed_valid": 0,
+            "primary_delayed_positive": 0
+          },
+          "buy_bitstamp_sell_kraken": {
+            "gross_bps": {
+              "n": 70784,
+              "median": -0.8083305596495727,
+              "p95": 5.4044685343335175,
+              "p99": 7.615466726147435,
+              "max": 9.838257768721714
+            },
+            "size_eligible_gross_bps": {
+              "n": 56710,
+              "median": -1.1069293779053524,
+              "p95": 5.1396292465599736,
+              "p99": 7.5580292201626875,
+              "max": 9.838257768721714
+            },
+            "positive_seconds_after_fee_and_5bps_buffer": {
+              "0": 3004,
+              "5": 0,
+              "10": 0,
+              "25": 0,
+              "50": 0
+            },
+            "primary_contiguous_runs": 0,
+            "primary_longest_run_seconds": 0,
+            "primary_delayed_valid": 0,
+            "primary_delayed_positive": 0
+          }
+        }
+      }
+    ],
+    "source_gate": false,
+    "primary_crossing_seconds": 0,
+    "decision": "INCONCLUSIVE",
+    "alpha_status": "NO_CONFIRMED_EXECUTABLE_ALPHA",
+    "limitations": [
+      "no raw or per-event prices or timestamps exported",
+      "one-second samples, stale or missing feeds and market-data latency; not independent opportunities",
+      "historical fee schedule and access not verified; rebalance, capital and leg risk excluded",
+      "same vendor collection region is not executable clock alignment"
+    ]
+  }
+}
