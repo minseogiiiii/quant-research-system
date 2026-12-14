@@ -1,0 +1,528 @@
+{
+  "source_commit": "f8e530a78e48ff053114a2a75581b19ebd5a2d49",
+  "run_id": 49101741127,
+  "job_id": 151041205272,
+  "artifact_id": 16671455812,
+  "artifact_digest": "sha256:f7e782c47e06b81a4beb09ed5d5f633b1c76556edc105d8da8f2dea9ecced21c",
+  "report": {
+    "scope": "historical detail sample, no market outcomes",
+    "protocol_sha256": "6a58d68b7a42a6b641cc03bbfa03502d4be3bb4ce45d89f09e358826695777df",
+    "results": [
+      {
+        "host": "status.solana.com",
+        "status": "SAMPLE_COMPLETE",
+        "sample": [
+          {
+            "month": "2023-01",
+            "id_hash": "d434fedc5b0e97e5ec09f50c892bb24e9f74b2d946975e6d4a9060759d314531",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "af08d4cc70fd7fdf3e1e0ea68be8f69112597b7c67220e3db2efd52f1f22d43c",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "identified",
+            "update_count": 2,
+            "first_body_sha256": "a721f7de0dc6497dd584fc826f3f9a60c9f9d6f5b0facaafc81a9b0f13f68946",
+            "flags": [
+              "network"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-02",
+            "id_hash": "c6e04bcffd2d6587b02f1a72127ca6248e69c916f83decfd4daa8a65e62d40a8",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "03d9dbe73234ce1ec8aa60075ca78c14414837a26b801ffcb100498368eeaa81",
+            "strict_first_metadata": false,
+            "month_match": true,
+            "display_equals_created": false,
+            "first_edited": true,
+            "first_status": "investigating",
+            "update_count": 5,
+            "first_body_sha256": "7e4e8d351b5f46651589ee489c176abed22842858f50fbd9f6740b75c0f832a3",
+            "flags": [],
+            "other": null
+          },
+          {
+            "month": "2024-02",
+            "id_hash": "ab8cd92f868e6beee7343a5fa5b5badcf75628967c8c66919c76ccd4c9035a82",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "a5e550f20a9dbd4a7e8347efefec5e2fa6169a5eb1b6557b87ce728509b89bb2",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 2,
+            "first_body_sha256": "b6ea2094b3e2a8a36ffc3bfe699f24630b9979c92661a8c6517f7b722ed1b0ee",
+            "flags": [],
+            "other": true
+          }
+        ],
+        "selected": 3,
+        "detail_pass": 3,
+        "strict_first_metadata": 2,
+        "flag_counts": {
+          "network": 1
+        },
+        "other_count": 1,
+        "first_status_counts": {
+          "identified": 1,
+          "investigating": 1
+        },
+        "edited_first_count": 1,
+        "display_creation_mismatch": 1
+      },
+      {
+        "host": "status.coinbase.com",
+        "status": "PARTIAL",
+        "sample": [
+          {
+            "month": "2023-01",
+            "id_hash": "dbb3dbd932bf8e8edea4d5e2b73e80e5f361b1ffb5aa29a863a0f277dc8cd9ad",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "6cf1eb08b9b5650d47d016380036a19e7d860f823cf51ffb09859bf7158e3ac0",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 4,
+            "first_body_sha256": "82b84e5468215cd44d9410d034ea2111768d318dcfe408ff47d497f1b04c1174",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-02",
+            "id_hash": "1f5184750ddc49dc115ea3a30db8cdc040c57c68da3f9da75f268a4bddd68bd6",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "6e93cf6e3689fdcbc7d3fccfe81c7d3de9d5eec6dd35619c8ed6863f664cc4a6",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 3,
+            "first_body_sha256": "ca5b84d7245187714f4064bd87cba0d4cb96ec471dfd39eb30d0608e8868ad5a",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-03",
+            "id_hash": "35fdedda2684d77d07fe353fd3b36069d9129798259a8928c232c6fd31b74ac4",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "54fa33cba40edef7413153dce78ce51d62fdaf2f6e22ba55bd8c9b6c0fd46cb7",
+            "strict_first_metadata": false,
+            "month_match": true,
+            "display_equals_created": false,
+            "first_edited": true,
+            "first_status": "investigating",
+            "update_count": 2,
+            "first_body_sha256": "28d052c2bf6c13d76f452e9631128d532bf826124cbaa20d3553f170740f1d3d",
+            "flags": [],
+            "other": null
+          },
+          {
+            "month": "2023-04",
+            "id_hash": "1b02f4e99112c5cee7935970b4edef51046b74df5601426ed415afb8971c7a2d",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "c982f5d90c2f99c414c92dd36ce38de28d0b3932cf2194517b24094efb38d57d",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 4,
+            "first_body_sha256": "23844b7a9f08162aba9777be3cb23d6e0d791c44e29da0ec43aa8210e8115b62",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-05",
+            "id_hash": "2e1e1e484f13e8cc40cfe89eaa304558b80b0ec1ffa116ad45506136cc4930bb",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "6197b4f64784c916159a650e94dd5d1921f05a3b1955f766c585c5f698ca3312",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 3,
+            "first_body_sha256": "e1e91be5eb1a4987e702f2b8849ce0fe4a95bdd38a81402a25c29ac58c3e0ad7",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-06",
+            "id_hash": "ea0f3d2a9ce76e0866d06b81c6b8ae16affe7943bee28bca5e319ed0e8ce5a57",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "f9b8299f1882034727d00c05cd925c2fc70af5694bf2376eae71e34aab057dce",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 3,
+            "first_body_sha256": "16b35f7eca715b2f3c4a62be1b6fb4251b18e94ebeb7d18de43ee7289aac0bd6",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-07",
+            "id_hash": "75c9f3ff73f13ed9bd17a3c1635a312952d814d2c6e4523a53023616e8d11395",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "9cd9396266cbcf63485bcc2a3fd77f6f4b37c22b3619413b69d24add554d2886",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 3,
+            "first_body_sha256": "4c02511a19eb3b953524caa26623b7f23c5a4a445b86b8d0b8896b05f8738777",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-08",
+            "id_hash": "edaa1da78047d9e4120670f40f4005b33d5c3753f713dedd379158bfb7c9fe8e",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "dfd2251e1f09192aab81560d251f329a54b190553245d7a2d73351765419458a",
+            "strict_first_metadata": false,
+            "month_match": true,
+            "display_equals_created": false,
+            "first_edited": true,
+            "first_status": "investigating",
+            "update_count": 4,
+            "first_body_sha256": "dc563e4eb2f7f188b4725d3d52c235c418304ddd51e54ca5f625de60a9020776",
+            "flags": [],
+            "other": null
+          },
+          {
+            "month": "2023-09",
+            "id_hash": "5e2a47fa8d265f5487b395fb73a86f0faaf12bce41db6b62a989637454ac9af6",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "2412eebf08b26967bed335bad99e6b0b92ae184b263ecf9e4ce6fc85398595f0",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 2,
+            "first_body_sha256": "f5964420ce5d90ad34df1215957af1ddd26bc88cc74b808f75b00c0f7b5603c4",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-10",
+            "id_hash": "710c8b2b84b0ee7b223d3f3939c5f397e9551fea0aa2c55ea08a7a25a2e6090c",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "3ec85f4e1451801daf84556034f2a7382059150c6f045201ef62edb3f86015e7",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 2,
+            "first_body_sha256": "2bb084971c393ac3fe0653127241daced979c7e0a128558b88aacbbb21d64a4d",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2023-11",
+            "id_hash": "25778cd34c2e0a36bd9f3d651d7c7f2bced1fbf676d4e99dbd2b7c177abd96cf",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "a8b5b0b48a89e56f6d99d87b00dd21266188db19dc74124da1d2d9a23dd957c3",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 4,
+            "first_body_sha256": "9511b496b43b3df70d6a812e5486f54b5d19c1d973368baa5abee48f33ff8cad",
+            "flags": [],
+            "other": true
+          },
+          {
+            "month": "2023-12",
+            "id_hash": "52e5dee8f46f897e674f4596844a7fbd56b1efafad3d68411e8b972718a72f6f",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "5ace39eaab9060695124e75db5f19871a9a140f7338dcc9be8219b50b81c02f6",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 2,
+            "first_body_sha256": "491921e8aa5bbd6250e0296b225049c1379b1fd823f7a82bf8ccda6ee556b40d",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-01",
+            "id_hash": "ecafad620b2d4fbe41beaea17933a7ec1401b774f1db4afe76f31d8781164921",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "09aec404c87ad361e7373babd03be9e02ab7637e16e5cad3de800977461bd4cd",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 4,
+            "first_body_sha256": "c7555ef3fc1df983c6c5c5f0bc3e701612bb47009cb64015ed14e06e5db1c8bb",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-02",
+            "id_hash": "db42bf62a572c97df68d3d759d682fea5366a8b752dc59927b9dda4e298fc8b4",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "992c2e4cfc9d918e16c1e730e55458d180fdb0628395a907bd54caa74200566e",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "identified",
+            "update_count": 3,
+            "first_body_sha256": "3aa04b09d34b5ddbb9dc642ce8c961cdd826933fd9b98001f4da6b811448f3fa",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-03",
+            "id_hash": "270a4abf842351b4d64d68c9815f5e616b475d2742d82f2a2c0dc9234031f224",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "cac5893f5ac8cf9c0f7cf555289d0581920d243ea0c671015b8e5192e822aed5",
+            "strict_first_metadata": false,
+            "month_match": true,
+            "display_equals_created": false,
+            "first_edited": true,
+            "first_status": "investigating",
+            "update_count": 3,
+            "first_body_sha256": "707d65cd0b7a1e23d9d10eacfeffc99d45ba5ed100a46736912d8f3188e710a5",
+            "flags": [],
+            "other": null
+          },
+          {
+            "month": "2024-04",
+            "id_hash": "2eacce58726d195ce1d305b3fe277b20b62cb405e41d1a64b7bb18da4293658f",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "7c6c0008b6dab51183db1a4fb109b368a30ce486c71af398a63496294e0bf784",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 4,
+            "first_body_sha256": "b4877a8dceb4a358f51c9a8b6b900545eccfc1efe846c9664d386473c19496a0",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-05",
+            "id_hash": "d3852b1fb30f78b9f9d888b48b816033b1796d6a0cbd717c626a06efd77453d8",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "d59af94906c2eea63203e96722d9ef3a8541591ac23d8022dfaa9b8faaaad65b",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 4,
+            "first_body_sha256": "280889e372f9c04356c450910351947cae0f8f2ef5afda8e7dc621124c9a6304",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-06",
+            "id_hash": "1d785ad35ca0b1596389f6a20c7e593a264f5588005782f06fe2422d957bbd5b",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "1a22c8292b68a977a8226665a847012a16e0f04b7933b07c3d344c9b6f777425",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 3,
+            "first_body_sha256": "7f7846cb4f15d84f70580f3ce2f553ee5e8985ff0cdfc3b58d358f2a2c122ce7",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-07",
+            "id_hash": "fee9c07a9af1c6bd6eded224a6078df3cc66a058494055383794f1a54f30b3ac",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "110afbe72183a1049bb791ce4fc8a61fee1b4b22bae976ffd08a0c957275eb9f",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 3,
+            "first_body_sha256": "8227619f70e9ccb54303016edf430c15a6b420c76b16798ab2e2e96c9bb3138e",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-08",
+            "id_hash": "32786f49e222f5334a613451cbf2edf7655d9c9e714f1e3c33bbfbd94a192faf",
+            "sampling_role": "sample",
+            "status": "BLOCKED",
+            "error": "HTTPError: HTTP Error 404: Not Found"
+          },
+          {
+            "month": "2024-09",
+            "id_hash": "9891594e00c51972e429751e3974e5939a44c7d3e8447a28a49e5c4c0dbcc35c",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "1146ad55acfe4492c0087a3e0f92fdc6ba83d0189bbc09cf4351de3df1bb1e3b",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "monitoring",
+            "update_count": 2,
+            "first_body_sha256": "0f0e2285e7a25e050f7d5e06f395057e823cdd57e197823ac2ed36f4d88f48df",
+            "flags": [
+              "account"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-10",
+            "id_hash": "544b0f648afd42cf82bfad3440bcc6247317d43062482c942cbacc486f3bdbb0",
+            "sampling_role": "sample",
+            "status": "BLOCKED",
+            "error": "HTTPError: HTTP Error 404: Not Found"
+          },
+          {
+            "month": "2024-11",
+            "id_hash": "a9442b96897b70f355b733b8be07281e659f66f4d1e6b0289073ac28ee1140d5",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "0d42b7c1b8bde0e78b180dd27a69429cc8174e522d5bcb94fe2bbd10f75694d4",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "identified",
+            "update_count": 3,
+            "first_body_sha256": "ad56fa36b7c73637b4c72e17bea3cebfe6927d2c038ecfb0e0101c73cc184c8c",
+            "flags": [
+              "transfer"
+            ],
+            "other": false
+          },
+          {
+            "month": "2024-12",
+            "id_hash": "418f7ac4eb1faa093f44cb1f265f222645936026f9386f22d6d847fa7aa248bd",
+            "sampling_role": "sample",
+            "status": "PASS",
+            "response_sha256": "0d7129f5273dc02e0a85fa4e8fd11cf1a38353f35713aa6c9c69f70e250f91d2",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 2,
+            "first_body_sha256": "1a70710548321cd944f316f77e11b68035989007f7ed39dc50cc72f1f0f9d3f7",
+            "flags": [],
+            "other": true
+          },
+          {
+            "month": "2024-02",
+            "id_hash": "d131e8708bde796863d335a70d595117238b4d0949aef6f0066e74107b72d9eb",
+            "sampling_role": "anchor_only",
+            "status": "PASS",
+            "response_sha256": "77a1104508aa11586a63d10bc43e63e4ba84f1aa2ee557cd946da397ea087c13",
+            "strict_first_metadata": true,
+            "month_match": true,
+            "display_equals_created": true,
+            "first_edited": false,
+            "first_status": "investigating",
+            "update_count": 6,
+            "first_body_sha256": "3b0645236c5389e6b9a6d13b8505ae6e34d39f17f97b5421ef24e7d39a2c9277",
+            "flags": [
+              "trading_access"
+            ],
+            "other": false
+          }
+        ],
+        "selected": 24,
+        "detail_pass": 22,
+        "strict_first_metadata": 19,
+        "flag_counts": {
+          "transfer": 16,
+          "account": 1
+        },
+        "other_count": 2,
+        "first_status_counts": {
+          "investigating": 16,
+          "identified": 2,
+          "monitoring": 1
+        },
+        "edited_first_count": 3,
+        "display_creation_mismatch": 3
+      }
+    ],
+    "modeling_gate": false,
+    "limitations": [
+      "month-stratified sample not equal event-probability; do not extrapolate raw fraction",
+      "regex flags overlap and are not semantic labels",
+      "present-day metadata not immutable first-publication or independent receipt",
+      "no prices, execution or raw text persisted"
+    ]
+  }
+}
